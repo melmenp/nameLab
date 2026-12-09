@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NameLab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d0b;color:#effff5;font-family:Arial,sans-serif;padding:30px 16px}
+main{max-width:760px;margin:auto}
+h1{text-align:center;font-size:42px;color:#42f59b;margin-bottom:8px}
+.sub{text-align:center;color:#8da99a;margin-bottom:30px}
+.panel{background:#111b16;border:1px solid #244c36;border-radius:18px;padding:22px;margin-bottom:20px}
+label{display:block;color:#a8c9b5;margin:14px 0 8px}
+select,button{width:100%;padding:13px;border-radius:10px;border:1px solid #315c43;background:#17251d;color:white;font-size:15px}
+button{background:#20bd70;color:#06150c;font-weight:bold;border:0;cursor:pointer;margin-top:12px}
+button:hover{background:#48e994}
+.results{display:grid;gap:10px;margin-top:16px}
+.name{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#17251d;border:1px solid #294936;padding:13px;border-radius:10px}
+.name span{overflow-wrap:anywhere}
+.actions{display:flex;gap:7px;flex-shrink:0}
+.actions button{width:auto;margin:0;padding:9px 11px}
+.star{background:#263b2d;color:#ffe27a}
+.small{background:#263b2d;color:#d9f9e5}
+.danger{background:#542b2b;color:#ffdada}
+h2{font-size:20px;margin-top:0}
+.empty{color:#8da99a;text-align:center;padding:15px}
+.section-button{margin-top:0;margin-bottom:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>✦ NameLab</h1>
+<p class="sub">Твоя лаборатория уникальных ников</p>
+
+<section class="panel">
+<label for="category">Категория</label>
+<select id="category">
+<option value="telegram">Telegram</option>
+<option value="games">Игры</option>
+<option value="brand">Бренд / проект</option>
+</select>
+
+<label for="style">Стиль</label>
+<select id="style">
+<option value="minimal">Minimal</option>
+<option value="luxury">Luxury</option>
+<option value="gaming">Gaming</option>
+<option value="aesthetic">Aesthetic</option>
+</select>
+
+<label for="amount">Количество ников</label>
+<select id="amount">
+<option value="5">5 ников</option>
+<option value="10">10 ников</option>
+<option value="20">20 ников</option>
+<option value="50">50 ников</option>
+</select>
+
+<button onclick="generate()">✦ Сгенерировать ники</button>
+<div class="results" id="results"></div>
+</section>
+
+<section class="panel">
+<h2>⭐ Избранное <span id="favCount"></span></h2>
+<div id="favorites"></div>
+</section>
+
+<section class="panel">
+<h2>🕘 История генераций <span id="historyCount"></span></h2>
+<button class="danger section-button" onclick="clearHistory()">Очистить историю</button>
+<div id="history"></div>
+</section>
+</main>
+
+<script>
+const words={
+minimal:["nex","vex","luma","nora","kairo","zuno","mira","velo","nivo","sora","luno","rivo","aero","nexa","movo","taro","zena","kivo","melo","runa","viro","elva","nilo","xeno","lira"],
+luxury:["royal","velvet","golden","elite","noble","prestige","imperial","monarch","regal","diamond","crystal","majestic","luxora","opulent","crown","divine","glory","grand","silk","platinum"],
+gaming:["shadow","venom","ghost","blaze","storm","raven","frost","vortex","phantom","strike","hunter","reaper","zero","drift","toxic","sniper","rage","dark","wolf","cyber"],
+aesthetic:["moon","cloud","dream","bloom","misty","lavender","pearl","angel","sunny","velour","daisy","honey","lilac","starlight","rosie","fairy","flora","glow","soft","melody"]
+};
+const endings=["x","ix","io","ify","ly","ex","on","er","a","o","z","y","lab","hub","zone","wave","core","verse","ora"];
+const prefixes=["neo","the","its","real","hey","my","go","ultra","super","mini","cyber","dark","pro","mr","no","one"];
+
+let used=new Set();
+let favorites=JSON.parse(localStorage.getItem("namelab_favorites")||"[]");
+let history=JSON.parse(localStorage.getItem("namelab_history")||"[]");
+
+function random(arr){return arr[Math.floor(Math.random()*arr.length)]}
+
+function makeName(style){
+let w=words[style],a=random(w),b=random(w),end=random(endings),pre=random(prefixes);
+let patterns=[a+end,pre+a,a+b,a+end+Math.floor(Math.random()*99),pre+a+end];
+return random(patterns);
+}
+
+function generate(){
+let style=document.getElementById("style").value;
+let amount=Number(document.getElementById("amount").value);
+let results=document.getElementById("results");
+let names=[];
+let attempts=0;
+
+while(names.length<amount&&attempts<amount*100){
+let n=makeName(style);
+if(!used.has(n)&&!names.includes(n)){
+names.push(n);
+used.add(n);
+}
+attempts++;
+}
+
+results.innerHTML="";
+names.forEach(n=>results.appendChild(makeNameRow(n)));
+
+history=[...names,...history].slice(0,200);
+localStorage.setItem("namelab_history",JSON.stringify(history));
+renderHistory();
+
+if(names.length<amount){
+let note=document.createElement("p");
+note.className="empty";
+note.textContent="Создано "+names.length+" новых ников. Попробуй ещё раз!";
+results.appendChild(note);
+}
+}
+
+function makeNameRow(n){
+let row=document.createElement("div");
+row.className="name";
+
+let span=document.createElement("span");
+span.textContent=n;
+
+let actions=document.createElement("div");
+actions.className="actions";
+
+let copy=document.createElement("button");
+copy.className="small";
+copy.textContent="📋";
+copy.title="Копировать";
+copy.onclick=()=>navigator.clipboard.writeText(n);
+
+let star=document.createElement("button");
+star.className="star";
+star.textContent=favorites.includes(n)?"★":"☆";
+star.title="Добавить в избранное";
+star.onclick=()=>toggleFavorite(n);
+
+actions.append(copy,star);
+row.append(span,actions);
+return row;
+}
+
+function toggleFavorite(n){
+if(favorites.includes(n)){
+favorites=favorites.filter(x=>x!==n);
+}else{
+favorites.push(n);
+}
+localStorage.setItem("namelab_favorites",JSON.stringify(favorites));
+renderFavorites();
+renderHistory();
+document.getElementById("results").innerHTML="";
+}
+
+function renderFavorites(){
+let box=document.getElementById("favorites");
+box.innerHTML="";
+document.getElementById("favCount").textContent="("+favorites.length+")";
+
+if(!favorites.length){
+box.innerHTML='<p class="empty">Пока здесь пусто. Нажми ☆ возле понравившегося ника!</p>';
+return;
+}
+
+favorites.forEach(n=>{
+let row=document.createElement("div");
+row.className="name";
+let span=document.createElement("span");
+span.textContent=n;
+let actions=document.createElement("div");
+actions.className="actions";
+
+let copy=document.createElement("button");
+copy.className="small";
+copy.textContent="📋";
+copy.onclick=()=>navigator.clipboard.writeText(n);
+
+let remove=document.createElement("button");
+remove.className="star";
+remove.textContent="🗑️";
+remove.onclick=()=>toggleFavorite(n);
+
+actions.append(copy,remove);
+row.append(span,actions);
+box.appendChild(row);
+});
+}
+
+function renderHistory(){
+let box=document.getElementById("history");
+box.innerHTML="";
+document.getElementById("historyCount").textContent="("+history.length+")";
+
+if(!history.length){
+box.innerHTML='<p class="empty">Здесь появятся твои последние сгенерированные ники.</p>';
+return;
+}
+
+history.forEach(n=>{
+let row=document.createElement("div");
+row.className="name";
+let span=document.createElement("span");
+span.textContent=n;
+let actions=document.createElement("div");
+actions.className="actions";
+
+let copy=document.createElement("button");
+copy.className="small";
+copy.textContent="📋";
+copy.onclick=()=>navigator.clipboard.writeText(n);
+
+let star=document.createElement("button");
+star.className="star";
+star.textContent=favorites.includes(n)?"★":"☆";
+star.onclick=()=>toggleFavorite(n);
+
+actions.append(copy,star);
+row.append(span,actions);
+box.appendChild(row);
+});
+}
+
+function clearHistory(){
+if(!history.length)return;
+if(confirm("Точно очистить всю историю генераций?")){
+history=[];
+localStorage.setItem("namelab_history",JSON.stringify(history));
+renderHistory();
+}
+}
+
+renderFavorites();
+renderHistory();
+</script>
+</body>
+</html>
