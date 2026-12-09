@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NameLab — генератор ников</title>
-<meta name="description" content="Создавай стильные ники для Telegram, игр и проектов с NameLab.">
+<meta name="description" content="Создавай уникальные ники с NameLab.">
 
 <style>
 :root{
@@ -18,14 +18,12 @@
   --accent-strong:#287bd2;
   --border:rgba(85,167,255,.2);
   --field:#172238;
-  --sample:#0c1425;
   --soft:rgba(85,167,255,.1);
   --shadow:rgba(0,0,0,.3);
 }
-
 body[data-theme="light"]{
   --bg:#f2f6fc;
-  --panel:#ffffff;
+  --panel:#fff;
   --panel2:#e8f0fa;
   --text:#14243b;
   --muted:#62758e;
@@ -33,467 +31,175 @@ body[data-theme="light"]{
   --accent-strong:#1267c4;
   --border:rgba(36,127,224,.2);
   --field:#edf3fb;
-  --sample:#f3f7fd;
   --soft:rgba(36,127,224,.09);
   --shadow:rgba(30,70,120,.1);
 }
-
 *{box-sizing:border-box;scroll-behavior:smooth}
-
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-  transition:background .25s,color .25s;
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;transition:background .25s,color .25s;
 }
-
 a{color:inherit;text-decoration:none}
-button,select{font:inherit}
+button,select,input{font:inherit}
 button{cursor:pointer}
 .container{width:min(1120px,calc(100% - 40px));margin:auto}
 
 header{
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:var(--bg);
-  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:10;
+  background:var(--bg);border-bottom:1px solid var(--border);
 }
-
 .nav{
-  min-height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
 }
-
-.logo{
-  font-size:24px;
-  font-weight:800;
-  letter-spacing:-1px;
-}
-
+.logo{font-size:24px;font-weight:800;letter-spacing:-1px}
 .logo span{color:var(--accent)}
-
-.nav-links{
-  display:flex;
-  align-items:center;
-  gap:25px;
-  color:var(--muted);
-  font-size:14px;
-}
-
+.nav-links{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:14px}
 .nav-links a:hover{color:var(--accent)}
-
-.theme-button{
-  background:var(--panel2);
-  color:var(--text);
-  border:1px solid var(--border);
-  padding:11px 14px;
-  border-radius:10px;
-  font-size:12px;
-  font-weight:700;
-  white-space:nowrap;
+.theme-button,.secondary-action,.clear-button{
+  background:var(--panel2);color:var(--text);
+  border:1px solid var(--border);padding:11px 14px;
+  border-radius:10px;font-size:12px;font-weight:700;
 }
-
-.theme-button:hover{border-color:var(--accent)}
+.theme-button:hover,.secondary-action:hover{border-color:var(--accent)}
 
 .hero{
-  min-height:560px;
-  display:grid;
-  grid-template-columns:1.15fr .85fr;
-  align-items:center;
-  gap:55px;
-  padding-top:65px;
-  padding-bottom:75px;
+  min-height:550px;display:grid;grid-template-columns:1.15fr .85fr;
+  align-items:center;gap:55px;padding:65px 0 75px;
 }
-
 .eyebrow{
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  color:var(--accent);
-  background:var(--soft);
-  border:1px solid var(--border);
-  padding:9px 13px;
-  border-radius:30px;
-  font-size:12px;
-  font-weight:700;
+  display:inline-flex;align-items:center;gap:9px;color:var(--accent);
+  background:var(--soft);border:1px solid var(--border);
+  padding:9px 13px;border-radius:30px;font-size:12px;font-weight:700;
 }
-
-.dot{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--accent);
-  box-shadow:0 0 12px var(--accent);
-}
-
-.hero h1{
-  font-size:clamp(43px,6vw,70px);
-  line-height:1.04;
-  letter-spacing:-3px;
-  margin:25px 0 20px;
-}
-
-.hero h1 span{
-  color:var(--accent);
-  text-shadow:0 0 35px var(--soft);
-}
-
-.hero-text{
-  font-size:17px;
-  line-height:1.7;
-  color:var(--muted);
-  max-width:510px;
-}
-
-.hero-actions{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:30px;
-}
-
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.hero h1{font-size:clamp(43px,6vw,70px);line-height:1.04;letter-spacing:-3px;margin:25px 0 20px}
+.hero h1 span{color:var(--accent);text-shadow:0 0 35px var(--soft)}
+.hero-text{font-size:17px;line-height:1.7;color:var(--muted);max-width:510px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .primary,.secondary{
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  padding:15px 21px;
-  border-radius:11px;
-  font-weight:800;
-  transition:.2s;
+  display:inline-flex;justify-content:center;align-items:center;
+  padding:15px 21px;border-radius:11px;font-weight:800;transition:.2s;
 }
-
-.primary{
-  background:var(--accent);
-  color:#071528;
-}
-
-.primary:hover{
-  transform:translateY(-3px);
-  box-shadow:0 10px 35px var(--soft);
-}
-
-.secondary{
-  background:var(--panel);
-  border:1px solid var(--border);
-  color:var(--text);
-}
-
-.secondary:hover{
-  border-color:var(--accent);
-  color:var(--accent);
-}
-
-.hero-note{
-  font-size:12px;
-  color:var(--muted);
-  margin-top:20px;
-}
+.primary{background:var(--accent);color:#071528}
+.primary:hover{transform:translateY(-3px);box-shadow:0 10px 35px var(--soft)}
+.secondary{background:var(--panel);border:1px solid var(--border);color:var(--text)}
+.hero-note{font-size:12px;color:var(--muted);margin-top:20px}
 
 .preview{
-  position:relative;
-  background:linear-gradient(145deg,var(--panel2),var(--panel));
-  border:1px solid var(--border);
-  border-radius:24px;
-  padding:25px;
-  box-shadow:0 25px 90px var(--shadow);
-  overflow:hidden;
+  position:relative;background:linear-gradient(145deg,var(--panel2),var(--panel));
+  border:1px solid var(--border);border-radius:24px;padding:25px;
+  box-shadow:0 25px 90px var(--shadow);overflow:hidden;
 }
-
-.preview:before{
-  content:"";
-  position:absolute;
-  width:230px;
-  height:230px;
-  background:var(--soft);
-  filter:blur(75px);
-  top:-110px;
-  right:-80px;
-  pointer-events:none;
-}
-
-.preview-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:28px;
-}
-
+.preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
 .preview-label{font-size:13px;color:var(--muted)}
-
-.live{
-  font-size:11px;
-  color:var(--accent);
-  background:var(--soft);
-  padding:7px 10px;
-  border-radius:20px;
-}
-
+.live{font-size:11px;color:var(--accent);background:var(--soft);padding:7px 10px;border-radius:20px}
 .preview-title{font-size:21px;font-weight:800;margin-bottom:8px}
 .preview-description{color:var(--muted);font-size:13px;margin-bottom:22px}
-
 .sample{
-  background:var(--sample);
-  border:1px solid var(--border);
-  padding:15px;
-  border-radius:12px;
-  margin-top:10px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+  background:var(--bg);border:1px solid var(--border);padding:15px;
+  border-radius:12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;
 }
-
 .sample strong{font-size:15px}
 .sample span{color:var(--accent);font-size:12px}
+.preview-bottom{margin-top:22px;padding-top:17px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
 
-.preview-bottom{
-  margin-top:22px;
-  padding-top:17px;
-  border-top:1px solid var(--border);
-  color:var(--muted);
-  font-size:12px;
-}
-
-section.content-section{padding:65px 0}
-
+section.content-section{padding:60px 0}
 .section-heading{text-align:center;margin-bottom:35px}
-
-.section-heading h2{
-  font-size:34px;
-  letter-spacing:-1px;
-  margin:0 0 12px;
-}
-
+.section-heading h2{font-size:34px;letter-spacing:-1px;margin:0 0 12px}
 .section-heading p{color:var(--muted);margin:0;line-height:1.6}
-
-.features{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-}
-
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .feature{
-  padding:24px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:17px;
-  transition:.2s;
+  padding:24px;background:var(--panel);border:1px solid var(--border);
+  border-radius:17px;transition:.2s;
 }
-
-.feature:hover{
-  transform:translateY(-4px);
-  border-color:var(--accent);
-}
-
+.feature:hover{transform:translateY(-4px);border-color:var(--accent)}
 .feature-icon{
-  width:43px;
-  height:43px;
-  border-radius:12px;
-  background:var(--soft);
-  display:grid;
-  place-items:center;
-  font-size:21px;
-  margin-bottom:18px;
+  width:43px;height:43px;border-radius:12px;background:var(--soft);
+  display:grid;place-items:center;font-size:21px;margin-bottom:18px;
 }
-
 .feature h3{margin:0 0 9px;font-size:17px}
 .feature p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
 
 .generator-wrap{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:22px;
-  padding:28px;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:22px;padding:28px;
 }
-
-.controls{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+label{display:block;color:var(--muted);margin-bottom:9px;font-size:13px}
+select,input[type="text"],input[type="search"]{
+  width:100%;padding:14px;background:var(--field);color:var(--text);
+  border:1px solid var(--border);border-radius:10px;outline:none;
 }
-
-label{
-  display:block;
-  color:var(--muted);
-  margin-bottom:9px;
-  font-size:13px;
+select:focus,input:focus{border-color:var(--accent)}
+.custom-box{
+  margin-top:18px;padding:17px;background:var(--panel2);
+  border:1px solid var(--border);border-radius:13px;
 }
-
-select{
-  width:100%;
-  padding:14px;
-  background:var(--field);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:10px;
-  outline:none;
+.custom-title{font-size:14px;font-weight:800;margin-bottom:12px}
+.settings{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:15px;margin-top:18px;
 }
-
-select:focus{border-color:var(--accent)}
-
+.check-options{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.check-options label{
+  display:flex;align-items:center;gap:7px;margin:0;
+  cursor:pointer;color:var(--text);
+}
+.check-options input{accent-color:var(--accent);width:16px;height:16px}
 .generate-button{
-  width:100%;
-  padding:16px;
-  margin-top:20px;
-  border:0;
-  border-radius:11px;
-  background:var(--accent);
-  color:#071528;
-  font-weight:800;
-  font-size:15px;
-  transition:.2s;
+  width:100%;padding:16px;margin-top:20px;border:0;border-radius:11px;
+  background:var(--accent);color:#071528;font-weight:800;font-size:15px;transition:.2s;
 }
-
-.generate-button:hover{
-  background:var(--accent-strong);
-  color:white;
-  transform:translateY(-2px);
-}
-
-.results{display:grid;gap:10px;margin-top:18px}
-
+.generate-button:hover{background:var(--accent-strong);color:white;transform:translateY(-2px)}
+.result-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px}
+.result-toolbar strong{font-size:14px}
+.secondary-action{white-space:nowrap}
+.secondary-action:disabled{opacity:.4;cursor:not-allowed}
+.results{display:grid;gap:10px;margin-top:14px}
 .name{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  background:var(--panel2);
-  border:1px solid var(--border);
-  padding:13px;
-  border-radius:11px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--panel2);border:1px solid var(--border);
+  padding:13px;border-radius:11px;
 }
-
 .name span{overflow-wrap:anywhere;font-weight:700}
-
 .actions{display:flex;gap:7px;flex-shrink:0}
-
 .actions button{
-  width:38px;
-  height:36px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  background:var(--field);
-  color:var(--text);
-  font-size:16px;
+  width:38px;height:36px;border:1px solid var(--border);
+  border-radius:8px;background:var(--field);color:var(--text);font-size:16px;
 }
-
-.actions button:hover{
-  border-color:var(--accent);
-  color:var(--accent);
-}
-
+.actions button:hover{border-color:var(--accent);color:var(--accent)}
 .actions .star{color:#e6b84e}
+.empty{color:var(--muted);text-align:center;padding:17px;font-size:13px}
+.generator-tip{color:var(--muted);font-size:12px;margin:16px 0 0;line-height:1.6}
 
-.empty{
-  color:var(--muted);
-  text-align:center;
-  padding:17px;
-  font-size:13px;
-}
-
-.generator-tip{
-  color:var(--muted);
-  font-size:12px;
-  margin:16px 0 0;
-  line-height:1.6;
-}
-
-.saved-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-  margin-top:25px;
-}
-
-.saved-panel{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:21px;
-  min-width:0;
-}
-
-.saved-heading{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:14px;
-}
-
+.saved-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}
+.saved-panel{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:21px;min-width:0}
+.saved-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .saved-heading h3{margin:0;font-size:17px}
-
 .count{color:var(--accent);font-size:12px}
-
-.clear-button{
-  background:transparent;
-  border:1px solid var(--border);
-  color:var(--muted);
-  border-radius:8px;
-  padding:7px 10px;
-  font-size:11px;
-}
-
+.saved-list{display:grid;gap:9px;max-height:420px;overflow:auto;margin-top:13px}
 .clear-button:hover{border-color:#e77b7b;color:#e77b7b}
+.saved-search{margin-bottom:12px}
 
-.saved-list{
-  display:grid;
-  gap:9px;
-  max-height:420px;
-  overflow:auto;
-}
-
-footer{
-  border-top:1px solid var(--border);
-  padding:28px 0;
-  margin-top:35px;
-}
-
-.footer-inner{
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-  color:var(--muted);
-  font-size:12px;
-}
-
+footer{border-top:1px solid var(--border);padding:28px 0;margin-top:35px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .toast{
-  position:fixed;
-  bottom:22px;
-  left:50%;
-  transform:translate(-50%,20px);
-  background:var(--panel2);
-  color:var(--text);
-  border:1px solid var(--accent);
-  border-radius:10px;
-  padding:12px 17px;
-  font-size:13px;
-  opacity:0;
-  pointer-events:none;
-  transition:.25s;
-  z-index:30;
+  position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);
+  background:var(--panel2);color:var(--text);border:1px solid var(--accent);
+  border-radius:10px;padding:12px 17px;font-size:13px;
+  opacity:0;pointer-events:none;transition:.25s;z-index:30;
 }
-
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media(max-width:760px){
-  .hero{
-    grid-template-columns:1fr;
-    gap:35px;
-    padding-top:55px;
-  }
+  .hero{grid-template-columns:1fr;gap:35px;padding-top:55px}
   .hero h1{letter-spacing:-2px}
   .features{grid-template-columns:1fr}
   .controls{grid-template-columns:1fr}
   .saved-grid{grid-template-columns:1fr}
-  .nav-links{gap:13px;font-size:12px}
+  .nav-links{gap:12px;font-size:12px}
 }
-
 @media(max-width:520px){
   .container{width:calc(100% - 28px)}
   .nav{min-height:65px;flex-wrap:wrap;padding:12px 0}
@@ -503,6 +209,8 @@ footer{
   .hero h1{font-size:43px}
   .generator-wrap{padding:17px}
   .section-heading h2{font-size:28px}
+  .settings{grid-template-columns:1fr}
+  .result-toolbar{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
@@ -512,16 +220,12 @@ footer{
 <header>
   <div class="container nav">
     <a class="logo" href="#top">✦ Name<span>Lab</span></a>
-
     <nav class="nav-links">
       <a href="#features">Возможности</a>
       <a href="#generator">Генератор</a>
       <a href="#saved">Мои ники</a>
     </nav>
-
-    <button class="theme-button" id="themeToggle" onclick="toggleTheme()">
-      ☀️ Светлая тема
-    </button>
+    <button class="theme-button" id="themeToggle" onclick="toggleTheme()">☀️ Светлая тема</button>
   </div>
 </header>
 
@@ -531,19 +235,15 @@ footer{
 <section class="hero">
   <div>
     <div class="eyebrow"><span class="dot"></span> ТВОЯ ЛАБОРАТОРИЯ НИКНЕЙМОВ</div>
-
     <h1>Найди ник,<br>который <span>запомнят.</span></h1>
-
     <p class="hero-text">
       Создавай стильные имена для Telegram, игр и собственных проектов.
       Выбирай настроение, экспериментируй и находи свой вариант.
     </p>
-
     <div class="hero-actions">
       <a class="primary" href="#generator">✦ Начать генерацию</a>
       <a class="secondary" href="#features">Наши возможности</a>
     </div>
-
     <p class="hero-note">Бесплатно · Просто · Вдохновляюще</p>
   </div>
 
@@ -552,15 +252,12 @@ footer{
       <span class="preview-label">NAMELAB / PREVIEW</span>
       <span class="live">● ONLINE</span>
     </div>
-
     <div class="preview-title">Твой следующий ник</div>
     <div class="preview-description">Примеры стилей NameLab</div>
-
     <div class="sample"><strong>neovex</strong><span>MINIMAL</span></div>
     <div class="sample"><strong>velvetora</strong><span>LUXURY</span></div>
     <div class="sample"><strong>shadowix</strong><span>GAMING</span></div>
     <div class="sample"><strong>moonbloom</strong><span>AESTHETIC</span></div>
-
     <div class="preview-bottom">✦ Твоя идея. Твой стиль. Твоё имя.</div>
   </div>
 </section>
@@ -570,20 +267,17 @@ footer{
     <h2>Всё для идеального ника</h2>
     <p>Инструменты, которые помогут найти подходящее имя.</p>
   </div>
-
   <div class="features">
     <article class="feature">
       <div class="feature-icon">✦</div>
       <h3>Генератор</h3>
-      <p>Получай идеи для Telegram, игр, брендов и личных проектов.</p>
+      <p>Создавай идеи для Telegram, игр, брендов и личных проектов.</p>
     </article>
-
     <article class="feature">
       <div class="feature-icon">⭐</div>
       <h3>Избранное</h3>
       <p>Сохраняй понравившиеся варианты, чтобы не потерять их.</p>
     </article>
-
     <article class="feature">
       <div class="feature-icon">◷</div>
       <h3>История</h3>
@@ -595,7 +289,7 @@ footer{
 <section class="content-section" id="generator">
   <div class="section-heading">
     <h2>Создай свой ник</h2>
-    <p>Выбери категорию, стиль и количество вариантов.</p>
+    <p>Настрой генератор под себя и получи новые идеи.</p>
   </div>
 
   <div class="generator-wrap">
@@ -608,7 +302,6 @@ footer{
           <option value="brand">Бренд / проект</option>
         </select>
       </div>
-
       <div>
         <label for="style">Стиль</label>
         <select id="style">
@@ -618,7 +311,6 @@ footer{
           <option value="aesthetic">Aesthetic</option>
         </select>
       </div>
-
       <div>
         <label for="amount">Количество ников</label>
         <select id="amount">
@@ -626,18 +318,50 @@ footer{
           <option value="10">10 ников</option>
           <option value="20">20 ников</option>
           <option value="50">50 ников</option>
+          <option value="100">100 ников</option>
         </select>
+      </div>
+    </div>
+
+    <div class="custom-box">
+      <div class="custom-title">🧪 Свой ник-конструктор</div>
+      <label for="customWord">Введи слово, на основе которого создать ники</label>
+      <input type="text" id="customWord" maxlength="24" placeholder="Например: moon, alex, dream...">
+      <p class="generator-tip">Оставь поле пустым, чтобы генерировать обычные случайные ники. Русские буквы будут преобразованы в латиницу.</p>
+    </div>
+
+    <div class="settings">
+      <div>
+        <label for="length">Длина ника</label>
+        <select id="length">
+          <option value="0">Любая длина</option>
+          <option value="5-10">5–10 символов</option>
+          <option value="11-15">11–15 символов</option>
+          <option value="16-20">16–20 символов</option>
+          <option value="21-24">21–24 символа</option>
+        </select>
+      </div>
+      <div>
+        <label>Дополнительные символы</label>
+        <div class="check-options">
+          <label><input type="checkbox" id="includeNumbers"> Цифры</label>
+          <label><input type="checkbox" id="includeUnderscore"> Нижнее подчёркивание</label>
+        </div>
       </div>
     </div>
 
     <button class="generate-button" onclick="generate()">✦ Сгенерировать ники</button>
 
+    <div class="result-toolbar">
+      <strong>Результаты генерации</strong>
+      <button class="secondary-action" id="copyAll" onclick="copyAll()" disabled>📋 Копировать все</button>
+    </div>
+
     <div class="results" id="results">
       <p class="empty">Твои новые ники появятся здесь ✨</p>
     </div>
-
     <p class="generator-tip">
-      Нажми ☆ рядом с ником, чтобы сохранить его в избранное.
+      Нажимай ☆ рядом с ником, чтобы сохранить его в избранное.
       Доступность имён в других сервисах нужно проверять отдельно.
     </p>
   </div>
@@ -655,6 +379,7 @@ footer{
         <h3>⭐ Избранное</h3>
         <span class="count" id="favCount">0 сохранено</span>
       </div>
+      <input class="saved-search" type="search" id="favSearch" placeholder="🔎 Найти ник..." oninput="renderFavorites()">
       <div class="saved-list" id="favorites"></div>
     </div>
 
@@ -683,19 +408,70 @@ footer{
 
 <script>
 const words={
-  minimal:["nex","vex","luma","nora","kairo","zuno","mira","velo","nivo","sora","luno","rivo","aero","nexa","movo","taro","zena","kivo","melo","runa","viro","elva","nilo","xeno","lira"],
-  luxury:["royal","velvet","golden","elite","noble","prestige","imperial","monarch","regal","diamond","crystal","majestic","luxora","opulent","crown","divine","glory","grand","silk","platinum"],
-  gaming:["shadow","venom","ghost","blaze","storm","raven","frost","vortex","phantom","strike","hunter","reaper","zero","drift","toxic","sniper","rage","dark","wolf","cyber"],
-  aesthetic:["moon","cloud","dream","bloom","misty","lavender","pearl","angel","sunny","velour","daisy","honey","lilac","starlight","rosie","fairy","flora","glow","soft","melody"]
+minimal:[
+"nex","vex","luma","nora","kairo","zuno","mira","velo","nivo","sora",
+"luno","rivo","aero","nexa","movo","taro","zena","kivo","melo","runa",
+"viro","elva","nilo","xeno","lira","zivo","nexa","kora","vexa","nori",
+"mira","lavi","rino","sivo","tiva","lori","nexo","zora","keli","mavi",
+"reni","vori","sena","raya","luno","navi","xira","zeli","mora","kiva",
+"sola","nira","vilo","ravi","nelo","luxa","tori","zumi","niva","kero"
+],
+luxury:[
+"royal","velvet","golden","elite","noble","prestige","imperial","monarch",
+"regal","diamond","crystal","majestic","luxora","opulent","crown","divine",
+"glory","grand","silk","platinum","heritage","royale","sapphire","regalia",
+"elegance","fortune","celeste","arist","luxe","aurora","noblesse","pearl",
+"cashmere","empress","palace","glamour","richmond","magnate","brilliance",
+"monaco","pristine","classy","supreme","royalty","golden","exquisite",
+"treasure","diamond","grande","opulence","silvara","luxelle","nobella",
+"veloura","majesty","crown","imperio","divina","royalist","celestia"
+],
+gaming:[
+"shadow","venom","ghost","blaze","storm","raven","frost","vortex",
+"phantom","strike","hunter","reaper","zero","drift","toxic","sniper",
+"rage","dark","wolf","cyber","inferno","thunder","crusher","havoc",
+"falcon","titan","rogue","chaos","savage","night","blade","ripper",
+"clutch","trigger","outlaw","specter","rapid","killer","striker","wraith",
+"dragon","glitch","warrior","bullet","ranger","defiant","horizon","slayer",
+"turbo","scorpion","predator","fury","demon","legend","cobra","nexus",
+"berserk","hunter","frostbite","vandal","overdrive","rival"
+],
+aesthetic:[
+"moon","cloud","dream","bloom","misty","lavender","pearl","angel","sunny",
+"velour","daisy","honey","lilac","starlight","rosie","fairy","flora","glow",
+"soft","melody","serene","petal","vanilla","cherry","mellow","velvet",
+"twinkle","sunrise","blossom","butterfly","sugar","poppy","violet","breeze",
+"cosmos","summer","harmony","crystal","pastel","luna","sweetie","cotton",
+"daydream","starry","snowy","marble","cloudy","berry","peach","whisper",
+"amethyst","bluebell","sunshine","stardust","dove","haze","serenity",
+"moonlight","fairytale","ivory","petals"
+]
 };
 
-const endings=["x","ix","io","ify","ly","ex","on","er","a","o","z","y","lab","hub","zone","wave","core","verse","ora"];
-const prefixes=["neo","the","its","real","hey","my","go","ultra","super","mini","cyber","dark","pro","one"];
+const prefixes=[
+"neo","the","its","real","hey","my","go","ultra","super","mini",
+"cyber","dark","pro","one","x","im","just","not","only","meta",
+"hyper","next","pure","no","mr","miss","team","itsme","hello","true"
+];
+
+const endings=[
+"x","ix","io","ify","ly","ex","on","er","a","o","z","y","lab",
+"hub","zone","wave","core","verse","ora","ify","ifyx","nova",
+"ium","ify","ster","ify","line","flow","space","world","ify",
+"nest","ify","base","ora","ify","ifyon","zen","ifyme","ifyit"
+];
 
 const categoryWords={
-  telegram:["chat","gram","link","talk"],
-  games:["play","frag","gg","raid"],
-  brand:["studio","labs","works","made"]
+telegram:["chat","gram","link","talk","msg","ping","post","feed","channel","wave"],
+games:["play","frag","gg","raid","quest","loot","rank","clutch","arena","win"],
+brand:["studio","labs","works","made","design","creative","media","house","craft","vision"]
+};
+
+const translations={
+а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"yo",ж:"zh",з:"z",
+и:"i",й:"y",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",
+с:"s",т:"t",у:"u",ф:"f",х:"kh",ц:"ts",ч:"ch",ш:"sh",
+щ:"shch",ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya"
 };
 
 function loadList(key){
@@ -712,45 +488,87 @@ let currentNames=[];
 let toastTimer;
 
 function loadTheme(){
-  const saved=localStorage.getItem("namelab_theme");
-  return saved==="light"?"light":"dark";
+  return localStorage.getItem("namelab_theme")==="light"?"light":"dark";
 }
 
 function applyTheme(theme){
   document.body.dataset.theme=theme;
   localStorage.setItem("namelab_theme",theme);
-
-  const button=document.getElementById("themeToggle");
-  button.textContent=theme==="dark"?"☀️ Светлая тема":"🌙 Тёмная тема";
+  document.getElementById("themeToggle").textContent=
+    theme==="dark"?"☀️ Светлая тема":"🌙 Тёмная тема";
 }
 
 function toggleTheme(){
-  const current=document.body.dataset.theme;
-  applyTheme(current==="dark"?"light":"dark");
+  applyTheme(document.body.dataset.theme==="dark"?"light":"dark");
 }
 
 function random(arr){
   return arr[Math.floor(Math.random()*arr.length)];
 }
 
-function makeName(style,category){
-  const w=words[style];
-  const a=random(w);
-  const b=random(w);
-  const end=random(endings);
-  const pre=random(prefixes);
+function cleanBase(value){
+  let result="";
+  for(const char of value.toLowerCase().trim()){
+    result+=translations[char]!==undefined?translations[char]:char;
+  }
+  return result.replace(/[^a-z0-9]/g,"").slice(0,20);
+}
+
+function getLengthLimits(){
+  const value=document.getElementById("length").value;
+  if(value==="0")return [1,32];
+  return value.split("-").map(Number);
+}
+
+function makeName(style,category,base,minLength,maxLength,addNumbers,addUnderscore){
+  const pool=words[style];
+  const a=base||random(pool);
+  const b=random(pool);
+  const prefix=random(prefixes);
+  const ending=random(endings);
   const extra=random(categoryWords[category]||categoryWords.telegram);
 
-  const patterns=[
-    a+end,
-    pre+a,
-    a+b,
-    a+end+Math.floor(Math.random()*99),
-    pre+a+end,
-    a+extra
-  ];
+  let patterns;
 
-  return random(patterns);
+  if(base){
+    patterns=[
+      [a,ending],
+      [prefix,a],
+      [a,b],
+      [prefix,a,ending],
+      [a,extra],
+      [a,prefix],
+      [extra,a],
+      [a,ending,b],
+      [prefix,a,extra]
+    ];
+  }else{
+    patterns=[
+      [a,ending],
+      [prefix,a],
+      [a,b],
+      [a,ending,b],
+      [prefix,a,ending],
+      [a,extra],
+      [a,prefix,ending],
+      [prefix,a,b],
+      [a,b,ending],
+      [extra,a,ending],
+      [prefix,a,extra],
+      [a,extra,b]
+    ];
+  }
+
+  let parts=random(patterns);
+  let name=addUnderscore&&parts.length>1&&Math.random()<0.4
+    ?parts.join("_"):parts.join("");
+
+  if(addNumbers&&Math.random()<0.65){
+    name+=String(Math.floor(1+Math.random()*9999));
+  }
+
+  if(name.length<minLength||name.length>maxLength)return null;
+  return name;
 }
 
 function showToast(message){
@@ -758,49 +576,68 @@ function showToast(message){
   toast.textContent=message;
   toast.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>toast.classList.remove("show"),1900);
+  toastTimer=setTimeout(()=>toast.classList.remove("show"),2200);
 }
 
-async function copyName(name){
+async function copyText(value,message){
   try{
-    await navigator.clipboard.writeText(name);
-    showToast("Ник скопирован!");
+    await navigator.clipboard.writeText(value);
+    showToast(message);
   }catch(error){
-    showToast("Не удалось скопировать. Попробуй выделить ник вручную.");
+    showToast("Не получилось скопировать. Попробуй ещё раз.");
   }
+}
+
+function copyAll(){
+  if(!currentNames.length)return;
+  copyText(currentNames.join("\n"),"Все ники скопированы! 📋");
 }
 
 function generate(){
   const style=document.getElementById("style").value;
   const category=document.getElementById("category").value;
   const amount=Number(document.getElementById("amount").value);
+  const base=cleanBase(document.getElementById("customWord").value);
+  const addNumbers=document.getElementById("includeNumbers").checked;
+  const addUnderscore=document.getElementById("includeUnderscore").checked;
+  const [minLength,maxLength]=getLengthLimits();
+
+  if(document.getElementById("customWord").value.trim()&&!base){
+    showToast("Введи слово буквами или цифрами.");
+    return;
+  }
 
   const names=[];
   let attempts=0;
+  const maxAttempts=amount*250;
 
-  while(names.length<amount&&attempts<amount*150){
-    const name=makeName(style,category);
+  while(names.length<amount&&attempts<maxAttempts){
+    const name=makeName(
+      style,category,base,minLength,maxLength,
+      addNumbers,addUnderscore
+    );
 
-    if(!used.has(name)&&!names.includes(name)){
+    if(name&&!used.has(name)&&!names.includes(name)){
       names.push(name);
       used.add(name);
     }
-
     attempts++;
   }
 
   currentNames=names;
   history=[...names,...history].slice(0,200);
+  used=new Set(history);
 
   localStorage.setItem("namelab_history",JSON.stringify(history));
-
   renderResults();
   renderHistory();
 
-  if(names.length<amount){
-    showToast("Создано "+names.length+" новых ников");
+  document.getElementById("copyAll").disabled=!names.length;
+
+  if(names.length===amount){
+    showToast("Готово! Создано "+names.length+" ников ✦");
   }else{
-    showToast("Готово! Новые ники созданы ✦");
+    showToast("Создано "+names.length+" ников. Измени настройки для новых вариантов.");
   }
 }
 
@@ -817,23 +654,23 @@ function createRow(name,mode){
   const copy=document.createElement("button");
   copy.textContent="📋";
   copy.title="Копировать";
-  copy.onclick=()=>copyName(name);
+  copy.onclick=()=>copyText(name,"Ник скопирован!");
   actions.appendChild(copy);
 
-  if(mode!=="favorite"){
+  if(mode==="favorite"){
+    const remove=document.createElement("button");
+    remove.className="star";
+    remove.textContent="×";
+    remove.title="Удалить из избранного";
+    remove.onclick=()=>toggleFavorite(name);
+    actions.appendChild(remove);
+  }else{
     const star=document.createElement("button");
     star.className="star";
     star.textContent=favorites.includes(name)?"★":"☆";
     star.title="Добавить или убрать из избранного";
     star.onclick=()=>toggleFavorite(name);
     actions.appendChild(star);
-  }else{
-    const remove=document.createElement("button");
-    remove.className="star";
-    remove.textContent="×";
-    remove.title="Убрать из избранного";
-    remove.onclick=()=>toggleFavorite(name);
-    actions.appendChild(remove);
   }
 
   row.append(span,actions);
@@ -844,8 +681,10 @@ function renderResults(){
   const box=document.getElementById("results");
   box.innerHTML="";
 
+  document.getElementById("copyAll").disabled=!currentNames.length;
+
   if(!currentNames.length){
-    box.innerHTML='<p class="empty">Новых ников пока нет. Нажми кнопку генерации!</p>';
+    box.innerHTML='<p class="empty">Твои новые ники появятся здесь ✨</p>';
     return;
   }
 
@@ -855,14 +694,13 @@ function renderResults(){
 function toggleFavorite(name){
   if(favorites.includes(name)){
     favorites=favorites.filter(item=>item!==name);
-    showToast("Убрано из избранного");
+    showToast("Удалено из избранного");
   }else{
     favorites.push(name);
     showToast("Добавлено в избранное ⭐");
   }
 
   localStorage.setItem("namelab_favorites",JSON.stringify(favorites));
-
   renderFavorites();
   renderResults();
   renderHistory();
@@ -870,8 +708,10 @@ function toggleFavorite(name){
 
 function renderFavorites(){
   const box=document.getElementById("favorites");
-  box.innerHTML="";
+  const search=document.getElementById("favSearch").value.trim().toLowerCase();
+  const filtered=favorites.filter(name=>name.toLowerCase().includes(search));
 
+  box.innerHTML="";
   document.getElementById("favCount").textContent=favorites.length+" сохранено";
 
   if(!favorites.length){
@@ -879,13 +719,17 @@ function renderFavorites(){
     return;
   }
 
-  favorites.forEach(name=>box.appendChild(createRow(name,"favorite")));
+  if(!filtered.length){
+    box.innerHTML='<p class="empty">Ничего не найдено.</p>';
+    return;
+  }
+
+  filtered.forEach(name=>box.appendChild(createRow(name,"favorite")));
 }
 
 function renderHistory(){
   const box=document.getElementById("history");
   box.innerHTML="";
-
   document.getElementById("historyCount").textContent=history.length+" последних вариантов";
 
   if(!history.length){
@@ -901,6 +745,7 @@ function clearHistory(){
 
   if(confirm("Очистить всю историю генераций?")){
     history=[];
+    used=new Set();
     localStorage.setItem("namelab_history",JSON.stringify(history));
     renderHistory();
     showToast("История очищена");
