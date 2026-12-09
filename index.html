@@ -4,32 +4,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NameLab — Username & Brand Studio</title>
-<meta name="description" content="NameLab — генератор ников и студия создания брендов">
+<title>NameLab — Username Studio</title>
+<meta name="description" content="NameLab — студия генерации ников и создания брендов">
 
 <style>
 :root{
- --bg:#091020;
- --panel:#111c31;
- --panel2:#172640;
+ --bg:#080f20;
+ --panel:#101c32;
+ --panel2:#172743;
  --text:#f2f7ff;
  --muted:#91a7c7;
- --accent:#55a7ff;
- --accent2:#247ce0;
- --border:rgba(85,167,255,.2);
- --field:#172640;
- --soft:rgba(85,167,255,.1);
- --shadow:rgba(0,0,0,.3);
+ --accent:#59adff;
+ --accent2:#287ee0;
+ --border:rgba(89,173,255,.19);
+ --field:#172743;
+ --soft:rgba(89,173,255,.1);
+ --shadow:rgba(0,0,0,.32);
 }
 body[data-theme="light"]{
  --bg:#f1f5fc;
- --panel:#fff;
+ --panel:#ffffff;
  --panel2:#e8effa;
  --text:#14243b;
  --muted:#637792;
  --accent:#247fe0;
  --accent2:#1267c4;
- --border:rgba(36,127,224,.2);
+ --border:rgba(36,127,224,.19);
  --field:#edf3fb;
  --soft:rgba(36,127,224,.09);
  --shadow:rgba(30,70,120,.1);
@@ -63,7 +63,7 @@ header{
 }
 .logo{font-size:25px;font-weight:900;letter-spacing:-1px}
 .logo span{color:var(--accent)}
-.nav-links{display:flex;gap:19px;color:var(--muted);font-size:13px}
+.nav-links{display:flex;gap:20px;color:var(--muted);font-size:13px}
 .nav-links a:hover{color:var(--accent)}
 .theme-button,.secondary-action,.clear-button{
  background:var(--panel2);
@@ -77,12 +77,12 @@ header{
 .theme-button:hover,.secondary-action:hover{border-color:var(--accent)}
 
 .hero{
- min-height:470px;
+ min-height:480px;
  display:grid;
  grid-template-columns:1.15fr .85fr;
  align-items:center;
  gap:40px;
- padding:60px 0 70px;
+ padding:65px 0;
 }
 .eyebrow{
  display:inline-flex;
@@ -136,15 +136,28 @@ header{
  background:linear-gradient(145deg,var(--panel2),var(--panel));
  border:1px solid var(--border);
  border-radius:23px;
- padding:24px;
- box-shadow:0 25px 70px var(--shadow);
+ padding:25px;
+ box-shadow:0 25px 75px var(--shadow);
  position:relative;
  overflow:hidden;
 }
-.preview-top{display:flex;justify-content:space-between;margin-bottom:26px}
+.preview:before{
+ content:"";
+ position:absolute;
+ width:200px;height:200px;
+ background:var(--soft);
+ filter:blur(70px);
+ right:-70px;top:-70px;
+}
+.preview-top{
+ display:flex;
+ justify-content:space-between;
+ margin-bottom:26px;
+ position:relative;
+}
 .preview-label{font-size:12px;color:var(--muted)}
 .live{font-size:11px;color:var(--accent)}
-.preview-title{font-size:21px;font-weight:bold;margin-bottom:8px}
+.preview-title{font-size:21px;font-weight:bold;margin-bottom:8px;position:relative}
 .preview-description{color:var(--muted);font-size:13px;margin-bottom:20px}
 .sample{
  background:var(--bg);
@@ -164,23 +177,23 @@ header{
  font-size:12px;
 }
 
-.stats-bar{
+.quick-stats{
  display:grid;
  grid-template-columns:repeat(4,1fr);
  gap:12px;
- margin-bottom:25px;
+ margin-bottom:30px;
 }
 .stat-card{
  background:var(--panel);
  border:1px solid var(--border);
- border-radius:13px;
- padding:17px;
+ border-radius:14px;
+ padding:18px;
 }
 .stat-card strong{
  display:block;
  color:var(--accent);
  font-size:23px;
- margin-bottom:5px;
+ margin-bottom:6px;
 }
 .stat-card span{font-size:11px;color:var(--muted)}
 
@@ -189,9 +202,9 @@ section.section{padding:53px 0}
 .section-heading h2{font-size:31px;margin:0 0 10px;letter-spacing:-1px}
 .section-heading p{color:var(--muted);line-height:1.6;margin:0}
 
-.features{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
 .feature{
- padding:19px;
+ padding:20px;
  background:var(--panel);
  border:1px solid var(--border);
  border-radius:15px;
@@ -199,15 +212,14 @@ section.section{padding:53px 0}
 }
 .feature:hover{transform:translateY(-4px);border-color:var(--accent)}
 .feature-icon{
- width:41px;height:41px;
+ width:42px;height:42px;
  border-radius:12px;
  background:var(--soft);
- display:grid;
- place-items:center;
+ display:grid;place-items:center;
  font-size:21px;
  margin-bottom:15px;
 }
-.feature h3{margin:0 0 8px;font-size:14px}
+.feature h3{margin:0 0 8px;font-size:15px}
 .feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
 
 .panel{
@@ -219,7 +231,7 @@ section.section{padding:53px 0}
 .controls{
  display:grid;
  grid-template-columns:repeat(3,1fr);
- gap:13px;
+ gap:14px;
 }
 label{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
 select,input[type="text"],input[type="search"]{
@@ -248,8 +260,11 @@ select:focus,input:focus{border-color:var(--accent)}
 }
 .check-options{display:flex;gap:17px;flex-wrap:wrap}
 .check-options label{
- display:flex;align-items:center;gap:7px;
- margin:0;color:var(--text);
+ display:flex;
+ align-items:center;
+ gap:7px;
+ margin:0;
+ color:var(--text);
 }
 .check-options input{accent-color:var(--accent);width:16px;height:16px}
 .generate-button{
@@ -308,7 +323,7 @@ select:focus,input:focus{border-color:var(--accent)}
 }
 .actions button:hover{border-color:var(--accent);color:var(--accent)}
 .actions .star{color:#e6b84e}
-.folder-select{width:100px;padding:7px 4px;font-size:10px}
+.folder-select{width:95px;padding:7px 4px;font-size:10px}
 .empty{text-align:center;color:var(--muted);padding:17px;font-size:13px}
 .tip{font-size:12px;line-height:1.6;color:var(--muted);margin:14px 0 0}
 
@@ -323,9 +338,15 @@ select:focus,input:focus{border-color:var(--accent)}
 .ai-description{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:13px}
 .ai-box input{margin-bottom:10px}
 .ai-button{
- width:100%;padding:14px;border:0;border-radius:10px;
- color:#071528;background:var(--accent);font-weight:bold;
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:10px;
+ color:#071528;
+ background:var(--accent);
+ font-weight:bold;
 }
+.ai-button:hover{background:var(--accent2);color:white}
 
 .saved-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .saved-panel{
@@ -350,61 +371,6 @@ select:focus,input:focus{border-color:var(--accent)}
 .folder-controls{display:flex;gap:8px;margin:12px 0}
 .folder-controls input{min-width:0}
 .folder-filter{margin-bottom:10px}
-
-.two-column{display:grid;grid-template-columns:1fr 1fr;gap:17px}
-.battle-card{
- background:var(--panel2);
- border:1px solid var(--border);
- border-radius:16px;
- padding:25px 17px;
- text-align:center;
-}
-.battle-vs{font-size:13px;color:var(--accent);font-weight:bold;margin:15px 0}
-.battle-name{font-size:23px;font-weight:bold;overflow-wrap:anywhere;margin:16px 0}
-.battle-vote{
- width:100%;
- padding:13px;
- background:var(--accent);
- color:#071528;
- border:0;
- border-radius:10px;
- font-weight:bold;
-}
-.battle-vote:hover{background:var(--accent2);color:white}
-.battle-score{font-size:12px;color:var(--muted);margin-top:9px}
-
-.check-result{
- margin-top:14px;
- padding:17px;
- border:1px solid var(--border);
- background:var(--panel2);
- border-radius:12px;
-}
-.check-status{font-weight:bold;margin-bottom:7px}
-.status-good{color:#50d49a}
-.status-bad{color:#f18a8a}
-.status-neutral{color:var(--accent)}
-.brand-result{
- margin-top:20px;
- padding:20px;
- border-radius:15px;
- border:1px solid var(--border);
- background:var(--panel2);
-}
-.palette{display:flex;gap:9px;margin:16px 0;flex-wrap:wrap}
-.swatch{
- width:56px;height:56px;border-radius:12px;
- border:1px solid rgba(255,255,255,.2);
- position:relative;
-}
-.swatch span{
- position:absolute;top:61px;left:0;
- width:75px;font-size:9px;color:var(--muted);
-}
-.palette-wrap{padding-bottom:18px}
-.brand-result h3{font-size:22px;margin:8px 0}
-.brand-concept{line-height:1.6;color:var(--muted);font-size:13px}
-.brand-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
 
 .profile-card{
  background:var(--panel);
@@ -431,41 +397,56 @@ select:focus,input:focus{border-color:var(--accent)}
 }
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .stat{
- background:var(--panel2);border:1px solid var(--border);
- border-radius:12px;padding:17px 8px;text-align:center;
+ background:var(--panel2);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:17px 8px;
+ text-align:center;
 }
 .stat strong{display:block;font-size:23px;color:var(--accent);margin-bottom:7px}
 .stat span{font-size:10px;color:var(--muted)}
 
 .achievements{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:17px}
 .achievement{
- padding:14px;background:var(--panel2);
- border:1px solid var(--border);border-radius:12px;
+ padding:14px;
+ background:var(--panel2);
+ border:1px solid var(--border);
+ border-radius:12px;
  opacity:.55;
 }
-.achievement.unlocked{
- opacity:1;border-color:var(--accent);
-}
+.achievement.unlocked{opacity:1;border-color:var(--accent)}
 .achievement-icon{font-size:23px;margin-bottom:8px}
 .achievement strong{font-size:12px;display:block;margin-bottom:5px}
 .achievement small{font-size:10px;color:var(--muted);line-height:1.5}
 
 footer{
  border-top:1px solid var(--border);
- padding:27px 0;margin-top:30px;
+ padding:27px 0;
+ margin-top:30px;
 }
 .footer-inner{
- display:flex;justify-content:space-between;gap:15px;
- flex-wrap:wrap;color:var(--muted);font-size:12px;
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ flex-wrap:wrap;
+ color:var(--muted);
+ font-size:12px;
 }
 .toast{
- position:fixed;bottom:22px;left:50%;
+ position:fixed;
+ bottom:22px;
+ left:50%;
  transform:translate(-50%,20px);
- background:var(--panel2);color:var(--text);
+ background:var(--panel2);
+ color:var(--text);
  border:1px solid var(--accent);
- border-radius:10px;padding:12px 17px;
- font-size:13px;opacity:0;pointer-events:none;
- transition:.25s;z-index:30;
+ border-radius:10px;
+ padding:12px 17px;
+ font-size:13px;
+ opacity:0;
+ pointer-events:none;
+ transition:.25s;
+ z-index:30;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -475,13 +456,13 @@ footer{
 @media(max-width:760px){
  .hero{grid-template-columns:1fr;gap:28px;padding-top:45px}
  .controls{grid-template-columns:1fr}
- .saved-grid,.two-column{grid-template-columns:1fr}
+ .saved-grid{grid-template-columns:1fr}
  .profile-card{grid-template-columns:1fr}
- .nav-links{gap:10px;font-size:11px}
+ .nav-links{gap:10px;font-size:11px;flex-wrap:wrap;justify-content:center}
 }
 @media(max-width:520px){
  .nav{flex-wrap:wrap;padding:12px 0}
- .nav-links{order:3;width:100%;justify-content:center;flex-wrap:wrap}
+ .nav-links{order:3;width:100%}
  .hero h1{font-size:43px;letter-spacing:-2px}
  .panel{padding:15px}
  .section-heading h2{font-size:27px}
@@ -489,7 +470,7 @@ footer{
  .result-toolbar{align-items:flex-start;flex-direction:column}
  .features{grid-template-columns:1fr 1fr}
  .feature{padding:14px}
- .folder-select{width:83px}
+ .folder-select{width:80px}
  .profile-fields{grid-template-columns:1fr 90px}
  .stats-grid{gap:5px}
  .stat{padding:12px 4px}
@@ -507,9 +488,9 @@ footer{
  <nav class="nav-links">
   <a href="#features">Возможности</a>
   <a href="#generator">Генератор</a>
-  <a href="#battle">Баттл</a>
   <a href="#checker">Проверка</a>
   <a href="#brand">Brand Pack</a>
+  <a href="#saved">Избранное</a>
   <a href="#cabinet">Профиль</a>
  </nav>
  <button class="theme-button" id="themeToggle" onclick="toggleTheme()">☀️ Светлая тема</button>
@@ -548,10 +529,10 @@ footer{
  </div>
 </section>
 
-<div class="stats-bar">
+<div class="quick-stats">
  <div class="stat-card"><strong id="topGenerated">0</strong><span>Создано ников</span></div>
  <div class="stat-card"><strong id="topFavorites">0</strong><span>Избранное</span></div>
- <div class="stat-card"><strong id="topBattles">0</strong><span>Победы в баттлах</span></div>
+ <div class="stat-card"><strong id="topBrands">0</strong><span>Brand Pack</span></div>
  <div class="stat-card"><strong id="topAchievements">0</strong><span>Достижения</span></div>
 </div>
 
@@ -565,7 +546,6 @@ footer{
   <article class="feature"><div class="feature-icon">🔀</div><h3>Микс стилей</h3><p>Объединяй Gaming, Luxury, Minimal и Aesthetic.</p></article>
   <article class="feature"><div class="feature-icon">💯</div><h3>Оценка ников</h3><p>Сравнивай варианты по ориентировочному баллу.</p></article>
   <article class="feature"><div class="feature-icon">📁</div><h3>Коллекции</h3><p>Раскладывай любимые ники по своим папкам.</p></article>
-  <article class="feature"><div class="feature-icon">🏆</div><h3>Достижения</h3><p>Открывай награды за активность.</p></article>
  </div>
 </section>
 
@@ -651,7 +631,10 @@ footer{
 
   <div class="ai-box">
    <div class="ai-title">🧠 Конструктор идей</div>
-   <p class="ai-description">Опиши желаемый ник: например, «короткий загадочный ник для игр» или «элегантный ник в стиле luxury».</p>
+   <p class="ai-description">
+    Опиши желаемый ник: например, «короткий загадочный ник для игр»
+    или «элегантный ник в стиле luxury».
+   </p>
    <input type="text" id="aiPrompt" maxlength="200" placeholder="Опиши свой идеальный ник...">
    <button class="ai-button" onclick="aiGenerate()">✨ Подобрать по описанию</button>
    <p class="tip">Подбор параметров работает локально по ключевым словам. Внешняя AI-модель пока не подключена.</p>
@@ -663,34 +646,7 @@ footer{
    <button class="secondary-action" id="copyAll" onclick="copyAll()" disabled>📋 Копировать все</button>
   </div>
   <div class="results" id="results"><p class="empty">Твои новые ники появятся здесь ✨</p></div>
-  <p class="tip">★ Сохраняет ник. 🔄 создаёт новый вариант вместо выбранного.</p>
- </div>
-</section>
-
-<section class="section" id="battle">
- <div class="section-heading">
-  <h2>⚔️ Nickname Battle</h2>
-  <p>Сравни два варианта и выбери тот, который нравится больше.</p>
- </div>
- <div class="panel">
-  <div class="two-column">
-   <div class="battle-card">
-    <div class="count">ВАРИАНТ A</div>
-    <div class="battle-name" id="battleA">neovex</div>
-    <div class="battle-score" id="battleScoreA">Побед: 0</div>
-    <button class="battle-vote" onclick="voteBattle('A')">Выбрать A</button>
-   </div>
-   <div class="battle-card">
-    <div class="count">ВАРИАНТ B</div>
-    <div class="battle-name" id="battleB">velvetora</div>
-    <div class="battle-score" id="battleScoreB">Побед: 0</div>
-    <button class="battle-vote" onclick="voteBattle('B')">Выбрать B</button>
-   </div>
-  </div>
-  <div class="result-toolbar">
-   <span class="tip" id="battleTotal">Всего голосований: 0</span>
-   <button class="secondary-action" onclick="startBattle()">🔄 Другие ники</button>
-  </div>
+  <p class="tip">☆ сохраняет ник. 🔄 создаёт новый вариант вместо выбранного.</p>
  </div>
 </section>
 
@@ -710,20 +666,20 @@ footer{
     </select>
    </div>
    <div style="grid-column:span 2">
-    <label for="checkUsername">Ник для проверки</label>
-    <input id="checkUsername" type="text" maxlength="40" placeholder="Например: MoonStar2026">
+    <label for="usernameInput">Ник для проверки</label>
+    <input id="usernameInput" type="text" maxlength="40" placeholder="Например: MoonStar2026">
    </div>
   </div>
-  <button class="generate-button" onclick="checkUsername()">Проверить формат</button>
+  <button class="generate-button" onclick="runUsernameCheck()">Проверить формат</button>
   <div id="checkResult"></div>
-  <p class="tip">Проверяется только примерный формат: допустимые символы и длина. Свободен ли ник на самой платформе, эта проверка не определяет.</p>
+  <p class="tip">Проверяется только примерный формат: длина и символы. Занятость ника на самой платформе этим инструментом не определяется.</p>
  </div>
 </section>
 
 <section class="section" id="brand">
  <div class="section-heading">
   <h2>✦ Brand Pack Studio</h2>
-  <p>Создай концепцию своего бренда на основе названия.</p>
+  <p>Создай визуальную концепцию своего проекта.</p>
  </div>
  <div class="panel">
   <div class="controls">
@@ -770,9 +726,7 @@ footer{
    </div>
    <input type="search" id="favSearch" placeholder="🔎 Найти ник..." oninput="renderFavorites()">
    <label for="folderFilter" style="margin-top:12px">Показать папку</label>
-   <select class="folder-filter" id="folderFilter" onchange="renderFavorites()">
-    <option value="*">Все папки</option>
-   </select>
+   <select class="folder-filter" id="folderFilter" onchange="renderFavorites()"><option value="*">Все папки</option></select>
    <div class="folder-controls">
     <input id="newFolder" type="text" maxlength="24" placeholder="Название новой папки">
     <button class="secondary-action" onclick="addFolder()">+ Создать</button>
@@ -804,23 +758,16 @@ footer{
   <div>
    <div class="profile-info">
     <div class="avatar" id="avatarPreview">🚀</div>
-    <div>
-     <h3 id="profileGreeting">Мой профиль</h3>
-     <p>Участник NameLab</p>
-    </div>
+    <div><h3 id="profileGreeting">Мой профиль</h3><p>Участник NameLab</p></div>
    </div>
    <label for="profileName">Имя профиля</label>
    <div class="profile-fields">
     <input id="profileName" type="text" maxlength="24" placeholder="Твоё имя">
     <select id="profileAvatar">
-     <option value="🚀">🚀</option>
-     <option value="💙">💙</option>
-     <option value="⭐">⭐</option>
-     <option value="🎮">🎮</option>
-     <option value="🌙">🌙</option>
-     <option value="🪐">🪐</option>
-     <option value="🐱">🐱</option>
-     <option value="⚡">⚡</option>
+     <option value="🚀">🚀</option><option value="💙">💙</option>
+     <option value="⭐">⭐</option><option value="🎮">🎮</option>
+     <option value="🌙">🌙</option><option value="🪐">🪐</option>
+     <option value="🐱">🐱</option><option value="⚡">⚡</option>
     </select>
    </div>
    <button class="save-profile" onclick="saveProfile()">Сохранить профиль</button>
@@ -830,14 +777,14 @@ footer{
    <div class="stats-grid">
     <div class="stat"><strong id="statGenerated">0</strong><span>Создано</span></div>
     <div class="stat"><strong id="statFavorites">0</strong><span>Избранное</span></div>
-    <div class="stat"><strong id="statBattles">0</strong><span>Победы</span></div>
+    <div class="stat"><strong id="statBrands">0</strong><span>Brand Pack</span></div>
    </div>
    <p class="tip">Статистика обновляется автоматически.</p>
   </div>
  </div>
  <div class="section-heading" style="margin-top:30px">
   <h2 style="font-size:23px">🏆 Достижения</h2>
-  <p>Выполняй задания и открывай награды.</p>
+  <p>Открывай новые награды за активность.</p>
  </div>
  <div class="achievements" id="achievements"></div>
 </section>
@@ -855,6 +802,8 @@ footer{
 <div class="toast" id="toast"></div>
 
 <script>
+"use strict";
+
 /* СЛОВАРИ */
 const roots={
  minimal:"nex vex luma nora kairo zuno mira velo nivo sora luno rivo aero movo taro zena kivo melo runa viro elva nilo xeno lira kora mavi rino",
@@ -862,7 +811,6 @@ const roots={
  gaming:"shadow venom ghost blaze storm raven frost vortex phantom strike hunter reaper zero drift toxic sniper wrath dark wolf cyber inferno thunder havoc falcon titan rogue",
  aesthetic:"moon cloud dream bloom misty lavender pearl angel sunny velour daisy honey lilac starlight rosie fairy flora glow soft melody serene petal vanilla cherry mellow"
 };
-
 const endings=["a","o","i","ix","ex","on","er","ly","ora","ium"];
 const suffixes=["x","ix","io","ify","ly","ex","on","er","a","o","z","y","lab","hub","zone","wave","core","verse","ora","nova","ium","ster","line","flow","space","world","nest","base"];
 const prefixes=["neo","the","its","real","hey","my","go","ultra","super","mini","cyber","dark","pro","one","meta","hyper","next","pure","hello","true","just","only","x","im","team","no"];
@@ -871,7 +819,6 @@ const categoryWords={
  games:["play","frag","raid","quest","loot","rank","clutch","arena","win","battle","skill","level"],
  brand:["studio","labs","works","made","design","creative","media","house","craft","vision","brand","concept"]
 };
-
 const translations={
  а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"yo",ж:"zh",з:"z",
  и:"i",й:"y",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",
@@ -879,6 +826,41 @@ const translations={
  щ:"shch",ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya"
 };
 
+/* ПРЕЖНИЕ ДАННЫЕ СОХРАНЯЮТСЯ */
+function loadList(key){
+ try{
+  const value=JSON.parse(localStorage.getItem(key)||"[]");
+  return Array.isArray(value)?value.filter(x=>typeof x==="string"):[];
+ }catch(error){return [];}
+}
+function loadObject(key){
+ try{
+  const value=JSON.parse(localStorage.getItem(key)||"{}");
+  return value&&typeof value==="object"&&!Array.isArray(value)?value:{};
+ }catch(error){return {};}
+}
+function loadProfile(){
+ try{
+  return JSON.parse(localStorage.getItem("namelab_profile")||'{"name":"Creator","avatar":"🚀"}');
+ }catch(error){return {name:"Creator",avatar:"🚀"};}
+}
+
+let favorites=loadList("namelab_favorites");
+let history=loadList("namelab_history").slice(0,200);
+let folders=loadList("namelab_folders");
+if(!folders.includes("Общее"))folders.unshift("Общее");
+
+let favoriteFolder=loadObject("namelab_favorite_folders");
+let used=new Set([...history,...favorites]);
+let currentNames=[];
+let lastConfig=null;
+let profile=loadProfile();
+let totalGenerated=Number(localStorage.getItem("namelab_total_generated")||0);
+let brandCount=Number(localStorage.getItem("namelab_brand_count")||0);
+let currentBrand=null;
+let toastTimer=0;
+
+/* 250 ОСНОВ НА КАЖДЫЙ СТИЛЬ */
 const wordBanks={};
 Object.keys(roots).forEach(style=>{
  const list=[];
@@ -891,53 +873,15 @@ Object.keys(roots).forEach(style=>{
  wordBanks[style]=list.slice(0,250);
 });
 
-/* СОХРАНЕНИЕ */
-function loadList(key){
- try{
-  const value=JSON.parse(localStorage.getItem(key)||"[]");
-  return Array.isArray(value)?value.filter(x=>typeof x==="string"):[];
- }catch(error){return []}
-}
-function loadObject(key){
- try{
-  const value=JSON.parse(localStorage.getItem(key)||"{}");
-  return value&&typeof value==="object"&&!Array.isArray(value)?value:{};
- }catch(error){return {}}
-}
-function loadProfile(){
- try{
-  return JSON.parse(localStorage.getItem("namelab_profile")||'{"name":"Creator","avatar":"🚀"}');
- }catch(error){return {name:"Creator",avatar:"🚀"}}
-}
-let favorites=loadList("namelab_favorites");
-let history=loadList("namelab_history").slice(0,200);
-let folders=loadList("namelab_folders");
-if(!folders.includes("Общее"))folders.unshift("Общее");
-let favoriteFolder=loadObject("namelab_favorite_folders");
-let used=new Set([...history,...favorites]);
-let currentNames=[];
-let lastConfig=null;
-let profile=loadProfile();
-let totalGenerated=Number(localStorage.getItem("namelab_total_generated")||0);
-let battleWins=loadObject("namelab_battle_wins");
-let battleVotes=Number(localStorage.getItem("namelab_battle_votes")||0);
-let brandCount=Number(localStorage.getItem("namelab_brand_count")||0);
-let brandPack=loadObject("namelab_brand_pack");
-let toastTimer=0;
-let battlePair=[];
-
-function saveFolders(){localStorage.setItem("namelab_folders",JSON.stringify(folders))}
-function saveFavoriteFolders(){localStorage.setItem("namelab_favorite_folders",JSON.stringify(favoriteFolder))}
-function random(arr){return arr[Math.floor(Math.random()*arr.length)]}
-function loadTheme(){return localStorage.getItem("namelab_theme")==="light"?"light":"dark"}
-
+/* ТЕМА И ОБЩИЕ ФУНКЦИИ */
+function random(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function loadTheme(){return localStorage.getItem("namelab_theme")==="light"?"light":"dark";}
 function applyTheme(theme){
  document.body.dataset.theme=theme;
  localStorage.setItem("namelab_theme",theme);
  document.getElementById("themeToggle").textContent=theme==="dark"?"☀️ Светлая тема":"🌙 Тёмная тема";
 }
-function toggleTheme(){applyTheme(document.body.dataset.theme==="dark"?"light":"dark")}
-
+function toggleTheme(){applyTheme(document.body.dataset.theme==="dark"?"light":"dark");}
 function showToast(message){
  const toast=document.getElementById("toast");
  toast.textContent=message;
@@ -949,7 +893,7 @@ async function copyText(value,message){
  try{
   await navigator.clipboard.writeText(value);
   showToast(message);
- }catch(error){showToast("Не получилось скопировать. Попробуй ещё раз.")}
+ }catch(error){showToast("Не получилось скопировать. Попробуй ещё раз.");}
 }
 function cleanBase(value){
  let result="";
@@ -1016,6 +960,14 @@ function makeCandidate(config){
  }
  return name;
 }
+function passesFilters(name,config){
+ const letters=name.toLowerCase().replace(/[^a-z]/g,"");
+ if(!letters)return false;
+ if(config.first&&letters[0]!==config.first)return false;
+ if(config.last&&letters[letters.length-1]!==config.last)return false;
+ if(name.length<config.minLength||name.length>config.maxLength)return false;
+ return true;
+}
 
 /* ОЦЕНКА НИКОВ */
 function rateName(name){
@@ -1027,12 +979,10 @@ function rateName(name){
  else if(len>=4&&len<=14)score+=15;
  else if(len<=18)score+=7;
  else score-=9;
- const unique=new Set(base).size/base.length;
- score+=Math.round(unique*13);
- const vowels=(base.match(/[aeiouy]/g)||[]).length;
- const ratio=vowels/base.length;
- if(ratio>=.25&&ratio<=.55)score+=12;
- else if(ratio>=.18&&ratio<=.65)score+=6;
+ score+=Math.round(new Set(base).size/base.length*13);
+ const vowels=(base.match(/[aeiouy]/g)||[]).length/base.length;
+ if(vowels>=.25&&vowels<=.55)score+=12;
+ else if(vowels>=.18&&vowels<=.65)score+=6;
  else score-=5;
  if(/([a-z])\1\1/.test(base))score-=10;
  if(/[_0-9]/.test(name))score-=4;
@@ -1046,14 +996,7 @@ function ratingLabel(score){
  return "На любителя";
 }
 
-function passesFilters(name,config){
- const letters=name.toLowerCase().replace(/[^a-z]/g,"");
- if(!letters)return false;
- if(config.first&&letters[0]!==config.first)return false;
- if(config.last&&letters[letters.length-1]!==config.last)return false;
- if(name.length<config.minLength||name.length>config.maxLength)return false;
- return true;
-}
+/* СОЗДАНИЕ И ЗАМЕНА НИКОВ */
 function pickNames(config,amount,excluded){
  const result=[];
  let attempts=0;
@@ -1088,7 +1031,7 @@ function rerollOne(oldName){
  if(!lastConfig)return;
  const excluded=new Set(currentNames.filter(name=>name!==oldName));
  const results=pickNames(lastConfig,1,excluded);
- if(!results.length){showToast("Не нашлось замены. Измени фильтры.");return}
+ if(!results.length){showToast("Не нашлось замены. Измени фильтры.");return;}
  const newName=results[0];
  currentNames=currentNames.map(name=>name===oldName?newName:name);
  used.add(newName);
@@ -1100,15 +1043,17 @@ function rerollOne(oldName){
  showToast("Ник заменён! 🔄");
 }
 
-/* РЕЗУЛЬТАТЫ И ИЗБРАННОЕ */
+/* РЕЗУЛЬТАТЫ */
 function createRow(name,mode){
  const row=document.createElement("div");
  row.className="name";
+
  const main=document.createElement("div");
  main.className="name-main";
  const title=document.createElement("strong");
  title.textContent=name;
  main.appendChild(title);
+
  const score=rateName(name);
  const rating=document.createElement("div");
  rating.className="name-rating";
@@ -1160,9 +1105,7 @@ function createRow(name,mode){
    renderFavorites();
   };
   actions.appendChild(folder);
- }
 
- if(mode==="favorite"){
   const remove=document.createElement("button");
   remove.className="star";remove.textContent="×";
   remove.title="Удалить из избранного";
@@ -1172,7 +1115,7 @@ function createRow(name,mode){
   const star=document.createElement("button");
   star.className="star";
   star.textContent=favorites.includes(name)?"★":"☆";
-  star.title="Избранное";
+  star.title="Добавить в избранное";
   star.onclick=()=>toggleFavorite(name);
   actions.appendChild(star);
  }
@@ -1183,7 +1126,7 @@ function renderResults(){
  const box=document.getElementById("results");
  box.innerHTML="";
  document.getElementById("copyAll").disabled=!currentNames.length;
- document.getElementById("resultTitle").textContent="Результаты генерации ("+currentNames.length+")";
+ document.getElementById("resultTitle").textContent="Результаты ("+currentNames.length+")";
  if(!currentNames.length){
   box.innerHTML='<p class="empty">Твои новые ники появятся здесь ✨</p>';
   return;
@@ -1193,30 +1136,19 @@ function renderResults(){
 function copyAll(){
  if(currentNames.length)copyText(currentNames.join("\n"),"Все ники скопированы!");
 }
-function toggleFavorite(name){
- if(favorites.includes(name)){
-  favorites=favorites.filter(item=>item!==name);
-  delete favoriteFolder[name];
-  showToast("Удалено из избранного");
- }else{
-  favorites.push(name);
-  favoriteFolder[name]="Общее";
-  showToast("Добавлено в избранное ⭐");
- }
- localStorage.setItem("namelab_favorites",JSON.stringify(favorites));
- saveFavoriteFolders();
- renderFavorites();renderResults();renderHistory();renderStats();renderAchievements();
-}
 
-/* ПАПКИ */
+/* ИЗБРАННОЕ И ПАПКИ */
 function folderFor(name){
  const folder=favoriteFolder[name];
  return folders.includes(folder)?folder:"Общее";
 }
+function saveFavoriteFolders(){
+ localStorage.setItem("namelab_favorite_folders",JSON.stringify(favoriteFolder));
+}
 function addFolder(){
  const input=document.getElementById("newFolder");
  const name=input.value.trim().slice(0,24);
- if(!name){showToast("Введи название папки.");return}
+ if(!name){showToast("Введи название папки.");return;}
  if(folders.some(folder=>folder.toLowerCase()===name.toLowerCase())){
   showToast("Такая папка уже существует.");return;
  }
@@ -1252,6 +1184,20 @@ function renderFavorites(){
  }
  filtered.forEach(name=>box.appendChild(createRow(name,"favorite")));
 }
+function toggleFavorite(name){
+ if(favorites.includes(name)){
+  favorites=favorites.filter(item=>item!==name);
+  delete favoriteFolder[name];
+  showToast("Удалено из избранного");
+ }else{
+  favorites.push(name);
+  favoriteFolder[name]="Общее";
+  showToast("Добавлено в избранное ⭐");
+ }
+ localStorage.setItem("namelab_favorites",JSON.stringify(favorites));
+ saveFavoriteFolders();
+ renderFavorites();renderResults();renderHistory();renderStats();renderAchievements();
+}
 function renderHistory(){
  const box=document.getElementById("history");
  box.innerHTML="";
@@ -1272,33 +1218,28 @@ function clearHistory(){
  }
 }
 function copyFavorites(){
- if(!favorites.length){showToast("Избранное пока пустое.");return}
+ if(!favorites.length){showToast("Избранное пока пустое.");return;}
  copyText(favorites.join("\n"),"Избранное скопировано!");
 }
-function downloadFavorites(){
- if(!favorites.length){showToast("Избранное пока пустое.");return}
- downloadText("NameLab — Избранное\n\n"+favorites.join("\n"),"namelab-favorites.txt");
- showToast("Список подготовлен!");
-}
-
-/* PNG-КАРТОЧКА */
 function downloadText(contents,filename){
  const blob=new Blob([contents],{type:"text/plain;charset=utf-8"});
  const url=URL.createObjectURL(blob);
  const link=document.createElement("a");
  link.href=url;link.download=filename;
- document.body.appendChild(link);link.click();link.remove();
+ document.body.appendChild(link);
+ link.click();link.remove();
  URL.revokeObjectURL(url);
 }
-function saveCanvas(canvas,filename){
- const link=document.createElement("a");
- link.download=filename;
- link.href=canvas.toDataURL("image/png");
- document.body.appendChild(link);link.click();link.remove();
+function downloadFavorites(){
+ if(!favorites.length){showToast("Избранное пока пустое.");return;}
+ downloadText("NameLab — Избранное\n\n"+favorites.join("\n"),"namelab-favorites.txt");
+ showToast("Список подготовлен!");
 }
-function createShareCard(){
+
+/* КАРТОЧКА PNG */
+function createCanvasCard(){
  const names=favorites.length?favorites.slice(0,10):currentNames.slice(0,10);
- if(!names.length){showToast("Сначала создай или сохрани ники.");return}
+ if(!names.length){showToast("Сначала создай или сохрани ники.");return;}
  const canvas=document.createElement("canvas");
  canvas.width=1200;canvas.height=850;
  const ctx=canvas.getContext("2d");
@@ -1306,9 +1247,9 @@ function createShareCard(){
  gradient.addColorStop(0,"#091020");
  gradient.addColorStop(1,"#172e52");
  ctx.fillStyle=gradient;ctx.fillRect(0,0,1200,850);
- ctx.strokeStyle="rgba(85,167,255,.5)";
+ ctx.strokeStyle="rgba(89,173,255,.5)";
  ctx.lineWidth=4;ctx.strokeRect(35,35,1130,780);
- ctx.fillStyle="#55a7ff";
+ ctx.fillStyle="#59adff";
  ctx.font="bold 34px Arial";
  ctx.fillText("✦ NAMELAB",85,115);
  ctx.fillStyle="#ffffff";
@@ -1319,79 +1260,59 @@ function createShareCard(){
  ctx.fillText("Your collection of creative names",85,265);
  names.forEach((name,index)=>{
   const y=335+index*43;
-  ctx.fillStyle="rgba(85,167,255,.12)";
+  ctx.fillStyle="rgba(89,173,255,.12)";
   ctx.fillRect(85,y-32,1030,37);
   ctx.fillStyle="#ffffff";
   ctx.font="bold 25px Arial";
   ctx.fillText((index+1)+".  "+name,110,y-5);
  });
- ctx.fillStyle="#55a7ff";ctx.font="bold 22px Arial";
+ ctx.fillStyle="#59adff";
+ ctx.font="bold 22px Arial";
  ctx.fillText("NameLab · Electric Blue Edition",85,770);
- saveCanvas(canvas,"namelab-card.png");
+ const link=document.createElement("a");
+ link.download="namelab-card.png";
+ link.href=canvas.toDataURL("image/png");
+ document.body.appendChild(link);
+ link.click();link.remove();
+ showToast("PNG-карточка подготовлена!");
 }
-function downloadShareCard(){createShareCard()}
-
-/* NICKNAME BATTLE */
-let battlePair=[];
-function startBattle(){
- const styles=["minimal","luxury","gaming","aesthetic"];
- let a="",b="";
- for(let i=0;i<30&&(a===b);i++){
-  const first=random(styles);
-  const second=random(styles);
-  a=random(wordBanks[first])+random(suffixes);
-  b=random(wordBanks[second])+random(suffixes);
- }
- if(a===b)b+="x";
- battlePair=[a,b];
- renderBattle();
-}
-function renderBattle(){
- document.getElementById("battleA").textContent=battlePair[0];
- document.getElementById("battleB").textContent=battlePair[1];
- document.getElementById("battleScoreA").textContent="Побед: "+Number(battleWins[battlePair[0]]||0);
- document.getElementById("battleScoreB").textContent="Побед: "+Number(battleWins[battlePair[1]]||0);
- document.getElementById("battleTotal").textContent="Всего голосований: "+battleVotes;
-}
-function voteBattle(side){
- const winner=side==="A"?battlePair[0]:battlePair[1];
- battleWins[winner]=Number(battleWins[winner]||0)+1;
- battleVotes++;
- localStorage.setItem("namelab_battle_wins",JSON.stringify(battleWins));
- localStorage.setItem("namelab_battle_votes",String(battleVotes));
- showToast("Победа для "+winner+"! 🏆");
- renderStats();renderAchievements();
- startBattle();
-}
+function downloadShareCard(){createCanvasCard();}
 
 /* USERNAME CHECKER */
-function checkUsername(){
- const raw=document.getElementById("checkUsername").value.trim().replace(/^@/,"");
+function runUsernameCheck(){
+ const raw=document.getElementById("usernameInput").value.trim().replace(/^@/,"");
  const platform=document.getElementById("checkPlatform").value;
- const box=document.getElementById("checkResult");
- let rules;
+ let min,max,regex,description;
  if(platform==="telegram"){
-  rules={min:5,max:32,regex:/^[A-Za-z][A-Za-z0-9_]*$/,description:"Буквы латиницы, цифры и подчёркивание; примерный формат."};
+  min=5;max=32;
+  regex=/^[A-Za-z][A-Za-z0-9_]*$/;
+  description="Латинские буквы, цифры и подчёркивание; ник начинается с буквы.";
  }else if(platform==="games"){
-  rules={min:3,max:20,regex:/^[A-Za-z0-9_-]+$/,description:"Латинские буквы, цифры, дефис и подчёркивание."};
+  min=3;max=20;
+  regex=/^[A-Za-z0-9_-]+$/;
+  description="В этом упрощённом профиле разрешены латинские буквы, цифры, дефис и подчёркивание.";
  }else{
-  rules={min:3,max:24,regex:/^[A-Za-z][A-Za-z0-9_-]*$/,description:"Название начинается с латинской буквы."};
+  min=3;max=24;
+  regex=/^[A-Za-z][A-Za-z0-9_-]*$/;
+  description="Название начинается с латинской буквы.";
  }
- const valid=raw.length>=rules.min&&raw.length<=rules.max&&rules.regex.test(raw);
+ const valid=raw.length>=min&&raw.length<=max&&regex.test(raw);
+ const box=document.getElementById("checkResult");
  box.innerHTML="";
  const result=document.createElement("div");
  result.className="check-result";
  const status=document.createElement("div");
  status.className="check-status "+(valid?"status-good":"status-bad");
+ status.style.fontWeight="bold";
  status.textContent=valid?"✓ Формат подходит":"✕ Формат не подходит";
  const detail=document.createElement("p");
  detail.className="tip";
- detail.textContent=raw?rules.description+" Длина: "+raw.length+" символов. Допустимо в этом профиле: "+rules.min+"–"+rules.max+".":"Сначала введи ник.";
+ detail.textContent=raw?description+" Длина: "+raw.length+" символов. Требование этого профиля: "+min+"–"+max+".":"Сначала введи ник.";
  result.append(status,detail);
  box.appendChild(result);
 }
 
-/* BRAND PACK STUDIO */
+/* BRAND PACK */
 const palettes={
  tech:[
   {name:"Electric Future",colors:["#091020","#172B4C","#247CE0","#55A7FF","#D9ECFF"],concept:"Технологичный образ, чистая геометрия, динамичные линии и цифровая эстетика."},
@@ -1410,67 +1331,58 @@ const palettes={
   {name:"Blue Pop",colors:["#19213D","#4255A5","#678BEB","#A6C8FF","#FFFFFF"],concept:"Яркие формы, крупная типографика и запоминающийся образ."}
  ]
 };
+const slogans={
+ tech:["Создаём будущее.","Идеи становятся реальностью.","Технологии с характером."],
+ luxury:["Стиль говорит сам за себя.","Твоя идея. Твой уровень.","Детали создают впечатление."],
+ creative:["Создано для новых идей.","Больше цвета. Больше смысла.","Вдохновение без границ."],
+ playful:["Больше ярких идей!","Создавай по-своему.","Пусть идеи играют."]
+};
 let currentBrand=null;
 function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,char=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[char]));
+ return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
 function generateBrand(){
  const name=document.getElementById("brandName").value.trim();
  const tone=document.getElementById("brandTone").value;
  const category=document.getElementById("brandCategory").value;
- if(!name){showToast("Введи название проекта.");return}
+ if(!name){showToast("Введи название проекта.");return;}
  const palette=random(palettes[tone]);
- const slogans={
-  tech:["Создаём будущее.","Идеи становятся реальностью.","Технологии с характером."],
-  luxury:["Стиль говорит сам за себя.","Твоя идея. Твой уровень.","Детали создают впечатление."],
-  creative:["Создано для новых идей.","Больше цвета. Больше смысла.","Вдохновение без границ."],
-  playful:["Больше ярких идей!","Создавай по-своему.","Пусть идеи играют."]
- };
- const slogansList=slogans[tone];
- const mark=name.replace(/[^A-Za-z0-9А-Яа-я]/g,"").slice(0,3).toUpperCase();
- const conceptIdeas=[
+ const ideas=[
   "Монограмма из первых букв названия с простым геометрическим знаком.",
   "Символическая эмблема с абстрактной формой и названием проекта.",
   "Минималистичный текстовый логотип с выразительным начертанием."
  ];
+ const mark=name.replace(/[^A-Za-z0-9А-Яа-я]/g,"").slice(0,3).toUpperCase();
  currentBrand={
-  name,category,tone,
-  paletteName:palette.name,
-  colors:palette.colors,
-  concept:palette.concept,
-  slogan:random(slogansList),
-  logo:random(conceptIdeas),
-  monogram:mark
+  name,category,tone,paletteName:palette.name,
+  colors:palette.colors,concept:palette.concept,
+  slogan:random(slogans[tone]),logo:random(ideas),monogram:mark
  };
  localStorage.setItem("namelab_brand_pack",JSON.stringify(currentBrand));
- brandCount++;
- localStorage.setItem("namelab_brand_count",String(brandCount));
+ const count=Number(localStorage.getItem("namelab_brand_count")||0)+1;
+ localStorage.setItem("namelab_brand_count",String(count));
  renderBrand();
- renderAchievements();
- showToast("Brand Pack создан! ✦");
+ renderStats();renderAchievements();
+ showToast("Brand Pack создан!");
 }
 function renderBrand(){
  const box=document.getElementById("brandOutput");
- if(!currentBrand){box.innerHTML="";return}
+ if(!currentBrand){box.innerHTML="";return;}
  const p=currentBrand;
  box.innerHTML=`
  <div class="brand-result">
   <div class="count">BRAND PACK · ${escapeHTML(p.paletteName)}</div>
   <h3>${escapeHTML(p.name)}</h3>
   <p class="tip">${escapeHTML(p.category)} · ${escapeHTML(p.slogan)}</p>
-  <div class="palette-wrap">
-   <div class="palette">
-    ${p.colors.map((color)=>`<div class="swatch" style="background:${color}" title="${color}"><span>${color}</span></div>`).join("")}
-   </div>
+  <div class="palette">
+   ${p.colors.map(color=>`<div class="swatch" style="background:${color}" title="${color}"><span>${color}</span></div>`).join("")}
   </div>
   <p class="brand-concept"><b>Идея айдентики:</b> ${escapeHTML(p.concept)}</p>
   <p class="brand-concept"><b>Идея логотипа:</b> ${escapeHTML(p.logo)} Монограмма: ${escapeHTML(p.monogram)}</p>
   <div class="brand-actions">
-   <button class="secondary-action" onclick="copyBrand()">📋 Копировать Brand Pack</button>
+   <button class="secondary-action" onclick="copyBrand()">📋 Копировать</button>
    <button class="secondary-action" onclick="downloadBrand()">⬇ Скачать TXT</button>
-   <button class="secondary-action" onclick="downloadBrandCard()">🖼️ PNG-карточка</button>
+   <button class="secondary-action" onclick="downloadBrandCard()">🖼️ PNG</button>
   </div>
  </div>`;
 }
@@ -1487,12 +1399,8 @@ function brandText(){
  "Идея логотипа: "+p.logo+"\n"+
  "Монограмма: "+p.monogram;
 }
-function copyBrand(){
- if(currentBrand)copyText(brandText(),"Brand Pack скопирован!");
-}
-function downloadBrand(){
- if(currentBrand)downloadText(brandText(),"namelab-brand-pack.txt");
-}
+function copyBrand(){if(currentBrand)copyText(brandText(),"Brand Pack скопирован!");}
+function downloadBrand(){if(currentBrand)downloadText(brandText(),"namelab-brand-pack.txt");}
 function downloadBrandCard(){
  if(!currentBrand)return;
  const p=currentBrand;
@@ -1510,14 +1418,37 @@ function downloadBrandCard(){
  ctx.font="bold 50px Arial";ctx.fillText(p.name.slice(0,22),85,370);
  ctx.font="28px Arial";ctx.fillText(p.slogan,85,430);
  p.colors.forEach((color,index)=>{
-  ctx.fillStyle=color;
-  ctx.fillRect(85+index*208,520,180,120);
+  ctx.fillStyle=color;ctx.fillRect(85+index*208,520,180,120);
   ctx.fillStyle="#ffffff";ctx.font="18px Arial";
   ctx.fillText(color,85+index*208,675);
  });
  ctx.fillStyle="#ffffff";ctx.font="22px Arial";
  ctx.fillText("Your idea. Your identity.",85,755);
- saveCanvas(canvas,"namelab-brand.png");
+ const link=document.createElement("a");
+ link.download="namelab-brand.png";
+ link.href=canvas.toDataURL("image/png");
+ document.body.appendChild(link);link.click();link.remove();
+ showToast("PNG-карточка создана!");
+}
+
+/* ПОДБОР ПО ОПИСАНИЮ */
+function aiGenerate(){
+ const prompt=document.getElementById("aiPrompt").value.trim().toLowerCase();
+ if(!prompt){showToast("Опиши желаемый ник.");return;}
+ if(/игр|гейм|gaming|game|кибер|бой|battle/.test(prompt)){
+  document.getElementById("category").value="games";
+  document.getElementById("style").value="gaming";
+ }
+ if(/telegram|телег|чат|канал/.test(prompt))document.getElementById("category").value="telegram";
+ if(/бренд|проект|brand|бизнес|студи/.test(prompt))document.getElementById("category").value="brand";
+ if(/дорог|преми|элит|роскош|luxury|royal/.test(prompt))document.getElementById("style").value="luxury";
+ if(/эстет|нежн|мил|dream|moon|soft|aesthetic/.test(prompt))document.getElementById("style").value="aesthetic";
+ if(/миним|minimal|лаконич/.test(prompt))document.getElementById("style").value="minimal";
+ if(/корот/.test(prompt))document.getElementById("length").value="5-10";
+ if(/длин/.test(prompt))document.getElementById("length").value="11-15";
+ if(/цифр|числ/.test(prompt))document.getElementById("includeNumbers").checked=true;
+ if(/подчерк/.test(prompt))document.getElementById("includeUnderscore").checked=true;
+ generate();
 }
 
 /* ПРОФИЛЬ */
@@ -1530,22 +1461,21 @@ function renderProfile(){
 function saveProfile(){
  const name=document.getElementById("profileName").value.trim();
  const avatar=document.getElementById("profileAvatar").value;
- if(!name){showToast("Введи имя профиля.");return}
+ if(!name){showToast("Введи имя профиля.");return;}
  profile={name:name.slice(0,24),avatar};
  localStorage.setItem("namelab_profile",JSON.stringify(profile));
  renderProfile();
  showToast("Профиль сохранён!");
 }
 
-/* ДОСТИЖЕНИЯ */
+/* СТАТИСТИКА И ДОСТИЖЕНИЯ */
 const achievementList=[
- {id:"first",icon:"🚀",title:"Первый запуск",description:"Создай первый ник.",test:()=>totalGenerated>=1},
- {id:"hundred",icon:"💯",title:"Генератор",description:"Создай 100 ников.",test:()=>totalGenerated>=100},
- {id:"collector",icon:"⭐",title:"Коллекционер",description:"Сохрани 5 ников.",test:()=>favorites.length>=5},
- {id:"fighter",icon:"⚔️",title:"Первый баттл",description:"Проведи первое голосование.",test:()=>battleVotes>=1},
- {id:"champion",icon:"🏆",title:"Чемпион",description:"Победи в 10 баттлах.",test:()=>Object.values(battleWins).reduce((a,b)=>a+Number(b||0),0)>=10},
- {id:"designer",icon:"🎨",title:"Дизайнер",description:"Создай первый Brand Pack.",test:()=>brandCount>=1},
- {id:"organizer",icon:"📁",title:"Организатор",description:"Создай 3 папки избранного.",test:()=>folders.length>=3}
+ {icon:"🚀",title:"Первый запуск",description:"Создай первый ник.",test:()=>totalGenerated>=1},
+ {icon:"💯",title:"Генератор",description:"Создай 100 ников.",test:()=>totalGenerated>=100},
+ {icon:"⭐",title:"Коллекционер",description:"Сохрани 5 ников.",test:()=>favorites.length>=5},
+ {icon:"🎨",title:"Дизайнер",description:"Создай первый Brand Pack.",test:()=>Number(localStorage.getItem("namelab_brand_count")||0)>=1},
+ {icon:"📁",title:"Организатор",description:"Создай 3 папки.",test:()=>folders.length>=3},
+ {icon:"🌟",title:"Мастер",description:"Сохрани 20 ников.",test:()=>favorites.length>=20}
 ];
 function renderAchievements(){
  const box=document.getElementById("achievements");
@@ -1565,28 +1495,31 @@ function renderAchievements(){
  document.getElementById("topAchievements").textContent=unlocked;
 }
 function renderStats(){
- const wins=Object.values(battleWins).reduce((a,b)=>a+Number(b||0),0);
+ const brands=Number(localStorage.getItem("namelab_brand_count")||0);
  document.getElementById("statGenerated").textContent=totalGenerated.toLocaleString("ru-RU");
  document.getElementById("statFavorites").textContent=favorites.length.toLocaleString("ru-RU");
- document.getElementById("statBattles").textContent=wins.toLocaleString("ru-RU");
+ document.getElementById("statBrands").textContent=brands.toLocaleString("ru-RU");
  document.getElementById("topGenerated").textContent=totalGenerated.toLocaleString("ru-RU");
  document.getElementById("topFavorites").textContent=favorites.length.toLocaleString("ru-RU");
- document.getElementById("topBattles").textContent=wins.toLocaleString("ru-RU");
+ document.getElementById("topBrands").textContent=brands.toLocaleString("ru-RU");
 }
 
-/* ИНИЦИАЛИЗАЦИЯ */
-populateLetters();
-applyTheme(loadTheme());
-renderFavorites();
-renderHistory();
-renderProfile();
-renderStats();
-renderAchievements();
-startBattle();
-if(Object.keys(brandPack).length){
- currentBrand=brandPack;
- renderBrand();
+/* ЗАПУСК САЙТА */
+function init(){
+ populateLetters();
+ applyTheme(loadTheme());
+ renderFavorites();
+ renderHistory();
+ renderProfile();
+ renderStats();
+ renderAchievements();
+ const savedBrand=loadObject("namelab_brand_pack");
+ if(savedBrand&&savedBrand.name){
+  currentBrand=savedBrand;
+  renderBrand();
+ }
 }
+init();
 </script>
 </body>
 </html>
