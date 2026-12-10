@@ -287,7 +287,7 @@ html[data-premium=true] .account{border-color:var(--gold);box-shadow:0 0 22px #e
 html[data-theme=christmas] .btn:hover{animation:shine34 1s infinite}html[data-theme=midnight] .btn:hover{animation:space34 1s infinite}html[data-theme=ice] .btn:hover{animation:ice34 1s infinite}html[data-theme=emerald] .btn:hover{animation:emerald34 1s infinite}html[data-theme=obsidian] .btn:hover{animation:obsidian34 1s infinite}
 html[data-theme=obsidian] #atmos34{background:repeating-linear-gradient(125deg,transparent 0 180px,#c9a76b18 181px,transparent 183px 320px)}html[data-theme=ice] #atmos34{background:repeating-linear-gradient(65deg,transparent 0 140px,#b8f5ff14 141px,transparent 143px 250px)}html[data-theme=emerald] #atmos34{background:radial-gradient(ellipse at 90% 80%,#32c88a25,transparent 55%)}html[data-theme=midnight] #atmos34{background:radial-gradient(ellipse at 80% 10%,#aebaff22,transparent 35%)}
 html[data-motion=off] #atmos34 span{animation:none!important}html[data-decor=off] #atmos34,html[data-decor=off] .snow,html[data-decor=off] .lights{display:none!important}html[data-decor=off] body:before{display:none}#premiumCard{border:1px solid #d6b36b;background:linear-gradient(145deg,#c8a05b25,#ffffff05);box-shadow:inset 0 1px 0 #f7df9d66,0 0 28px #d6b36b22}#premiumCard .price,.term34{color:#f4d38b}html[data-premium=true] .account{border-color:#e9cb83;box-shadow:0 0 22px #e9cb8344} @media(prefers-reduced-motion:reduce){#atmos34 span,.btn:hover{animation:none!important}}
-</style></head>
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#102e22"></head>
 <body><div id="atmos34" aria-hidden="true"></div>
 <div id="introGlass" aria-hidden="true"><b>✦ NameLab</b></div>
 
@@ -341,9 +341,13 @@ html[data-motion=off] #atmos34 span{animation:none!important}html[data-decor=off
  <button data-page="favorites">♡ Избранное</button>
  <button data-page="history">◷ История</button>
  <button data-page="profile">👤 Профиль</button>
-</nav><div id="mobileNav" aria-label="Быстрая навигация"><button data-page="home">⌂ Главная</button><button data-page="generator">✦ Ники</button><button data-page="creator">🎓 Уроки</button><button data-page="toolkit">⌘ Toolkit</button><button data-page="profile">◎ Профиль</button></div>
+<button data-page="bio">✎ Bio Studio</button><button data-page="designer">▧ Profile Designer</button><button data-page="advent">🎁 Advent</button><button data-page="search">⌕ Поиск</button><button data-page="app">↓ Установить</button></nav><div id="mobileNav" aria-label="Быстрая навигация"><button data-page="home">⌂ Главная</button><button data-page="generator">✦ Ники</button><button data-page="creator">🎓 Уроки</button><button data-page="toolkit">⌘ Toolkit</button><button data-page="profile">◎ Профиль</button></div>
 
-<main>
+<main><section class="page" id="page-bio"><div class="panel"><h2>Bio Studio</h2><label>Стиль</label><select id="bio35style"><option>Минимализм</option><option>Эстетика</option><option>Gaming</option><option>Загадочный</option><option>Premium</option><option>Юмор</option></select><label>Язык</label><select id="bio35lang"><option>RU</option><option>EN</option></select><label>Длина</label><select id="bio35len"><option value="1">Короткое</option><option value="2">Среднее</option><option value="3">Длинное</option></select><label><input type="checkbox" id="bio35emoji" checked style="width:auto"> Эмодзи</label><button class="btn" id="bio35go">Создать описание</button><p id="bio35out" aria-live="polite"></p><button class="btn" id="bio35copy">Копировать</button><button class="btn" id="bio35apply">В превью Telegram</button></div></section>
+<section class="page" id="page-designer"><div class="panel"><h2>Profile Designer</h2><label>Имя</label><input id="design35name" placeholder="Псевдоним"><label>Юзернейм</label><input id="design35user" placeholder="username"><label>Описание</label><textarea id="design35bio"></textarea><label>Шаблон</label><select id="design35style"><option>Minimal</option><option>Ice</option><option>Emerald</option><option>Midnight</option><option>Gold</option><option>Rose</option></select><label>Цвет</label><input type="color" id="design35color" value="#455564"><button class="btn" id="design35go">Применить к Telegram</button><p>Аватарку можно загрузить в открывшемся превью.</p></div></section>
+<section class="page" id="page-advent"><div class="panel"><h2>🎄 Advent · Декабрь 2026</h2><p>Подарки открываются по местной дате устройства. Это творческие задания, не денежные призы.</p><div id="advent35grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:8px"></div><p id="advent35out" aria-live="polite"></p></div></section>
+<section class="page" id="page-search"><div class="panel"><h2>Глобальный поиск</h2><input id="search35input" placeholder="Инструмент, урок или настройка"><div id="search35out"></div></div></section>
+<section class="page" id="page-app"><div class="panel"><h2>NameLab App</h2><p>Android и компьютер: меню браузера → Установить приложение. iPhone: Safari → Поделиться → На экран «Домой».</p><button class="btn" id="install35" hidden>Установить NameLab</button><p id="app35status">Офлайн-режим требует публикации дополнительных файлов.</p></div></section>
 
 <section class="page active" id="page-home"><div class="panel"><div class="eyebrow">YOUR CREATIVE SPACE</div><h2 style="font-size:clamp(25px,4vw,42px);margin-top:12px">Твоя креативность. Без границ.</h2><p class="sub">Выбери инструмент и начни создавать.</p><div class="launchgrid"><button class="launch" data-page="generator"><i>✦</i><b>Nick Studio</b><small>Создавай уникальные ники</small></button><button class="launch" data-page="creator"><i>🎓</i><b>Creator Academy</b><small>100 мини-уроков</small></button><button class="launch" data-page="toolkit"><i>⌘</i><b>Creator Toolkit</b><small>Планируй контент</small></button><button class="launch" data-page="premium"><i>◆</i><b>Premium</b><small>Открой больше возможностей</small></button><button class="launch" data-page="library"><i>▤</i><b>Creator Library</b><small>Полезные ресурсы</small></button><button class="launch" data-page="profile"><i>◎</i><b>Мой профиль</b><small>Прогресс и достижения</small></button></div></div></section><section class="page" id="page-generator">
  <div class="panel">
@@ -712,6 +716,8 @@ function today(){
 function normalizeData(d){
  d=d||{};
  return {
+  bio35:Array.isArray(d.bio35)?d.bio35:[],
+  advent35:Array.isArray(d.advent35)?d.advent35:[],
   toolkit:d.toolkit&&typeof d.toolkit==="object"?d.toolkit:{},
   academyDone:Array.isArray(d.academyDone)?d.academyDone:[],
   academyFav:Array.isArray(d.academyFav)?d.academyFav:[],
@@ -1362,6 +1368,8 @@ function refresh(){
 }
 
 function showPage(name){
+ if(name==="advent")advent35();
+ if(name==="search")search35();
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 
  document.querySelectorAll("[data-page]").forEach(b=>{
@@ -1384,6 +1392,7 @@ document.querySelectorAll("[data-page]").forEach(b=>{
 });
 
 function resetWorkspace(){
+ $("bio35out").textContent="";$("advent35out").textContent="";
 
  mainResults=[];
  academyOpen=-1;$("creatorOutput").textContent="";$("creatorStatus").textContent="";
@@ -1627,6 +1636,24 @@ decorations();
 resetWorkspace();
 persist();
 refresh();
+
+
+const bio35sets=[
+[['Меньше слов|В своём ритме|Просто я|Без лишнего','Свои правила|Тихие планы|Маленькие шаги|Новые идеи','Всё впереди|Ценю простоту|Создаю своё|Здесь и сейчас'],['Less noise|My own pace|Simply me|Keep it simple','My own rules|Quiet plans|Small steps|Fresh ideas','More to come|Stay curious|Make it yours|Here and now']],
+[['Ловлю моменты|Собираю свет|Тёплые вечера|Цвет настроения','Между строк|Мягкие оттенки|Мир деталей|Вдохновение рядом','Маленькие радости|Красота в простом|Мой уголок|Свет внутри'],['Collecting moments|Chasing light|Quiet evenings|Colors of life','Between the lines|Soft shades|Little details|Inspiration nearby','Small joys|Beauty in simplicity|My little corner|Light within']],
+[['Новый уровень|В игре|Мой режим|Следующий раунд','Командный дух|Учусь побеждать|Играю ради фана|Всегда в движении','GG|До встречи в лобби|Новый квест|Без спешки'],['Next level|In game|My mode|Next round','Team spirit|Learning every day|Playing for fun|Always moving','GG|See you in lobby|New quest|No rush']],
+[['Между мирами|Без спойлеров|Тихий сигнал|За кадром','Не всё сказано|Скрытый смысл|Своя орбита|Ночной маршрут','Продолжение следует|Оставлю загадку|Время покажет|Дальше интереснее'],['Between worlds|No spoilers|Quiet signal|Behind the scenes','More unsaid|Hidden meaning|My own orbit|Night route','To be continued|A little mystery|Time will tell|More ahead']],
+[['Стиль в деталях|Своя эстетика|Точный выбор|Чистая форма','Качество важнее|Создаю с идеей|Без лишнего шума|Внимание к деталям','Мой стандарт|Идеи в работе|Выбираю простоту|Движение вперёд'],['Style in details|My aesthetic|Intentional choices|Clean form','Quality first|Creating with purpose|Less noise|Attention to detail','My standard|Ideas in progress|Choose simplicity|Moving forward']],
+[['Загрузка личности|Почти гений|Режим картошки|Ошибка 404: скука','Планы на потом|Чай важнее|Мемы в приоритете|Креатив на паузе','Вернусь после печеньки|Без инструкции|Случайный персонаж|Продолжение завтра'],['Loading personality|Almost a genius|Potato mode|404: boredom','Plans for later|Tea first|Memes first|Creativity paused','Back after a cookie|No manual included|Random character|More tomorrow']]];
+$('bio35go').onclick=()=>{const i=$('bio35style').selectedIndex,d=current().data;if(i>=3&&!d.premium){toast('Этот стиль в PREMIUM');return}const parts=bio35sets[i][$('bio35lang').selectedIndex].slice(0,Number($('bio35len').value)).map(x=>x.split('|'));let all=[''];for(const part of parts)all=all.flatMap(a=>part.map(b=>a?a+' · '+b:b));all=all.filter(x=>!d.bio35.includes(x));if(!all.length){$('bio35out').textContent='Варианты закончились. Измени стиль, язык или длину.';return}if(!useAction())return;const v=all[Math.floor(Math.random()*all.length)];d.bio35.push(v);persist();$('bio35out').textContent=($('bio35emoji').checked?['✦','🌙','🎮','☾','◇','🍪'][i]+' ':'')+v;};
+$('bio35copy').onclick=async()=>{try{await navigator.clipboard.writeText($('bio35out').textContent);toast('Скопировано')}catch(e){toast('Выдели текст и скопируй вручную')}};
+function apply35(name,user,bio,color){showPage('preview');$('previewPlatform').value='Telegram';for(const [id,v] of Object.entries({previewName:name,previewUser:user,previewBio:bio,tgColor:color})){if(v!==undefined){$(id).value=v;$(id).dispatchEvent(new Event('input'))}}$('previewButton').click()}
+$('bio35apply').onclick=()=>apply35(undefined,undefined,$('bio35out').textContent,undefined);
+$('design35style').onchange=()=>{$('design35color').value=['#455564','#78a9c5','#26765b','#34315f','#a98a48','#ad6889'][$('design35style').selectedIndex]};$('design35go').onclick=()=>{if(!useAction($('design35style').selectedIndex>=3))return;apply35($('design35name').value,$('design35user').value,$('design35bio').value,$('design35color').value)};
+const gifts35=['Придумай три псевдонима','Создай палитру из трёх цветов','Напиши короткое описание профиля','Сделай зимний эскиз','Придумай вступление к ролику','Выбери читаемый шрифт','Составь план ролика','Проверь контраст оформления','Придумай название рубрики','Сделай макет профиля','Напиши три идеи публикаций','Подбери спокойную палитру','Сократи длинный заголовок','Составь чек-лист монтажа','Придумай вопрос аудитории','Нарисуй иконку','Проверь читаемость субтитров','Создай зимний ник','Напиши план на неделю','Придумай обложку','Проверь права на материалы','Убери лишние детали из макета','Составь список полезных ресурсов','Создай праздничное описание','Сделай открытку','Придумай новый формат ролика','Выбери любимую тему NameLab','Обнови портфолио','Запиши три удачные идеи','Подведи итоги месяца','Составь творческий план на январь'];
+function advent35(){const out=$('advent35grid');out.replaceChildren();const d=current().data;gifts35.forEach((g,i)=>{const open=new Date()>=new Date(2026,11,i+1);const b=academyButton((d.advent35.includes(i)?'✓ ':open?'🎁 ':'🔒 ')+(i+1),out,()=>{if(!open){$('advent35out').textContent='Откроется '+(i+1)+' декабря';return}if(!d.advent35.includes(i)){d.advent35.push(i);persist()}$('advent35out').textContent=g;advent35()});});}
+function search35(){const q=$('search35input').value.toLowerCase().trim(),out=$('search35out');out.replaceChildren();document.querySelectorAll('#navigation [data-page]').forEach(b=>{if(b.textContent.toLowerCase().includes(q))academyButton(b.textContent,out,()=>showPage(b.dataset.page))});if(q){lessons.forEach((l,i)=>{if((l[0]+' '+l[1]).toLowerCase().includes(q))academyButton(l[1]+(academyAllowed(i)?'':' 🔒'),out,()=>{if(!academyAllowed(i)){showPage('premium');return}showPage('creator');academyOpen=i;renderLesson()})});if('темы оформление настройки christmas midnight ice emerald obsidian'.includes(q))academyButton('Темы оформления',out,()=>{$('glassTheme').scrollIntoView();$('glassTheme').focus()});}if(!out.children)academyNode('p','Ничего не найдено',out)}
+$('search35input').oninput=search35;let install35event;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();install35event=e;$('install35').hidden=false});$('install35').onclick=async()=>{if(install35event){await install35event.prompt();install35event=null;$('install35').hidden=true}};if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').then(()=>{$('app35status').textContent='Офлайн-кэш подготовлен или обновляется.'}).catch(()=>{$('app35status').textContent='Офлайн-режим недоступен: проверь файлы PWA.'});
 
 })();
 </script>
