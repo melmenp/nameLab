@@ -520,6 +520,18 @@ html[data-premium=true] .account{border-color:var(--gold);box-shadow:0 0 22px #e
    </div>
   </div>
   <div class="actions"><button class="btn gold" id="previewButton">Обновить превью</button></div>
+<div id="tgStudio" style="margin-top:16px"><div class="grid" id="tgFields">
+<div class="field"><label>Аватар (локальное фото)</label><input id="tgPhoto" type="file" accept="image/*"></div>
+<div class="field"><label>Эмодзи-статус</label><input id="tgStatus" maxlength="12" placeholder="✨"></div>
+<div class="field"><label>Узор фона</label><input id="tgPattern" maxlength="8" value=":P"></div>
+<div class="field"><label>Цвет шапки</label><input id="tgColor" type="color" value="#455564"></div>
+<div class="field"><label>Дата рождения (необязательно)</label><input id="tgBirthday" maxlength="40" placeholder="1 января"></div>
+<div class="field"><label>Музыка</label><input id="tgMusic" maxlength="45" placeholder="Название — исполнитель"></div>
+<div class="field"><label>Телефон (вымышленный, необязательно)</label><input id="tgPhone" maxlength="25" placeholder="+7 ••• ••• •• ••"></div>
+<div class="field"><label>Вкладка</label><select id="tgTab"><option>Публикации</option><option>Подарки</option></select></div></div>
+<p class="sub">Макет профиля · не связан с Telegram. Не вводи реальные личные данные.</p>
+<canvas id="tgCanvas" width="710" height="1536" style="display:block;width:100%;max-width:355px;height:auto;margin:16px auto;border-radius:28px;background:#000" aria-label="Макет профиля Telegram"></canvas>
+<div class="actions"><button class="btn gold" id="tgExport">Сохранить PNG</button><button class="btn" id="tgRemove">Убрать фото</button></div></div>
   <div class="preview" id="previewCard">
    <div class="preview-avatar" id="previewAvatar">N</div>
    <h2 id="previewTitle">YourNickname</h2>
@@ -1615,5 +1627,19 @@ refresh();
 
 <script>
 (function(){const root=document.documentElement,t=document.getElementById('glassTheme'),m=document.getElementById('glassMotion');try{const saved=localStorage.getItem('namelab_glass_theme');if([...t.options].some(o=>o.value===saved))t.value=saved;m.checked=localStorage.getItem('namelab_glass_motion')!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}function apply(){root.dataset.theme=t.value;root.dataset.motion=m.checked?'on':'off';try{localStorage.setItem('namelab_glass_theme',t.value);localStorage.setItem('namelab_glass_motion',root.dataset.motion)}catch(e){}}t.onchange=m.onchange=apply;apply();const plan=document.getElementById('headerPlan');function premium(){root.dataset.premium=String(plan.textContent.trim().toUpperCase().includes('PREMIUM'))}new MutationObserver(premium).observe(plan,{childList:true,subtree:true,characterData:true});premium();setTimeout(()=>document.getElementById('introGlass').remove(),1200)})();
+</script><script>
+(()=>{const $=id=>document.getElementById(id), c=$('tgCanvas'),x=c.getContext('2d');let photo=null,version=0;
+const val=id=>$(id).value.trim();
+function rect(a,b,w,h,r,color){x.fillStyle=color;x.beginPath();x.roundRect(a,b,w,h,r);x.fill()}
+function text(t,a,b,size=28,color='#fff',align='left',bold=false,max=620){x.font=`${bold?'600':'400'} ${size}px -apple-system, BlinkMacSystemFont, Arial, sans-serif`;x.fillStyle=color;x.textAlign=align;x.fillText(t,a,b,max)}
+function line(y){x.fillStyle='#303030';x.fillRect(58,y,594,1)}
+function draw(){const telegram=val('previewPlatform')==='Telegram';$('tgStudio').hidden=!telegram;$('previewCard').style.display=telegram?'none':'';if(!telegram)return;
+x.clearRect(0,0,710,1536);x.fillStyle='#000';x.fillRect(0,0,710,1536);let g=x.createLinearGradient(0,0,0,477);g.addColorStop(0,val('tgColor'));g.addColorStop(1,'#4e5965');x.fillStyle=g;x.fillRect(0,0,710,477);for(let i=0;i<6;i++)for(let j=0;j<7;j++)text(val('tgPattern'),30+j*115+(i%2)*45,62+i*77,30,'#00000022','center');
+text('12:00',74,59,30,'#fff','left',true);rect(271,10,168,42,23,'#168aff');text('➤ TELEGRAM',355,38,21,'#fff','center',true);text('▮▮▮  ◔  100',665,57,23,'#fff','right');rect(28,104,82,82,41,'#24313eaa');text('‹',69,161,56,'#fff','center');rect(460,104,82,82,41,'#24313eaa');text('⊕',501,157,44,'#fff','center');rect(561,104,121,82,41,'#24313eaa');text('Изм.',621,155,30,'#fff','center');
+const name=val('previewName')||'YourNickname';x.save();x.beginPath();x.arc(355,217,92,0,Math.PI*2);x.clip();x.fillStyle='#7792a5';x.fillRect(263,125,184,184);if(photo){const k=Math.max(184/photo.width,184/photo.height);x.drawImage(photo,355-photo.width*k/2,217-photo.height*k/2,photo.width*k,photo.height*k)}else{text(Array.from(name)[0].toUpperCase(),355,250,86,'#fff','center',true)}x.restore();text(name+' '+val('tgStatus'),355,371,48,'#fff','center',true,650);text('⬟  в сети',355,416,30,'#b8c6d6','center');rect(0,477,710,44,0,'#39444f');text('♫ '+(val('tgMusic')||'Музыка профиля')+' ›',355,507,25,'#fff','center',false,650);
+rect(30,550,650,502,45,'#1c1c1e');const fields=[['мобильный',val('tgPhone')||'+7 ••• ••• •• ••','#a18bd5'],['имя пользователя','@'+(val('previewUser').replace(/^@/,'')||'username'),'#a18bd5'],['день рождения',val('tgBirthday')||'Не указано','#fff'],['о себе',val('previewBio')||'Описание профиля','#fff']];fields.forEach(([label,value,color],i)=>{let y=601+i*125;text(label,58,y,25);text(value,58,y+40,30,color,'left',false,585);if(i<3)line(y+74)});rect(98,1082,514,70,35,'#292929');const gifts=val('tgTab')==='Подарки';rect(gifts?349:104,1088,gifts?257:241,58,29,'#101010');text('Публикации',225,1128,27,'#fff','center');text('Подарки 🎁',475,1128,27,'#fff','center');rect(89,1185,212,60,30,'#121212');text(gifts?'Все подарки':'Все истории',195,1224,26,'#fff','center');text(gifts?'Коллекция':'+ Добавить альбом',468,1224,26,'#fff','center');text(gifts?'🎁':'📔',355,1430,150,'#fff','center');text(gifts?'Подарков пока нет':'Публикаций пока нет',355,1500,32,'#fff','center',true);}
+['previewName','previewUser','previewBio','previewPlatform','tgStatus','tgPattern','tgColor','tgBirthday','tgMusic','tgPhone','tgTab'].forEach(id=>$(id).addEventListener('input',draw));$('previewButton').addEventListener('click',draw);$('tgPhoto').onchange=()=>{const f=$('tgPhoto').files[0],v=++version;if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);if(v===version){photo=im;draw()}};im.onerror=()=>URL.revokeObjectURL(u);im.src=u};$('tgRemove').onclick=()=>{version++;photo=null;$('tgPhoto').value='';draw()};$('tgExport').onclick=()=>{draw();c.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='NameLab-Telegram-preview.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)},'image/png')};
+// Existing account switch resets the old preview fields; reset local photo and extra fields too.
+const old=$('previewTitle');new MutationObserver(()=>{if(!val('previewName')&&!val('previewUser')&&!val('previewBio')){version++;photo=null;$('tgPhoto').value='';['tgStatus','tgBirthday','tgMusic','tgPhone'].forEach(id=>$(id).value='');}draw()}).observe(old,{childList:true,subtree:true});draw();})();
 </script></body>
 </html>
