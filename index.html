@@ -304,7 +304,7 @@ summary{cursor:pointer;color:var(--text)}
  <button data-page="dna">🧬 Nick DNA</button>
  <button data-page="analyzer">⌕ Анализатор</button>
  <button data-page="brand">▣ Brand Maker</button>
- <button data-page="creator">💎 Creator Studio</button>
+ <button data-page="creator">🎓 Creator Academy</button>
  <button data-page="preview">▤ Превью</button>
  <button data-page="premium">💎 Тарифы</button>
  <button data-page="favorites">♡ Избранное</button>
@@ -479,18 +479,7 @@ summary{cursor:pointer;color:var(--text)}
  </div>
 </section>
 
-<section class="page" id="page-creator">
- <div class="panel"><h2>💎 Creator Studio</h2><p class="sub">Четыре инструмента для авторов контента</p>
- <div id="creatorLock" class="notice">Доступно в PREMIUM. <button class="btn gold" id="creatorUpgrade">К тарифам</button></div>
- <div id="creatorTools" hidden>
- <div class="grid">
- <div class="field"><label for="creatorTopic">Тема</label><input id="creatorTopic" maxlength="150" placeholder="Например: подарки Telegram"></div>
- <div class="field"><label for="creatorPlatform">Платформа</label><select id="creatorPlatform"><option>TikTok</option><option>YouTube Shorts</option><option>YouTube</option><option>Instagram Reels</option><option>Telegram</option></select></div>
- <div class="field"><label for="creatorDuration">Длительность</label><select id="creatorDuration"><option value="15">15 секунд</option><option value="30" selected>30 секунд</option><option value="60">60 секунд</option><option value="180">3 минуты</option><option value="300">5 минут</option></select></div>
- <div class="field"><label for="creatorStyle">Стиль</label><select id="creatorStyle"><option>Информационный</option><option>Юмористический</option><option>Интригующий</option><option>Рекламный</option><option>Сторителлинг</option></select></div>
- </div><div class="actions"><button class="btn gold" id="scriptGenerate">Script Studio</button><button class="btn" id="hookGenerate">Hook Generator</button><button class="btn" id="ideasGenerate">Content Ideas</button><button class="btn" id="montageGenerate">Montage Assistant</button></div>
- <div class="notice">Smart Anti-Repeat 2.0 · История последних 300 результатов сохраняется в профиле. Генерация по шаблонам.</div><div class="actions"><button class="btn gold" id="autoGenerate">✦ Auto Creator</button><button class="btn" id="creatorHistoryButton">История контента</button><button class="btn" id="creatorDownload">Скачать TXT</button></div><p id="creatorStatus" aria-live="polite"></p><pre id="creatorOutput" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.7"></pre><button class="btn" id="creatorCopy">Копировать результат</button>
- <div class="notice">Шаблонный генератор, не нейросеть. Дополняй сценарии своими фактами и примерами. Для рекламы указывай рекламный характер материала.</div></div></div></section>
+<section class="page" id="page-creator"><div class="panel"><h2>🎓 Creator Academy</h2><p class="sub">50 практических мини-гайдов · учись в своём темпе</p><p id="academyProgress"></p><progress id="academyBar" max="50" value="0" style="width:100%;accent-color:#e9c879"></progress><div class="notice" id="academyDaily"></div><div class="grid"><div class="field"><label for="creatorTopic">Поиск уроков</label><input id="creatorTopic" placeholder="Например: монтаж"></div><div class="field"><label for="academyCategory">Раздел</label><select id="academyCategory"><option>Все</option><option>Продвижение</option><option>Монтаж</option><option>Сценарии</option><option>Реклама</option><option>Идеи</option></select></div><div class="field"><label for="academyLevel">Уровень</label><select id="academyLevel"><option>Все</option><option>Начальный</option><option>Практика</option></select></div><div class="field"><label for="academyFilter">Показать</label><select id="academyFilter"><option>Все</option><option>Избранное</option><option>Не пройденные</option><option>Бесплатные</option></select></div></div><div id="creatorStatus" aria-live="polite"></div><div id="creatorOutput"></div><div id="academyList" class="grid"></div></div></section>
 
 <section class="page" id="page-preview">
  <div class="panel">
@@ -539,8 +528,7 @@ summary{cursor:pointer;color:var(--text)}
     <p>Без дневного лимита</p>
     <p>✓ До 50 ников за раз</p>
     <p>✓ Все функции FREE</p>
-    <p>✓ Script Studio</p><p>✓ Hook Generator</p>
-    <p>✓ Content Ideas</p><p>✓ Montage Assistant</p>
+    <p>✓ Все 50 уроков Creator Academy</p><p>✓ Тесты и практические задания</p>
     <p>✓ Расширенная генерация</p>
     <p>✓ Premium-статус</p>
     <button class="btn gold" id="premiumOn">Выбрать PREMIUM</button>
@@ -679,6 +667,8 @@ function today(){
 function normalizeData(d){
  d=d||{};
  return {
+  academyDone:Array.isArray(d.academyDone)?d.academyDone:[],
+  academyFav:Array.isArray(d.academyFav)?d.academyFav:[],
   creatorHistory:Array.isArray(d.creatorHistory)?d.creatorHistory.slice(-300):[],
   favorites:Array.isArray(d.favorites)?d.favorites:[],
   history:Array.isArray(d.history)?d.history:[],
@@ -778,7 +768,7 @@ function setPlan(premium){
  d.premium=premium===true;
 
  if(!d.premium){
-  $("creatorOutput").textContent="";$("creatorStatus").textContent="";
+  academyOpen=-1;$("creatorOutput").textContent="";$("creatorStatus").textContent="";
   if(Number($("amount").value)>20){
    $("amount").value="20";
   }
@@ -1256,60 +1246,24 @@ function premiumRequired(){
  return true;
 }
 
-const formats=[
- ["Мини-урок","Покажи последовательность из трёх шагов: [шаги].","Что зритель сможет сделать самостоятельно?"],
- ["Миф и факт","Назови распространённое утверждение [миф], затем проверь его по источнику [факт].","Как изменилось твоё мнение?"],
- ["Сравнение","Покажи два варианта [А] и [Б], объясни различия по двум критериям.","Какой вариант подходит тебе?"],
- ["История","Опиши исходную ситуацию [ситуация], поворот [событие] и результат [итог].","Было ли у тебя что-то похожее?"],
- ["Вопросы и ответы","Выбери три реальных вопроса аудитории и дай проверенные ответы.","Какой вопрос остался открытым?"],
- ["Разбор примера","Покажи один реальный пример, выдели детали и объясни их значение.","Какую деталь разобрать подробнее?"],
- ["Чек-лист","Составь список из трёх критериев и продемонстрируй каждый на примере.","Сохрани список для следующего раза."],
- ["Эксперимент","Сформулируй вопрос, покажи безопасную проверку и её фактический результат.","Что ещё стоит проверить?"],
- ["Обзор","Представь объект, покажи его особенности и объясни ограничения.","Что тебе понравилось больше всего?"],
- ["Ошибки новичков","Назови две реальные ошибки, объясни причины и предложи исправления.","Какая ошибка встречается чаще?"],
- ["До и после","Покажи исходный пример и итог, объясни реальные изменения.","Какой этап оказался важнее?"],
- ["Словарь","Выбери три термина и объясни каждый простым языком с примером.","Какой термин объяснить следующим?"],
- ["Интервью","Подготовь вопросы для собеседника и вставь его реальные ответы.","Что бы ты спросил?"],
- ["Детальный разбор","Выдели одну необычную деталь, объясни контекст и покажи подтверждение.","Замечал эту деталь раньше?"],
- ["Плюсы и ограничения","Назови два подтверждённых преимущества и одно ограничение.","Что для тебя важнее?"],
- ["Ответ на комментарий","Возьми реальный комментарий, уточни вопрос и ответь на него с примером.","Оставь следующий вопрос."]
-];
-const openings=["Разберём тему «{t}» на примере.","Что стоит знать про {t}?","С чего начать изучение темы «{t}»?","Посмотрим на {t} с другой стороны.","Один вопрос про {t}, который стоит обсудить.","Попробуем объяснить {t} простыми словами.","Как разобраться в теме «{t}»?","Вот повод поговорить про {t}.","Представь ситуацию, связанную с темой «{t}».","Давай сравним подходы к теме «{t}».","Что можно узнать о теме «{t}» за минуту?","Разложим {t} по полочкам.","Какие детали важны в теме «{t}»?","Начнём с примера: {t}.","Проверим, что мы знаем про {t}.","Что тебя удивляет в теме «{t}»?"];
-const shots=["крупный план объекта","запись экрана с выделением деталей","общий план и короткий заголовок","сравнение двух кадров","плавное приближение к примеру","карточка с вопросом","демонстрация предмета сверху","схема с подписями","чередование общего и крупного планов","кадр с результатом","анимация ключевого слова","последовательность карточек"];
-function normCreator(x){return x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();}
-function similarity(a,b){const grams=x=>{const w=normCreator(x).split(" ");return new Set(w.map((v,i)=>w.slice(i,i+3).join(" ")));};const A=grams(a),B=grams(b);let n=0;for(const x of A)if(B.has(x))n++;return n/Math.max(1,A.size+B.size-n);}
-function creatorGenerate(kind){
- if(!premiumRequired())return;
- const t=$("creatorTopic").value.trim();if(!t)return toast("Введи тему ролика");
- const p=$("creatorPlatform").value,d=Number($("creatorDuration").value),style=$("creatorStyle").value;
- const data=current().data, history=data.creatorHistory, key=normCreator(t), recent=history.filter(x=>x.topic===key&&x.kind===kind);
- const used=new Set(recent.flatMap(x=>x.parts||[]));
- const pool=kind==="hooks"?openings:kind==="montage"?shots:formats;
- const available=pool.map((_,i)=>i).filter(i=>!used.has(i));
- const count=kind==="hooks"||kind==="ideas"?3:1;
- if(available.length<count){$("creatorStatus").textContent="Новые форматы для этой темы закончились. Попробуй другую тему.";return;}
- for(let attempt=0;attempt<80;attempt++){
-  const choices=available.slice(),ids=[];while(ids.length<count)ids.push(choices.splice(integer(0,choices.length-1),1)[0]);
-  const f=formats[ids[0]%formats.length], a=Math.round(d*.15), b=Math.round(d*.8), hook=rand(openings).replaceAll("{t}",t);
-  const montage=`0–${a} сек: ${kind==="montage"?shots[ids[0]]:rand(shots)}.\n${a}–${b} сек: ${rand(shots)}; добавь проверенные примеры и читаемые субтитры.\n${b}–${d} сек: ${rand(shots)}; итог.\nПроверь звук и права на материалы.`;
-  let out="";
-  if(kind==="hooks")out=ids.map(i=>openings[i].replaceAll("{t}",t)).join("\n\n");
-  else if(kind==="ideas")out=ids.map(i=>formats[i][0]+": "+t+" — "+formats[i][1]).join("\n\n");
-  else if(kind==="montage")out=montage;
-  else out=`${f[0]}: ${t}\n${p} · ${d} сек · ${style}\n\n0–${a} сек — ${hook}\n\n${a}–${b} сек — ${f[1]} ${d>=60?"Добавь подробности и подтверждения.":""}\n\n${b}–${d} сек — [главный вывод]. ${f[2]}\n\nОписание: ${f[0]} — ${t}.\nХештеги: #${t.replace(/[^\p{L}\p{N}]/gu,"")} #видео\n\nМонтаж:\n${montage}`;
-  if(history.some(x=>normCreator(x.text)===normCreator(out))||recent.some(x=>similarity(x.text,out)>.78))continue;
-  if(!useAction(true))return;
-  history.push({topic:key,kind,parts:ids,text:out});data.creatorHistory=history.slice(-300);persist();
-  $("creatorOutput").textContent=out;$("creatorStatus").textContent="Новый вариант · Smart Anti-Repeat";return;
- }
- $("creatorStatus").textContent="Не удалось найти достаточно отличающийся вариант. Измени тему.";
+const lessons=[["Продвижение", "Выбор ниши", "Определи тему, которую можешь объяснять регулярно. Сравни три темы по интересу, знаниям и доступным материалам.", "Запиши три темы и придумай по два ролика для каждой.", "Выбирать тему по собственным знаниям", "Копировать чужой аккаунт"], ["Продвижение", "Портрет аудитории", "Опиши вопросы зрителя, а не его личные данные. Используй реальные комментарии без публикации имён.", "Составь пять вопросов будущего зрителя.", "Изучать вопросы аудитории", "Собирать личные данные"], ["Продвижение", "Оформление профиля", "Выбери читаемое имя и описание, объясняющее пользу канала. Не публикуй адрес, школу или телефон.", "Напиши описание в двух строках.", "Кратко объяснить тему", "Указать домашний адрес"], ["Продвижение", "Первые секунды", "Начни с результата или конкретного вопроса. Вступление должно соответствовать содержанию.", "Запиши три начала одного ролика.", "Обещать то, что есть в видео", "Обещать выдуманный результат"], ["Продвижение", "Удержание", "Убирай паузы без смысла и повторные объяснения. Каждый кадр должен помогать понять мысль.", "Сократи черновик на одну лишнюю фразу.", "Убрать лишние фразы", "Ускорить всё без разбора"], ["Продвижение", "Аналитика просмотров", "Сравни ролики одинаковой длины по удержанию и досмотрам. Один ролик не доказывает закономерность.", "Сравни три своих ролика в таблице.", "Сравнивать похожие ролики", "Делать вывод по одному просмотру"], ["Продвижение", "График публикаций", "Выбери посильный график с учётом учёбы и отдыха. Подготовь черновики заранее.", "Запланируй два ролика на неделю.", "Выбрать посильный график", "Отказаться от сна"], ["Продвижение", "Комментарии", "Отвечай на вопросы по теме, не вступай в травлю. Оскорбления можно скрывать или жаловаться на них.", "Подготовь спокойный ответ на вопрос.", "Отвечать по существу", "Раскрывать данные комментатора"], ["Продвижение", "Эксперименты", "Меняй один параметр за раз, например начало, сохраняя тему и длину похожими.", "Придумай два варианта начала.", "Менять один параметр", "Менять всё сразу"], ["Продвижение", "Заголовки", "Назови предмет и пользу ролика конкретными словами. Избегай ложных обещаний.", "Напиши три честных заголовка.", "Конкретно назвать пользу", "Придумать ложную сенсацию"], ["Монтаж", "Вертикальный кадр", "Для коротких вертикальных роликов используй холст 9:16. Важные детали оставляй вдали от краёв интерфейса.", "Размести заголовок в безопасной центральной области.", "Проверить кадр на телефоне", "Разместить текст у самого края"], ["Монтаж", "Обрезка", "Раздели клип в местах смены мысли, удали пустые паузы. Просмотри стык со звуком.", "Обрежь десятисекундный черновик.", "Проверить стыки", "Удалять случайные кадры"], ["Монтаж", "Субтитры", "Разбивай текст на короткие фразы, проверяй автоматическое распознавание и контраст.", "Исправь субтитры одного фрагмента.", "Проверять распознавание", "Оставлять ошибки"], ["Монтаж", "Громкость", "Речь должна быть понятна на фоне музыки. Прослушай экспорт на обычной громкости.", "Сравни две громкости фоновой музыки.", "Сделать речь разборчивой", "Заглушить речь музыкой"], ["Монтаж", "Переходы", "Используй простой стык по умолчанию. Эффект нужен, если помогает показать смену времени или места.", "Сравни простой стык и один переход.", "Выбирать переход по смыслу", "Добавлять эффект везде"], ["Монтаж", "Цвет", "Сначала исправь баланс белого и яркость, затем применяй стиль умеренно.", "Сравни исходный кадр и коррекцию.", "Сохранить читаемость", "Пересветить детали"], ["Монтаж", "Экспорт", "Выбирай разрешение под исходник, обычно 1080p для вертикального видео. Проверь файл после экспорта.", "Экспортируй короткий тест и просмотри его.", "Проверять готовый файл", "Считать увеличение разрешения гарантией качества"], ["Монтаж", "Крупность планов", "Общий план показывает контекст, крупный — детали. Меняй план при появлении новой информации.", "Собери три плана одного предмета.", "Менять план по смыслу", "Менять кадр случайно"], ["Монтаж", "Запись экрана", "Перед записью отключи уведомления и закрой личные переписки. Проверь, что данные не попали в кадр.", "Запиши безопасный тестовый экран.", "Скрыть личные данные", "Показывать уведомления"], ["Монтаж", "Права на материалы", "Используй собственные материалы или материалы с подходящей лицензией. Проверяй разрешение на публикацию музыки.", "Составь список источников материалов.", "Проверять лицензию", "Считать любой ролик свободным"], ["Сценарии", "Одна главная мысль", "Сформулируй итог ролика одним предложением. Все примеры должны помогать его понять.", "Напиши итог будущего видео.", "Выбрать одну мысль", "Добавить все темы сразу"], ["Сценарии", "Структура", "Раздели текст на начало, объяснение и вывод. Начало задаёт вопрос, середина отвечает.", "Разметь черновик на три части.", "Связать начало с выводом", "Оставить вопрос без ответа"], ["Сценарии", "Хук-вопрос", "Задай конкретный вопрос, который интересен зрителю. Ответ должен появиться в ролике.", "Напиши три вопроса по теме.", "Ответить на вопрос", "Скрыть ответ ради кликов"], ["Сценарии", "История", "Опиши ситуацию, изменение и итог. Если история вымышленная, обозначь это.", "Напиши историю из трёх предложений.", "Отделять вымысел от фактов", "Выдавать вымысел за факт"], ["Сценарии", "Сравнение", "Выбери одинаковые критерии для двух вариантов и объясни ограничения каждого.", "Сравни два приложения по двум критериям.", "Использовать общие критерии", "Менять критерии ради победителя"], ["Сценарии", "Фактчекинг", "Проверяй важные утверждения по первоисточникам и отмечай дату изменчивых данных.", "Найди источник одного утверждения.", "Проверить первоисточник", "Верить любому комментарию"], ["Сценарии", "Темп речи", "Прочитай текст вслух с таймером. Сократи сложные предложения, если не укладываешься.", "Засеки время чтения черновика.", "Проверить чтением", "Ускорить речь до неразборчивости"], ["Сценарии", "Призыв к действию", "Предложи одно уместное действие, например сохранить полезный список. Не дави на зрителя.", "Напиши спокойный призыв.", "Предложить одно действие", "Угрожать зрителю"], ["Сценарии", "Раскадровка", "Рядом с каждой фразой запиши, что будет в кадре. Проверь, не дублирует ли картинка текст без пользы.", "Сделай план из четырёх кадров.", "Связать кадр с мыслью", "Подбирать кадры случайно"], ["Сценарии", "Редактура", "Удали повторы, уточни общие слова и проверь факты. Прочитай итог вслух.", "Исправь три предложения.", "Уточнить формулировки", "Добавить лишние слова"], ["Реклама", "Ценность предложения", "Опиши, какую задачу решает услуга, для кого и какой результат можно показать. Не обещай гарантированный успех.", "Напиши предложение из двух строк.", "Описать реальную пользу", "Гарантировать любые результаты"], ["Реклама", "Портфолио", "Покажи собственные работы и объясни задачу каждой. Учебные примеры обозначай как учебные.", "Оформи одну карточку работы.", "Честно подписать пример", "Выдать чужую работу за свою"], ["Реклама", "Бриф", "Уточни цель, формат, сроки и материалы до начала работы. Не запрашивай лишние личные данные.", "Составь пять вопросов к заказу.", "Уточнить задачу", "Просить пароль клиента"], ["Реклама", "Цена услуги", "Оцени время, объём и число правок. Обсуди оплату и договорённости с родителем или опекуном.", "Составь учебную смету без реальных платежей.", "Учитывать объём работы", "Обещать бесконечные правки"], ["Реклама", "Рекламный текст", "Начни с задачи аудитории, объясни пользу и добавь понятный следующий шаг.", "Напиши короткий текст для вымышленной услуги.", "Объяснить пользу", "Использовать ложные отзывы"], ["Реклама", "Маркировка", "Отличай рекламу от обычного обзора. Проверяй правила площадки и применимые требования вместе со взрослым.", "Отметь рекламный фрагмент учебного ролика.", "Ясно обозначить рекламу", "Скрывать рекламный характер"], ["Реклама", "Обратная связь", "Уточни, что именно нужно изменить, и согласуй новую версию. Не воспринимай каждую правку как личную оценку.", "Напиши ответ на просьбу изменить цвет.", "Уточнить правку", "Спорить с заказчиком"], ["Реклама", "Безопасность заказов", "Не передавай пароли, коды и документы незнакомцам. Реальные сделки обсуждай с родителем.", "Составь список признаков подозрительного сообщения.", "Обсудить подозрительный запрос со взрослым", "Передать код из SMS"], ["Реклама", "Личный бренд", "Выбери последовательный стиль и понятную тему. Репутация строится на выполненных обещаниях.", "Опиши три принципа своего проекта.", "Выполнять обещания", "Покупать фальшивые отзывы"], ["Реклама", "Оценка результата", "Сравни цель рекламы с измеримым результатом, например переходами. Не путай просмотры с продажами.", "Выбери показатель учебной кампании.", "Выбирать показатель по цели", "Считать каждый просмотр продажей"], ["Идеи", "Мини-урок", "Покажи один навык в трёх шагах и итоговый пример. Не перегружай ролик деталями.", "Придумай мини-урок по знакомой теме.", "Показать конкретный навык", "Объяснять всё сразу"], ["Идеи", "Миф и факт", "Выбери распространённое утверждение и проверь его по надёжному источнику.", "Запиши миф и источник проверки.", "Проверять утверждение", "Выдумывать миф как факт"], ["Идеи", "До и после", "Покажи исходный материал и собственное изменение в одинаковых условиях.", "Сделай сравнение двух версий дизайна.", "Показать реальные изменения", "Подменить исходник"], ["Идеи", "Чек-лист", "Собери три-пять проверяемых пунктов по одной задаче.", "Напиши чек-лист перед публикацией.", "Использовать конкретные пункты", "Писать только общие слова"], ["Идеи", "Ответ на вопрос", "Возьми вопрос аудитории без раскрытия личности автора и дай понятный ответ.", "Придумай ответ на частый вопрос.", "Сохранить приватность автора", "Показать его личные данные"], ["Идеи", "Разбор ошибки", "Покажи ошибку на собственном или учебном примере, объясни причину и исправление.", "Подготовь пример ошибки монтажа.", "Объяснить исправление", "Высмеивать автора"], ["Идеи", "Обзор инструмента", "Покажи одну функцию, её пользу и ограничение. Отделяй мнение от факта.", "Запиши план обзора редактора.", "Назвать ограничение", "Обещать идеальный результат"], ["Идеи", "Словарь", "Объясни три термина простыми словами и добавь примеры.", "Выбери три слова из монтажа.", "Дать понятные примеры", "Объяснять жаргоном"], ["Идеи", "Серия роликов", "Раздели большую тему на самостоятельные части. Каждая часть должна быть полезна сама по себе.", "Составь план серии из трёх видео.", "Дать пользу в каждой части", "Оставлять все ответы на потом"], ["Идеи", "Дневник проекта", "Покажи этап работы, решение и результат. Не раскрывай личные данные и закрытые материалы.", "Опиши один этап своего проекта.", "Показать процесс безопасно", "Публиковать секретные данные"]];
+let academyOpen=-1;
+function academyAllowed(i){return i%10===0||current().data.premium===true;}
+function academyNode(tag,text,parent){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;}
+function academyButton(text,parent,fn){const b=academyNode("button",text,parent);b.className="btn";b.type="button";b.onclick=fn;return b;}
+function renderAcademy(){
+ const d=current().data, done=d.academyDone, fav=d.academyFav;
+ $("academyProgress").textContent=`Пройдено ${done.length} из 50 · ${d.premium?"PREMIUM":"FREE: 5 уроков"}`;$("academyBar").value=done.length;
+ const free=lessons.map((_,i)=>i).filter(academyAllowed), date=new Date(), day=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000), daily=free[day%free.length];
+ $("academyDaily").textContent="Задание дня: "+lessons[daily][3];
+ const list=$("academyList");list.replaceChildren();const q=$("creatorTopic").value.toLowerCase(), cat=$("academyCategory").value, level=$("academyLevel").value, filter=$("academyFilter").value;
+ lessons.forEach((l,i)=>{const lv=i%10<5?"Начальный":"Практика";if(!l.slice(0,4).join(" ").toLowerCase().includes(q)||(cat!=="Все"&&cat!==l[0])||(level!=="Все"&&level!==lv)||(filter==="Избранное"&&!fav.includes(i))||(filter==="Не пройденные"&&done.includes(i))||(filter==="Бесплатные"&&i%10!==0))return;
+ const card=academyNode("div","",list);card.className="panel";academyNode("h3",l[1],card);academyNode("p",l[0]+" · "+lv+" · "+(i%10===0?"FREE":"PREMIUM")+(done.includes(i)?" · ✓ Пройден":""),card);academyButton(academyAllowed(i)?"Открыть":"🔒 PREMIUM",card,()=>{if(!academyAllowed(i)){showPage("premium");return;}academyOpen=i;renderLesson();});academyButton(fav.includes(i)?"★":"☆",card,()=>{d.academyFav=fav.includes(i)?fav.filter(x=>x!==i):[...fav,i];persist();renderAcademy();});});
+ if(!list.children.length)academyNode("p","Уроки не найдены",list);
+ if(academyOpen>=0&&!academyAllowed(academyOpen)){academyOpen=-1;$("creatorOutput").replaceChildren();}
 }
-$("autoGenerate").onclick=()=>creatorGenerate("auto");
-$("creatorHistoryButton").onclick=()=>{if(premiumRequired()){$("creatorOutput").textContent=current().data.creatorHistory.slice().reverse().map(x=>x.text).join("\n\n────────\n\n")||"История пока пуста";}};
-$("creatorDownload").onclick=()=>{if(!premiumRequired()||!$("creatorOutput").textContent)return;const u=URL.createObjectURL(new Blob([$("creatorOutput").textContent],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="namelab-content.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
-$("creatorUpgrade").onclick=()=>showPage("premium");
-[["scriptGenerate","script"],["hookGenerate","hooks"],["ideasGenerate","ideas"],["montageGenerate","montage"]].forEach(([id,kind])=>$(id).onclick=()=>creatorGenerate(kind));
-$("creatorCopy").onclick=()=>{if(premiumRequired()&&$("creatorOutput").textContent)copyText($("creatorOutput").textContent);};
+function renderLesson(){const i=academyOpen;if(!academyAllowed(i)||!lessons[i])return;const l=lessons[i], out=$("creatorOutput");out.replaceChildren();const card=academyNode("div","",out);card.className="panel";academyButton("Закрыть урок",card,()=>{academyOpen=-1;out.replaceChildren();});academyNode("h2",l[1],card);academyNode("p",l[2],card);academyNode("h3","Практическое задание",card);academyNode("p",l[3],card);academyNode("h3","Мини-тест: какой подход правильный?",card);const feedback=academyNode("p","",card);feedback.setAttribute("aria-live","polite");const answers=[l[4],l[5]];if(i%2)answers.reverse();answers.forEach(a=>academyButton(a,card,()=>{if(!academyAllowed(i))return;if(a!==l[4]){feedback.textContent="Попробуй ещё раз: перечитай урок.";return;}const d=current().data;if(!d.academyDone.includes(i))d.academyDone.push(i);persist();feedback.textContent="Верно! Урок пройден.";renderAcademy();}));out.scrollIntoView({block:"nearest"});}
+["creatorTopic","academyCategory","academyLevel","academyFilter"].forEach(id=>$(id).addEventListener(id==="creatorTopic"?"input":"change",renderAcademy));
 
 function refresh(){
  const a=current();
@@ -1347,8 +1301,7 @@ function refresh(){
   $("amount").value="20";
  }
 
- $("creatorTools").hidden=!premium;
- $("creatorLock").hidden=premium;
+ renderAcademy();
 
  updateLimit();
 
@@ -1380,7 +1333,7 @@ document.querySelectorAll("[data-page]").forEach(b=>{
 function resetWorkspace(){
 
  mainResults=[];
- $("creatorOutput").textContent="";$("creatorStatus").textContent="";
+ academyOpen=-1;$("creatorOutput").textContent="";$("creatorStatus").textContent="";
 
  [
   "mainResults","personalResults","dnaResults","brandResults",
