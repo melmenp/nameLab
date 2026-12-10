@@ -256,24 +256,49 @@ summary{cursor:pointer;color:var(--text)}
  .snow{display:none}
 }
 [hidden]{display:none!important}
+
+:root{--a:#235c42;--b:#504027;--base:#061710;--gold:#e9cb83;--panel:rgba(255,255,255,.075)}
+html[data-theme=midnight]{--a:#293b85;--b:#592d78;--base:#090d25;--gold:#b9c9ff;--muted:#c0c6df}
+html[data-theme=ice]{--a:#235d83;--b:#437c91;--base:#091d30;--gold:#c7f5ff;--muted:#b9dbe8}
+html[data-theme=emerald]{--a:#176b52;--b:#1b534c;--base:#061c16;--gold:#9fffd5}
+html[data-theme=obsidian]{--a:#343440;--b:#51463a;--base:#101015;--gold:#e8d4a9;--muted:#c6c6d0}
+body{background:radial-gradient(ellipse at 10% 0%,var(--a),transparent 55%),radial-gradient(ellipse at 95% 15%,var(--b),transparent 48%),var(--base);background-attachment:fixed}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 65% 30%,var(--a),transparent 55%);opacity:.28;animation:aurora 12s ease-in-out infinite alternate;z-index:0}
+@keyframes aurora{to{transform:translate(-12%,10%) scale(1.15)}}
+.wrap{width:min(1440px,94%)}
+.panel,.glass,.btn,.nav button,.stat,.launch{background:linear-gradient(145deg,#ffffff16,#ffffff05);border:1px solid #ffffff26;box-shadow:inset 0 1px 0 #ffffff35,0 12px 35px #0002;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.panel{border-radius:28px}.btn{border-radius:999px}.btn.gold{color:var(--gold);background:linear-gradient(145deg,#ffffff28,#ffffff08)}
+.hero{padding:42px 12px 25px}.hero h1{background:linear-gradient(110deg,#fff,var(--gold));background-clip:text;-webkit-background-clip:text;color:transparent}
+input,select,textarea{background:#0003!important;color:var(--text);border-color:var(--border)}select option{background:var(--base)}
+.nav button.active{color:var(--gold);border-color:var(--gold);background:#ffffff18}.nav button{transition:transform .2s,background .2s}.nav button:hover,.launch:hover{transform:translateY(-2px);background:#ffffff20}
+.launchgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.launch{color:var(--text);text-align:left;padding:24px;border-radius:24px;min-height:145px;transition:.2s}.launch b{display:block;font-size:21px;margin:12px 0 5px}.launch small{color:var(--muted)}.launch i{font-style:normal;font-size:28px;color:var(--gold)}
+.appearance{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.appearance select{width:auto}.appearance label{font-size:12px;color:var(--muted)}
+html:not([data-theme=christmas]) .snow,html:not([data-theme=christmas]) .lights{display:none}
+html[data-motion=off] *,html[data-motion=off] *:before,html[data-motion=off] *:after{animation:none!important;transition:none!important}html[data-motion=off] .snow{display:none}
+html[data-premium=true] .account{border-color:var(--gold);box-shadow:0 0 22px #e9cb8328,inset 0 1px 0 #ffffff55}
+#mobileNav{display:none}#introGlass{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--base);pointer-events:none;animation:introOut .65s .35s forwards}#introGlass b{font-size:40px;color:var(--gold);letter-spacing:-2px}@keyframes introOut{to{opacity:0;visibility:hidden}}
+@media(min-width:1000px){.wrap{padding-left:245px}.nav{position:fixed;top:24px;left:max(3%,calc((100vw - 1440px)/2));width:218px;max-height:calc(100dvh - 48px);overflow:auto;display:flex;flex-direction:column;flex-wrap:nowrap;padding:12px;border:1px solid var(--border);border-radius:24px;background:#0003;backdrop-filter:blur(20px)}.nav button{text-align:left;flex-shrink:0}}
+@media(max-width:999px){.nav{flex-wrap:nowrap;overflow-x:auto}.nav button{white-space:nowrap;flex-shrink:0}#mobileNav{position:fixed;bottom:0;left:0;right:0;z-index:25;display:flex;justify-content:space-around;gap:2px;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:var(--base);border-top:1px solid var(--border)}#mobileNav button{background:none;border:0;color:var(--muted);font-size:11px;padding:7px 4px;border-radius:12px}#mobileNav button.active{color:var(--gold);background:#ffffff12}body{padding-bottom:80px}.launch{padding:16px;min-height:130px}.launch b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){#introGlass{display:none}}html[data-motion=off] #introGlass{display:none}
 </style>
 </head>
 <body>
+<div id="introGlass" aria-hidden="true"><b>✦ NameLab</b></div>
 
 <div class="wrap">
 <div class="lights" id="lights"></div>
 
 <header>
  <div>
-  <div class="logo">Name<span>Lab</span> 2.4</div>
-  <div class="edition">CHRISTMAS EDITION</div>
+  <div class="logo">Name<span>Lab</span> 3.2</div>
+  <div class="edition">LIQUID GLASS EDITION</div>
  </div>
  <button class="account glass" id="accountButton">
   <span class="avatar" id="headerAvatar">👤</span>
   <span id="headerName">Гость</span>
   <span class="tag" id="headerPlan">FREE</span>
  </button>
-</header>
+<div class="appearance"><label for="glassTheme">Тема</label><select id="glassTheme"><option value="christmas">🎄 Christmas</option><option value="midnight">🌌 Midnight</option><option value="ice">🧊 Ice Glass</option><option value="emerald">💎 Emerald</option><option value="obsidian">◼ Obsidian</option></select><label><input type="checkbox" id="glassMotion" checked> Анимации</label></div></header>
 
 <section class="hero">
  <div class="eyebrow">✦ YOUR DIGITAL IDENTITY ✦</div>
@@ -299,7 +324,7 @@ summary{cursor:pointer;color:var(--text)}
 </div>
 
 <nav class="nav" id="navigation">
- <button class="active" data-page="generator">✦ Генератор</button>
+ <button class="active" data-page="home">⌂ Главная</button><button data-page="generator">✦ Генератор</button>
  <button data-page="personal">⌁ Мой стиль</button>
  <button data-page="dna">🧬 Nick DNA</button>
  <button data-page="analyzer">⌕ Анализатор</button>
@@ -310,11 +335,11 @@ summary{cursor:pointer;color:var(--text)}
  <button data-page="favorites">♡ Избранное</button>
  <button data-page="history">◷ История</button>
  <button data-page="profile">👤 Профиль</button>
-</nav>
+</nav><div id="mobileNav" aria-label="Быстрая навигация"><button data-page="home">⌂ Главная</button><button data-page="generator">✦ Ники</button><button data-page="creator">🎓 Уроки</button><button data-page="toolkit">⌘ Toolkit</button><button data-page="profile">◎ Профиль</button></div>
 
 <main>
 
-<section class="page active" id="page-generator">
+<section class="page active" id="page-home"><div class="panel"><div class="eyebrow">YOUR CREATIVE SPACE</div><h2 style="font-size:clamp(25px,4vw,42px);margin-top:12px">Твоя креативность. Без границ.</h2><p class="sub">Выбери инструмент и начни создавать.</p><div class="launchgrid"><button class="launch" data-page="generator"><i>✦</i><b>Nick Studio</b><small>Создавай уникальные ники</small></button><button class="launch" data-page="creator"><i>🎓</i><b>Creator Academy</b><small>100 мини-уроков</small></button><button class="launch" data-page="toolkit"><i>⌘</i><b>Creator Toolkit</b><small>Планируй контент</small></button><button class="launch" data-page="premium"><i>◆</i><b>Premium</b><small>Открой больше возможностей</small></button><button class="launch" data-page="library"><i>▤</i><b>Creator Library</b><small>Полезные ресурсы</small></button><button class="launch" data-page="profile"><i>◎</i><b>Мой профиль</b><small>Прогресс и достижения</small></button></div></div></section><section class="page" id="page-generator">
  <div class="panel">
   <h2>✦ Nickname Generator 3.1</h2>
   <p class="sub">Миллиарды потенциальных сочетаний букв, слогов и тематических слов.</p>
@@ -1333,6 +1358,7 @@ function showPage(name){
  }
 
  refresh();
+ window.scrollTo(0,0);
 }
 
 document.querySelectorAll("[data-page]").forEach(b=>{
@@ -1586,5 +1612,8 @@ refresh();
 
 })();
 </script>
-</body>
+
+<script>
+(function(){const root=document.documentElement,t=document.getElementById('glassTheme'),m=document.getElementById('glassMotion');try{const saved=localStorage.getItem('namelab_glass_theme');if([...t.options].some(o=>o.value===saved))t.value=saved;m.checked=localStorage.getItem('namelab_glass_motion')!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}function apply(){root.dataset.theme=t.value;root.dataset.motion=m.checked?'on':'off';try{localStorage.setItem('namelab_glass_theme',t.value);localStorage.setItem('namelab_glass_motion',root.dataset.motion)}catch(e){}}t.onchange=m.onchange=apply;apply();const plan=document.getElementById('headerPlan');function premium(){root.dataset.premium=String(plan.textContent.trim().toUpperCase().includes('PREMIUM'))}new MutationObserver(premium).observe(plan,{childList:true,subtree:true,characterData:true});premium();setTimeout(()=>document.getElementById('introGlass').remove(),1200)})();
+</script></body>
 </html>
