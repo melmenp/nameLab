@@ -4,136 +4,160 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NameLab — Ultimate Edition</title>
+<title>NameLab — Christmas Edition</title>
 <style>
 :root{
- --bg:#080b13;--panel:rgba(255,255,255,.065);
- --line:rgba(255,255,255,.12);--text:#f4f6ff;
- --muted:#929bb2;--blue:#8292ff;--gold:#e8c477;
+ --bg:#07130f;--panel:rgba(255,255,255,.065);--line:rgba(255,255,255,.13);
+ --text:#f4f8f4;--muted:#a0b2a7;--green:#4cbb83;
+ --gold:#e8c477;--ice:#a9d9ff;
 }
 *{box-sizing:border-box}
 body{
- margin:0;color:var(--text);font-family:Inter,Arial,sans-serif;
- background:radial-gradient(ellipse at 10% 0%,#3947a844,transparent 40%),
- radial-gradient(ellipse at 90% 15%,#a27a3030,transparent 40%),#080b13;
- min-height:100vh
+ margin:0;min-height:100vh;color:var(--text);
+ font-family:Inter,system-ui,Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 12% 0%,#1d704a55,transparent 40%),
+ radial-gradient(ellipse at 90% 8%,#b28b3c28,transparent 35%),
+ linear-gradient(145deg,#06120d,#10271c 55%,#07130f);
+ overflow-x:hidden
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
-.app{width:min(1150px,94%);margin:auto;padding:25px 0 60px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-size:24px;font-weight:900}
-.logo span{color:var(--blue)}
-.tag{border:1px solid #d6b66c66;color:var(--gold);padding:9px 13px;border-radius:20px;font-size:12px}
-.hero{margin:38px 0 25px}
-.eyebrow{color:var(--blue);font-size:11px;letter-spacing:3px;font-weight:bold}
-h1{font-size:clamp(35px,6vw,58px);letter-spacing:-2px;margin:10px 0}
-.hero p,.muted{color:var(--muted);line-height:1.65;font-size:13px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}
-.tab,.secondary{
+.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.flake{position:absolute;top:-20px;color:white;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px) rotate(360deg)}}
+.lights{display:flex;justify-content:center;gap:23px;margin:0 auto 15px;max-width:500px}
+.bulb{width:9px;height:13px;border-radius:50%;background:#e8c477;box-shadow:0 0 12px currentColor;animation:blink 1.8s infinite alternate}
+.bulb:nth-child(2n){background:#6dd9a0;animation-delay:.5s}
+.bulb:nth-child(3n){background:#a9d9ff;animation-delay:1s}
+@keyframes blink{to{opacity:.35;filter:brightness(.7)}}
+.app{width:min(1160px,94%);margin:auto;padding:18px 0 60px;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--gold)}
+.header-actions{display:flex;gap:8px;align-items:center}
+.badge{padding:9px 13px;border:1px solid #d6b66c66;border-radius:30px;color:var(--gold);font-size:11px;background:#d6b66c10}
+.small-button,.tab{
  background:var(--panel);border:1px solid var(--line);color:var(--muted);
- padding:11px 15px;border-radius:12px
+ padding:10px 13px;border-radius:12px
 }
-.tab.active{background:#8292ff22;border-color:#8292ff;color:white}
+.small-button:hover,.tab:hover{border-color:#e8c47788;color:white}
+.hero{text-align:center;padding:35px 0 25px}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:850}
+h1{font-size:clamp(34px,6vw,58px);letter-spacing:-2px;margin:10px 0}
+.hero p{color:var(--muted);max-width:620px;margin:0 auto;line-height:1.7;font-size:13px}
+.hero-decor{font-size:28px;margin-top:12px;letter-spacing:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0 23px}
+.tab{font-weight:700;transition:.2s}
+.tab.active{background:#3c9b692b;border-color:#65c795;color:white}
 .tab.premium{color:var(--gold)}
 .section{display:none}
 .section.active{display:block}
 .layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .panel{
- background:var(--panel);border:1px solid var(--line);
- border-radius:21px;padding:21px;backdrop-filter:blur(18px);
- box-shadow:0 15px 50px #0002
+ background:var(--panel);border:1px solid var(--line);border-radius:21px;
+ padding:21px;backdrop-filter:blur(20px);
+ box-shadow:0 15px 50px #0003
 }
 h2{font-size:18px;margin:0 0 17px}
 .field{margin:14px 0}
 label{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}
 input,select{
- width:100%;padding:12px;border-radius:11px;
- border:1px solid var(--line);background:#111827;color:white;outline:none
+ width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);
+ background:#0d2118;color:white;outline:none
 }
-select option{background:#111827}
-input:focus,select:focus{border-color:var(--blue)}
+input:focus,select:focus{border-color:var(--gold)}
+select option{background:#0d2118}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.checks{display:flex;gap:15px;flex-wrap:wrap}
+.checks{display:flex;gap:14px;flex-wrap:wrap}
 .checks label{display:flex;align-items:center;gap:7px}
-.checks input{width:auto;accent-color:var(--blue)}
+.checks input{width:auto;accent-color:var(--green)}
 .primary,.gold-button{
  border:0;border-radius:13px;padding:14px;font-weight:850;width:100%;transition:.2s
 }
-.primary{color:white;background:linear-gradient(110deg,#8292ff,#5969df)}
+.primary{color:white;background:linear-gradient(110deg,#277d53,#42aa75);box-shadow:0 8px 25px #277d5344}
 .gold-button{color:#211a0d;background:linear-gradient(110deg,#f3d795,#c99b4d)}
 .primary:hover,.gold-button:hover{transform:translateY(-2px);filter:brightness(1.1)}
 .result-list,.history-list{display:grid;gap:9px}
 .result,.history-item{
  display:flex;align-items:center;justify-content:space-between;gap:10px;
- padding:12px;border:1px solid var(--line);border-radius:12px;background:#ffffff08
+ padding:12px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;
+ animation:appear .2s ease
 }
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .result-name{font-weight:750;overflow-wrap:anywhere}
 .actions{display:flex;gap:5px}
-.icon-btn{width:32px;height:32px;border:1px solid var(--line);background:#ffffff0b;color:white;border-radius:9px}
+.icon-btn{width:33px;height:33px;border:1px solid var(--line);background:#ffffff0b;color:white;border-radius:9px}
+.icon-btn:hover{background:#ffffff20}
 .empty{text-align:center;padding:30px 10px;color:var(--muted);font-size:13px}
 .stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-.stat{border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:#ffffff06}
 .stat b{display:block;font-size:19px}
 .stat small{color:var(--muted)}
+.muted{color:var(--muted);font-size:13px;line-height:1.65}
+.notice{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
 .premium-box{
  border:1px solid #d6b66c66;border-radius:21px;padding:25px;margin-bottom:16px;
  background:radial-gradient(ellipse at 90% 0%,#d4ad5b29,transparent 55%),#ffffff08
 }
-.premium-box h2{font-size:27px;color:#f5dfac;margin:10px 0}
+.premium-box h2{font-size:28px;color:#f5dfac;margin:10px 0}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
-.feature{padding:16px;border:1px solid var(--line);border-radius:15px;background:#ffffff08}
+.feature{padding:17px;border:1px solid var(--line);border-radius:15px;background:#ffffff08}
 .feature strong{display:block;margin:8px 0;font-size:13px}
 .feature p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}
 .output{padding:14px;border:1px solid var(--line);border-radius:13px;margin-top:12px}
-.notice{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
-.preview{max-width:360px;margin:15px auto;padding:18px;background:#111827;border:1px solid var(--line);border-radius:18px}
-.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8292ff,#3947a8);font-weight:bold}
+.preview{max-width:360px;margin:15px auto;padding:18px;background:#10251b;border:1px solid var(--line);border-radius:18px}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d9bd77,#397c57);font-weight:bold}
 .profile{display:flex;align-items:center;gap:12px}
 .score{font-size:35px;font-weight:900;color:var(--gold)}
 .bar{height:7px;background:#ffffff18;border-radius:10px;overflow:hidden;margin:10px 0}
-.bar span{display:block;height:100%;background:linear-gradient(90deg,#8292ff,#e8c477)}
-.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#202a40;border:1px solid var(--line);padding:12px 17px;border-radius:12px;transition:.2s;pointer-events:none}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#4cbb83,#e8c477)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#183527;border:1px solid var(--line);padding:12px 17px;border-radius:12px;transition:.2s;pointer-events:none;z-index:10}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-footer{text-align:center;color:#69748c;font-size:11px;margin-top:35px}
+footer{text-align:center;color:#8da397;font-size:11px;margin-top:35px}
 @media(max-width:750px){.layout{grid-template-columns:1fr}.features{grid-template-columns:1fr 1fr}}
-@media(max-width:450px){.features{grid-template-columns:1fr}.panel{padding:16px}}
+@media(max-width:450px){.features{grid-template-columns:1fr}.panel{padding:16px}.header-actions{flex-wrap:wrap;justify-content:flex-end}.logo{font-size:21px}}
 </style>
 </head>
 <body>
+<div class="snow" id="snow"></div>
 <div class="app">
+<div class="lights" aria-hidden="true">
+ <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+</div>
 <header>
- <div class="logo">✦ Name<span>Lab</span></div>
- <div class="tag">✧ ULTIMATE EDITION</div>
+ <div class="logo">🎄 Name<span>Lab</span></div>
+ <div class="header-actions">
+  <span class="badge">✧ CHRISTMAS EDITION</span>
+  <button class="small-button" id="snowToggle">❄ Снег: Вкл.</button>
+ </div>
 </header>
 
 <div class="hero">
- <div class="eyebrow">CREATE YOUR IDENTITY</div>
- <h1>Твой ник. Твой стиль.</h1>
- <p>Создавай уникальные имена для Telegram, игр, команд, брендов и социальных сетей.</p>
+ <div class="eyebrow">✦ WINTER NICKNAME STUDIO ✦</div>
+ <h1>Создай свой идеальный ник</h1>
+ <p>Праздничная мастерская никнеймов. Создавай имена для Telegram, игр, команд и собственных проектов.</p>
+ <div class="hero-decor">❄️ 🎁 ✨</div>
 </div>
 
 <nav class="tabs">
  <button class="tab active" data-tab="generator">✦ Генератор</button>
  <button class="tab premium" data-tab="premium">✧ Premium</button>
  <button class="tab" data-tab="checker">⌕ Telegram Checker</button>
- <button class="tab" data-tab="analyzer">Анализатор</button>
- <button class="tab" data-tab="preview">Превью</button>
+ <button class="tab" data-tab="analyzer">🧠 Анализатор</button>
+ <button class="tab" data-tab="preview">▣ Превью</button>
  <button class="tab" data-tab="saved">♡ Избранное</button>
 </nav>
 
 <section class="section active" id="generator">
 <div class="layout">
  <div class="panel">
-  <h2>Настройки генерации</h2>
+  <h2>🎁 Настройки генерации</h2>
   <div class="field"><label>Категория</label>
    <select id="category">
-    <option value="gaming">Gaming</option>
-    <option value="telegram">Telegram</option>
-    <option value="aesthetic">Aesthetic</option>
-    <option value="luxury">Luxury</option>
-    <option value="tech">Tech</option>
-    <option value="alliance">Alliance / Team</option>
+    <option value="gaming">Gaming</option><option value="telegram">Telegram</option>
+    <option value="aesthetic">Aesthetic</option><option value="luxury">Luxury</option>
+    <option value="tech">Tech</option><option value="alliance">Alliance / Team</option>
     <option value="brand">Brand / Project</option>
    </select>
   </div>
@@ -157,21 +181,21 @@ footer{text-align:center;color:#69748c;font-size:11px;margin-top:35px}
   <div class="checks">
    <label><input type="checkbox" id="numbers"> Цифры</label>
    <label><input type="checkbox" id="underscores"> Подчёркивания</label>
-   <label><input type="checkbox" id="avoid" checked> Исключать прошлые</label>
+   <label><input type="checkbox" id="avoid" checked> Не повторять прошлые</label>
   </div>
   <br>
-  <button class="primary" id="generate">✦ Сгенерировать</button>
-  <p class="notice">До 50 вариантов за раз. Уже выданные ники запоминаются в этом браузере.</p>
+  <button class="primary" id="generate">❄ Создать ники</button>
+  <p class="notice">До 50 ников за раз. NameLab запоминает выданные варианты в этом браузере.</p>
  </div>
  <div class="panel">
-  <h2>Результаты</h2>
-  <div class="result-list" id="results"><div class="empty">Твои ники появятся здесь ✨</div></div>
+  <h2>✨ Твои результаты</h2>
+  <div class="result-list" id="results"><div class="empty">Твои будущие ники появятся здесь 🎄</div></div>
   <div class="stats">
    <div class="stat"><b id="batchCount">0</b><small>Сейчас</small></div>
    <div class="stat"><b id="totalCount">0</b><small>В истории</small></div>
-   <div class="stat"><b id="usedCount">0</b><small>Использовано</small></div>
+   <div class="stat"><b id="usedCount">0</b><small>Запомнено</small></div>
   </div>
-  <br><button class="secondary" id="copyAll">Копировать все результаты</button>
+  <br><button class="small-button" id="copyAll">Копировать все результаты</button>
  </div>
 </div>
 </section>
@@ -179,14 +203,14 @@ footer{text-align:center;color:#69748c;font-size:11px;margin-top:35px}
 <section class="section" id="premium">
  <div class="premium-box">
   <div class="eyebrow" style="color:var(--gold)">NAMELAB PREMIUM</div>
-  <h2>Новый уровень генерации.</h2>
-  <p class="muted">Расширенные комбинации, умный анализ, оформление профиля и инструменты для брендов.</p>
+  <h2>Премиальный уровень генерации ✨</h2>
+  <p class="muted">Расширенные комбинации, анализ, оформление профиля и инструменты для брендов.</p>
   <button class="gold-button" id="premiumGenerate">✧ Создать 50 Premium-ников</button>
-  <p class="notice">Демонстрационный режим: оплата и подписка пока не подключены.</p>
+  <p class="notice">Демонстрационный режим. Оплата и подписка пока не подключены.</p>
  </div>
  <div class="features">
   <div class="feature"><div>⚡</div><strong>Premium Generator</strong><p>До 50 вариантов за раз и расширенные комбинации.</p></div>
-  <div class="feature"><div>🧠</div><strong>Analyzer PRO</strong><p>Подробная оценка читаемости и структуры.</p></div>
+  <div class="feature"><div>🧠</div><strong>Analyzer PRO</strong><p>Оценка читаемости и структуры ника.</p></div>
   <div class="feature"><div>▣</div><strong>Advanced Preview</strong><p>Макет профиля с настройкой цвета.</p></div>
   <div class="feature"><div>♻</div><strong>No Repeat</strong><p>Память уже выданных вариантов.</p></div>
   <div class="feature"><div>✧</div><strong>Brand Generator</strong><p>Названия для каналов и проектов.</p></div>
@@ -194,7 +218,7 @@ footer{text-align:center;color:#69748c;font-size:11px;margin-top:35px}
  </div>
  <div class="layout">
   <div class="panel">
-   <h2>Brand Generator</h2>
+   <h2>🎨 Brand Generator</h2>
    <div class="field"><label>Направление</label>
     <select id="brandType"><option value="design">Design</option><option value="gaming">Gaming</option><option value="tech">Technology</option><option value="media">Media</option><option value="business">Business</option></select>
    </div>
@@ -203,10 +227,10 @@ footer{text-align:center;color:#69748c;font-size:11px;margin-top:35px}
    <div class="output" id="brandOutput">Здесь будут идеи.</div>
   </div>
   <div class="panel">
-   <h2>Экспорт</h2>
-   <button class="secondary" style="width:100%" id="exportAll">↓ Скачать все ники TXT</button><br><br>
-   <button class="secondary" style="width:100%" id="clearUsed">Очистить память повторов</button>
-   <p class="notice">Сохранённые данные находятся только в этом браузере.</p>
+   <h2>📦 Экспорт и память</h2>
+   <button class="small-button" style="width:100%" id="exportAll">↓ Скачать все ники TXT</button><br><br>
+   <button class="small-button" style="width:100%" id="clearUsed">Очистить память повторов</button>
+   <p class="notice">Данные сохраняются только в этом браузере. На другом устройстве история будет отдельной.</p>
   </div>
  </div>
 </section>
@@ -214,18 +238,18 @@ footer{text-align:center;color:#69748c;font-size:11px;margin-top:35px}
 <section class="section" id="checker">
  <div class="layout">
   <div class="panel">
-   <h2>Telegram Username Checker</h2>
-   <p class="muted">Проверь формат username и открой соответствующий адрес в Telegram.</p>
+   <h2>⌕ Telegram Username Checker</h2>
+   <p class="muted">Проверь формат username и открой адрес в Telegram.</p>
    <div class="field"><label>Telegram username</label><input id="tgName" maxlength="32" placeholder="Например: my_username"></div>
    <button class="primary" id="checkTg">Проверить формат</button>
-   <div class="output" id="tgResult">Результат проверки появится здесь.</div>
-   <p class="notice">В этой версии нельзя достоверно определить занятость любого username. Проверка формата не означает, что ник свободен. Ссылка откроет Telegram для дополнительной проверки.</p>
+   <div class="output" id="tgResult">Результат появится здесь.</div>
+   <p class="notice">Проверка формата не подтверждает, что username свободен. Для достоверного определения занятости нужна серверная интеграция с Telegram.</p>
   </div>
   <div class="panel">
-   <h2>Правила Telegram</h2>
+   <h2>📌 Правила Telegram</h2>
    <p class="muted">• Обычно username должен содержать от 5 до 32 символов.</p>
    <p class="muted">• Допускаются латинские буквы, цифры и подчёркивания.</p>
-   <p class="muted">• Username не может начинаться с цифры или подчёркивания.</p>
+   <p class="muted">• Username не должен начинаться с цифры или подчёркивания.</p>
    <p class="muted">• Регистр букв не создаёт отдельный username.</p>
    <p class="muted">• Короткие коллекционные username могут иметь особые правила.</p>
   </div>
@@ -235,26 +259,26 @@ footer{text-align:center;color:#69748c;font-size:11px;margin-top:35px}
 <section class="section" id="analyzer">
  <div class="layout">
   <div class="panel">
-   <h2>Nick Analyzer PRO</h2>
+   <h2>🧠 Nick Analyzer PRO</h2>
    <div class="field"><label>Введи ник</label><input id="analyzeInput" maxlength="32" placeholder="ShadowNova"></div>
    <button class="gold-button" id="analyzeBtn">Анализировать</button>
-   <p class="notice">Оценка алгоритмическая, не является результатом нейросети.</p>
+   <p class="notice">Оценка алгоритмическая, а не результат подключённой нейросети.</p>
   </div>
-  <div class="panel"><h2>Результат</h2><div id="analysisResult" class="empty">Здесь появится анализ.</div></div>
+  <div class="panel"><h2>Результат анализа</h2><div id="analysisResult" class="empty">Здесь появится анализ.</div></div>
  </div>
 </section>
 
 <section class="section" id="preview">
  <div class="layout">
   <div class="panel">
-   <h2>Profile Preview</h2>
+   <h2>▣ Profile Preview</h2>
    <div class="field"><label>Ник</label><input id="previewName" placeholder="YourNickname"></div>
    <div class="field"><label>Описание</label><input id="previewBio" placeholder="Welcome to my profile"></div>
-   <div class="field"><label>Цвет</label><input type="color" id="previewColor" value="#8292ff"></div>
-   <button class="primary" id="updatePreview">Обновить</button>
+   <div class="field"><label>Цвет</label><input type="color" id="previewColor" value="#4cbb83"></div>
+   <button class="primary" id="updatePreview">Обновить превью</button>
   </div>
   <div class="panel">
-   <h2>Предпросмотр</h2>
+   <h2>Предпросмотр профиля</h2>
    <div class="preview">
     <div class="profile"><div class="avatar" id="avatar">N</div><div><b id="profileName">YourNickname</b><div class="muted" id="profileHandle">@yournickname</div></div></div>
     <p class="muted" id="profileBio">Welcome to my profile ✦</p>
@@ -266,11 +290,12 @@ footer{text-align:center;color:#69748c;font-size:11px;margin-top:35px}
 
 <section class="section" id="saved">
  <div class="layout">
-  <div class="panel"><h2>Избранное ♡</h2><div id="favoritesList" class="history-list"></div></div>
-  <div class="panel"><h2>История</h2><button class="secondary" id="clearHistory">Очистить историю</button><br><br><div id="historyList" class="history-list"></div></div>
+  <div class="panel"><h2>♡ Избранное</h2><div id="favoritesList" class="history-list"></div></div>
+  <div class="panel"><h2>История генерации</h2><button class="small-button" id="clearHistory">Очистить историю</button><br><br><div id="historyList" class="history-list"></div></div>
  </div>
 </section>
-<footer>NAMELAB © 2026 · CREATE YOUR IDENTITY</footer>
+
+<footer>🎄 NAMELAB CHRISTMAS EDITION · CREATE YOUR IDENTITY ✨</footer>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -278,22 +303,21 @@ footer{text-align:center;color:#69748c;font-size:11px;margin-top:35px}
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-function load(k,d){try{return JSON.parse(localStorage.getItem("nl_"+k))??d}catch(e){return d}}
-function store(k,v){try{localStorage.setItem("nl_"+k,JSON.stringify(v))}catch(e){notify("Не удалось сохранить данные")}}
+function load(k,d){try{return JSON.parse(localStorage.getItem("nlx_"+k))??d}catch(e){return d}}
+function store(k,v){try{localStorage.setItem("nlx_"+k,JSON.stringify(v))}catch(e){notify("Не удалось сохранить данные")}}
 let favorites=load("favorites",[]),history=load("history",[]),used=load("used",[]),latest=[];
 function notify(s){const t=$("toast");t.textContent=s;t.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove("show"),2200)}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function clean(s){return String(s||"").replace(/[^a-zA-Z0-9]/g,"")}
 
-/* Расширенные словари: сотни исходных слов и тысячи возможных сочетаний */
 const dictionaries={
-cool:"Nova Vortex Blaze Raven Frost Phantom Storm Nexus Venom Drift Rogue Pulse Flare Zero Orbit Echo Apex Shadow Onyx Ghost Neon Reign Havoc Volt Flux Striker Cosmic Titan Glitch Fury Astral Solar Lunar Inferno Mystic Vector Zenith Chaos Prime Legend Hunter Ace Dash Spark Sonic Thunder Steel Wild Savage Rapid Swift Arctic Ember Phoenix Falcon Wolf Tiger Cobra Panther Dragon Eagle Hawk Lynx Jaguar Orion Atlas Comet Meteor Rocket Turbo Nitro Hyper Omega Alpha Sigma Delta Cipher Rebel Knight Warrior Slayer Ranger Sniper Phantom Specter",
+cool:"Nova Vortex Blaze Raven Frost Phantom Storm Nexus Venom Drift Rogue Pulse Flare Zero Orbit Echo Apex Shadow Onyx Ghost Neon Reign Havoc Volt Flux Striker Cosmic Titan Glitch Fury Astral Solar Lunar Inferno Mystic Vector Zenith Chaos Prime Legend Hunter Ace Dash Spark Sonic Thunder Steel Wild Savage Rapid Swift Arctic Ember Phoenix Falcon Wolf Tiger Cobra Panther Dragon Eagle Hawk Lynx Jaguar Orion Atlas Comet Meteor Rocket Turbo Nitro Hyper Omega Alpha Sigma Delta Cipher Rebel Knight Warrior Slayer Ranger Sniper Specter",
 dark:"Night Void Dark Grim Dusk Noir Crypt Shade Silent Hollow Ash Wraith Eclipse Obsidian Ruin Abyss Gloom Crow Specter Raven Shadow Phantom Cinder Smoke Sable Midnight Nether Umbra Vanta",
 minimal:"Aero Luma Nox Ari Evo Neo Mio Kai Lux Zen Ava Rio Sol Eon Ira Veo Aki Rem Sky Ori Eli Ren",
 soft:"Cloud Dream Misty Bloom Velvet Honey Moon Lilac Pearl Daisy Angel Berry Sunny Petal Muse Bliss Aura Sugar Star Melody Luna Rose Violet",
 royal:"Royal King Queen Crown Noble Empire Majesty Regal Duke Elite Legacy Sovereign Monarch Dynasty Prime Gold Prestige Palace Imperial Baron",
 cyber:"Cyber Byte Pixel Data Quantum Nano Matrix Circuit Binary Chrome System Vector Digital Kernel Syntax Neural Core Protocol Tech",
-christmas:"Frost Snow Winter Noel Merry North Blizzard Crystal Holly Star Glacier Comet Evergreen Jingle Silver Arctic",
+christmas:"Frost Snow Winter Noel Merry North Blizzard Crystal Holly Star Glacier Comet Evergreen Jingle Silver Arctic Mistletoe Tinsel",
 gaming:"Clutch Strike Victory Reaper Trigger Shadow Sniper Phantom Hunter Savage Rogue Fury Storm Vortex Elite Warrior Legend Quest",
 telegram:"Nova Echo Pixel Aura Luma Orbit Zen Pulse Sky Muse Sol Neo"
 };
@@ -337,7 +361,7 @@ function generate(n){
  const opts={numbers:$("numbers").checked,underscores:$("underscores").checked,length:$("length").value};
  const style=$("style").value,cat=$("category").value,custom=$("custom").value;
  const avoid=$("avoid").checked,batch=new Set();
- let attempts=0,max=n*250;
+ let attempts=0,max=n*300;
  while(batch.size<n&&attempts<max){
   attempts++;
   const nick=build(style,cat,custom,opts),key=nick.toLowerCase();
@@ -349,17 +373,17 @@ function generate(n){
  history=history.slice(0,500);used=used.slice(0,50000);
  store("history",history);store("used",used);
  renderResults();stats();renderSaved();
- if(latest.length<n)notify("Доступных новых вариантов: "+latest.length);
+ if(latest.length<n)notify("Новых вариантов: "+latest.length+". Попробуй изменить настройки.");
 }
 function renderResults(){
  const root=$("results");root.innerHTML="";
- if(!latest.length){root.innerHTML='<div class="empty">Новых ников нет. Измени настройки или очисти память повторов.</div>';return}
+ if(!latest.length){root.innerHTML='<div class="empty">Новых ников нет. Измени настройки или очисти память повторов.</div>';$("batchCount").textContent=0;return}
  latest.forEach(n=>{
   const row=document.createElement("div");row.className="result";
   const name=document.createElement("span");name.className="result-name";name.textContent=n;
   const actions=document.createElement("div");actions.className="actions";
-  const cp=document.createElement("button");cp.className="icon-btn";cp.textContent="⧉";cp.onclick=()=>copy(n);
-  const fav=document.createElement("button");fav.className="icon-btn";fav.textContent=favorites.includes(n)?"♥":"♡";fav.onclick=()=>toggleFav(n);
+  const cp=document.createElement("button");cp.className="icon-btn";cp.textContent="⧉";cp.title="Копировать";cp.onclick=()=>copy(n);
+  const fav=document.createElement("button");fav.className="icon-btn";fav.textContent=favorites.includes(n)?"♥":"♡";fav.title="В избранное";fav.onclick=()=>toggleFav(n);
   actions.append(cp,fav);row.append(name,actions);root.append(row);
  });
  $("batchCount").textContent=latest.length;
@@ -374,14 +398,13 @@ function toggleFav(n){favorites=favorites.includes(n)?favorites.filter(x=>x!==n)
 function rowFor(n,isFav){
  const row=document.createElement("div");row.className="history-item";
  const label=document.createElement("b");label.textContent=n;
- const btn=document.createElement("button");btn.className="icon-btn";btn.textContent=isFav?"♥":"⧉";
- btn.onclick=()=>isFav?toggleFav(n):copy(n);
+ const btn=document.createElement("button");btn.className="icon-btn";btn.textContent=isFav?"♥":"⧉";btn.onclick=()=>isFav?toggleFav(n):copy(n);
  row.append(label,btn);return row;
 }
 function renderSaved(){
  const f=$("favoritesList"),h=$("historyList");f.innerHTML="";h.innerHTML="";
- if(!favorites.length)f.innerHTML='<div class="empty">Избранное пустое.</div>';
- if(!history.length)h.innerHTML='<div class="empty">История пуста.</div>';
+ if(!favorites.length)f.innerHTML='<div class="empty">Избранное пока пустое.</div>';
+ if(!history.length)h.innerHTML='<div class="empty">История пока пуста.</div>';
  favorites.slice(0,150).forEach(n=>f.append(rowFor(n,true)));
  [...new Set(history)].slice(0,80).forEach(n=>h.append(rowFor(n,false)));
 }
@@ -412,39 +435,53 @@ $("checkTg").onclick=()=>{
  const valid=/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(n);
  const title=document.createElement("b");title.textContent=valid?"Формат выглядит корректно":"Формат не подходит";
  const detail=document.createElement("p");detail.className="muted";
- detail.textContent=valid?"Это ещё не подтверждает, что username свободен.":"Проверь длину от 5 до 32 символов, латинские буквы, цифры и подчёркивания.";
+ detail.textContent=valid?"Это не подтверждает, что username свободен.":"Проверь длину и допустимые символы.";
  root.append(title,detail);
- if(valid){const a=document.createElement("a");a.href="https://t.me/"+encodeURIComponent(n);a.target="_blank";a.rel="noopener noreferrer";a.textContent="Открыть в Telegram";a.style.color="#9caaff";root.append(a)}
+ if(valid){const a=document.createElement("a");a.href="https://t.me/"+encodeURIComponent(n);a.target="_blank";a.rel="noopener noreferrer";a.textContent="Открыть в Telegram";a.style.color="#a9d9ff";root.append(a)}
 };
-function analyze(n){
+$("tgName").addEventListener("keydown",e=>{if(e.key==="Enter")$("checkTg").click()});
+$("analyzeBtn").onclick=()=>{
+ const n=$("analyzeInput").value.trim();if(!n){notify("Введи ник");return}
  const letters=n.replace(/[^a-z]/gi,""),v=(n.match(/[aeiouy]/gi)||[]).length,d=(n.match(/\d/g)||[]).length,u=(n.match(/_/g)||[]).length;
  const unique=new Set(n.toLowerCase()).size;
  let score=50;score+=n.length>=5&&n.length<=12?18:-5;score+=v?8:-10;score+=unique/Math.max(1,letters.length)>.7?12:0;score-=d>3?8:d;score-=u*2;score=Math.max(1,Math.min(99,score));
- return {score,v,d,u,unique,letters};
-}
-$("analyzeBtn").onclick=()=>{
- const n=$("analyzeInput").value.trim();if(!n){notify("Введи ник");return}
- const a=analyze(n),root=$("analysisResult");root.innerHTML="";
- const score=document.createElement("div");score.className="score";score.textContent=a.score+"/100";
+ const root=$("analysisResult");root.innerHTML="";
+ const s=document.createElement("div");s.className="score";s.textContent=score+"/100";
  const label=document.createElement("p");label.className="muted";label.textContent="Алгоритмическая оценка";
- const bar=document.createElement("div");bar.className="bar";const fill=document.createElement("span");fill.style.width=a.score+"%";bar.append(fill);
- root.append(score,label,bar);
- [["Длина",n.length],["Гласные",a.v],["Цифры",a.d],["Подчёркивания",a.u],["Разных символов",a.unique]].forEach(([k,v])=>{
-  const p=document.createElement("p");p.className="muted";p.textContent=k+": "+v;root.append(p)
- });
- const tips=document.createElement("p");tips.className="muted";
- tips.textContent=n.length>15?"Совет: попробуй сделать ник короче.":a.v===0?"Совет: добавь гласную для лучшей читаемости.":"Совет: попробуй несколько вариантов написания и сравни их.";
- root.append(tips);
+ const bar=document.createElement("div");bar.className="bar";const fill=document.createElement("span");fill.style.width=score+"%";bar.append(fill);
+ root.append(s,label,bar);
+ [["Длина",n.length],["Гласные",v],["Цифры",d],["Подчёркивания",u],["Разных символов",unique]].forEach(([k,val])=>{const p=document.createElement("p");p.className="muted";p.textContent=k+": "+val;root.append(p)});
+ const tips=document.createElement("p");tips.className="muted";tips.textContent=n.length>15?"Совет: попробуй сделать ник короче.":v===0?"Совет: добавь гласную для лучшей читаемости.":"Совет: попробуй несколько вариантов написания и сравни их.";root.append(tips);
 };
 function preview(){
  const n=$("previewName").value.trim()||"YourNickname",bio=$("previewBio").value||"Welcome to my profile";
  $("profileName").textContent=n;$("profileHandle").textContent="@"+n.toLowerCase().replace(/[^a-z0-9_]/g,"");
  $("profileBio").textContent=bio;$("avatar").textContent=n[0].toUpperCase();
- $("avatar").style.background="linear-gradient(135deg,"+$("previewColor").value+",#252e55)";
+ $("avatar").style.background="linear-gradient(135deg,"+$("previewColor").value+",#24563c)";
 }
 $("updatePreview").onclick=()=>{preview();notify("Превью обновлено")};
 ["previewName","previewBio","previewColor"].forEach(id=>$(id).addEventListener("input",preview));
-$("tgName").addEventListener("keydown",e=>{if(e.key==="Enter")$("checkTg").click()});
+
+/* Падающий снег */
+let snowOn=true;
+function createSnow(){
+ const root=$("snow");root.innerHTML="";
+ if(!snowOn)return;
+ for(let i=0;i<42;i++){
+  const f=document.createElement("span");f.className="flake";f.textContent=pick(["❄","❅","·","❆"]);
+  f.style.left=Math.random()*100+"%";
+  f.style.fontSize=(8+Math.random()*13)+"px";
+  f.style.animationDuration=(7+Math.random()*13)+"s";
+  f.style.animationDelay=(-Math.random()*18)+"s";
+  root.append(f);
+ }
+}
+$("snowToggle").onclick=()=>{
+ snowOn=!snowOn;
+ $("snowToggle").textContent=snowOn?"❄ Снег: Вкл.":"❄ Снег: Выкл.";
+ createSnow();
+};
+createSnow();
 stats();renderSaved();preview();
 })();
 </script>
