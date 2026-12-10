@@ -264,7 +264,7 @@ summary{cursor:pointer;color:var(--text)}
 
 <header>
  <div>
-  <div class="logo">Name<span>Lab</span> 2.1</div>
+  <div class="logo">Name<span>Lab</span> 2.2</div>
   <div class="edition">CHRISTMAS EDITION</div>
  </div>
  <button class="account glass" id="accountButton">
@@ -315,7 +315,7 @@ summary{cursor:pointer;color:var(--text)}
 
 <section class="page active" id="page-generator">
  <div class="panel">
-  <h2>✦ Nickname Generator 2.1</h2>
+  <h2>✦ Nickname Generator 2.2</h2>
   <p class="sub">Миллиарды потенциальных сочетаний букв, слогов и тематических слов.</p>
   <div class="grid">
    <div class="field">
@@ -488,9 +488,11 @@ summary{cursor:pointer;color:var(--text)}
    <label>Username</label>
    <input id="tgInput" placeholder="@username" maxlength="33">
   </div>
-  <div class="actions"><button class="btn gold" id="tgButton">Проверить формат</button></div>
-  <div id="tgResult"></div>
-  <div class="notice">Проверка формата не гарантирует, что никнейм свободен.</div>
+  <div class="actions"><button class="btn gold" id="tgButton">Проверить занятость</button></div>
+  <div id="tgResult" aria-live="polite"></div>
+  <div class="actions"><button class="btn" id="tgBatch">Проверить сгенерированные ники</button></div>
+  <div id="tgBatchResult" aria-live="polite"></div>
+  <div class="notice">Автоматическая проверка требует подключения сервера. До подключения можно открыть ник в Telegram; это не подтверждает доступность.</div>
  </div>
 </section>
 
@@ -541,7 +543,7 @@ summary{cursor:pointer;color:var(--text)}
     <p>Без дневного лимита</p>
     <p>✓ До 50 ников за раз</p>
     <p>✓ Все функции FREE</p>
-    <p>✓ Avatar Studio</p>
+    <p>✓ Meme Studio</p>
     <p>✓ Сохранение PNG</p>
     <p>✓ Расширенная генерация</p>
     <p>✓ Premium-статус</p>
@@ -551,27 +553,21 @@ summary{cursor:pointer;color:var(--text)}
   <div class="notice">Тарифы работают в демонстрационном режиме. Оплата не подключена.</div>
  </div>
 
- <div class="panel">
-  <h2>🎨 Avatar Studio</h2>
-  <p class="sub">Premium · Аватарки размером 512 × 512 пикселей.</p>
+ <div class="panel" id="memePanel">
+  <h2>😂 Meme Studio</h2>
+  <p class="sub">Premium · Оригинальные рисованные мемы · 512 × 512 PNG</p>
   <div class="grid">
-   <div class="field"><label>Текст</label><input id="avatarText" value="NL" maxlength="4"></div>
+   <div class="field"><label>Текст</label><input id="avatarText" placeholder="Необязательно" maxlength="28"></div>
    <div class="field">
     <label>Стиль</label>
-    <select id="avatarStyle">
-     <option value="glass">Liquid Glass</option>
-     <option value="neon">Neon</option>
-     <option value="minimal">Minimal</option>
-     <option value="christmas">Christmas</option>
-     <option value="geometric">Geometric</option>
-    </select>
+    <select id="avatarStyle"><option value="cats">Meme Cats</option><option value="cursed">Cursed Memes</option><option value="christmas">Christmas Memes</option></select>
    </div>
    <div class="field"><label>Первый цвет</label><input type="color" id="avatarColor1" value="#154f39"></div>
    <div class="field"><label>Второй цвет</label><input type="color" id="avatarColor2" value="#d6b66e"></div>
   </div>
   <canvas id="avatarCanvas" width="512" height="512"></canvas>
   <div class="actions">
-   <button class="btn gold" id="avatarGenerate">Создать аватарку</button>
+   <button class="btn gold" id="avatarGenerate">Сгенерировать одну аватарку</button>
    <button class="btn" id="avatarRandom">Случайные цвета</button>
    <button class="btn" id="avatarDownload">Сохранить PNG</button>
   </div>
@@ -631,7 +627,7 @@ summary{cursor:pointer;color:var(--text)}
 </main>
 
 <footer>
- NameLab 2.1 © 2026 · Christmas Edition ❄
+ NameLab 2.2 © 2026 · Christmas Edition ❄
  <p>Бесплатный онлайн-генератор никнеймов</p>
 </footer>
 </div>
@@ -1052,7 +1048,10 @@ function renderList(id,names){
   fav.setAttribute("aria-label","Избранное: "+name);
   fav.onclick=()=>toggleFavorite(name);
 
-  actions.append(copy,fav);
+  const check=document.createElement("button");
+  check.textContent="TG"; check.title="Проверить занятость в Telegram";
+  check.onclick=()=>{showPage("telegram"); $("tgInput").value=name; $("tgButton").click();};
+  actions.append(copy,fav,check);
   item.append(text,actions);
   box.appendChild(item);
  });
@@ -1254,31 +1253,42 @@ $("analyzeButton").onclick=()=>{
  box.append(advice,note);
 };
 
-$("tgButton").onclick=()=>{
+// HTTPS endpoint, to be configured after a real Telegram backend is deployed.
+const TG_ENDPOINT="";
+const validTG=n=>/^[a-zA-Z][a-zA-Z0-9_]{3,30}[a-zA-Z0-9]$/.test(n);
+let tgRun=0;
+async function checkTG(n,box,run){
+ const row=document.createElement("p");
+ box.appendChild(row);
+ if(!validTG(n)){row.textContent="@"+n+" — неподходящий формат";return;}
+ row.textContent="@"+n+" — проверка… ";
+ let status="unknown";
+ if(TG_ENDPOINT){
+  try{
+   const url=new URL(TG_ENDPOINT);url.searchParams.set("username",n);
+   const res=await fetch(url,{signal:AbortSignal.timeout(10000),cache:"no-store"});
+   if(res.ok){const data=await res.json();if(["available","taken"].includes(data.status))status=data.status;}
+  }catch(e){}
+ }
+ if(run!==tgRun)return;
+ row.textContent="@"+n+" — "+(status==="available"?"Свободен по данным сервера":status==="taken"?"Занят":"Не удалось проверить" )+" · ";
+ row.className=status==="available"?"good":status==="taken"?"bad":"";
+ const link=document.createElement("a");link.href="https://t.me/"+encodeURIComponent(n);link.target="_blank";link.rel="noopener noreferrer";link.textContent="Открыть в Telegram";row.appendChild(link);
+}
+$("tgButton").onclick=async()=>{
  const n=$("tgInput").value.trim().replace(/^@/,"");
-
  if(!n)return toast("Введи username");
- if(!useAction())return;
-
- const valid=/^[a-zA-Z][a-zA-Z0-9_]{3,30}[a-zA-Z0-9]$/.test(n);
- const box=$("tgResult");
- box.replaceChildren();
-
- const p=document.createElement("p");
- p.className=valid?"good":"bad";
- p.textContent=valid?
-  "✓ Формат обычного username подходит":
-  "✕ Проверь длину и допустимые символы";
-
- box.appendChild(p);
-
- if(valid){
-  const a=document.createElement("a");
-  a.href="https://t.me/"+encodeURIComponent(n);
-  a.target="_blank";
-  a.rel="noopener noreferrer";
-  a.textContent="Открыть @"+n+" в Telegram";
-  box.appendChild(a);
+ if(TG_ENDPOINT&&validTG(n)&&!useAction())return;
+ const run=++tgRun;$("tgResult").replaceChildren();
+ await checkTG(n,$("tgResult"),run);
+};
+$("tgBatch").onclick=async()=>{
+ if(!mainResults.length)return toast("Сначала создай ники в генераторе");
+ const run=++tgRun;const box=$("tgBatchResult");box.replaceChildren();
+ for(const n of mainResults.slice(0,20)){
+  if(run!==tgRun)return;
+  if(TG_ENDPOINT&&validTG(n)&&!useAction())break;
+  await checkTG(n,box,run);
  }
 };
 
@@ -1311,88 +1321,34 @@ function premiumRequired(){
 }
 
 function drawAvatar(){
- const canvas=$("avatarCanvas");
- const ctx=canvas.getContext("2d");
- const c1=$("avatarColor1").value;
- const c2=$("avatarColor2").value;
+ const ctx=$("avatarCanvas").getContext("2d");
  const style=$("avatarStyle").value;
- const text=$("avatarText").value.trim()||"NL";
-
+ const c1=$("avatarColor1").value,c2=$("avatarColor2").value;
+ const pick=rand;
+ const ink="#25202a";
+ function ellipse(x,y,rx,ry,color,angle=0){ctx.beginPath();ctx.ellipse(x,y,rx,ry,angle,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=5;ctx.stroke();}
+ function poly(points,color){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=5;ctx.lineJoin="round";ctx.stroke();}
  ctx.clearRect(0,0,512,512);
-
- const gradient=ctx.createLinearGradient(0,0,512,512);
- gradient.addColorStop(0,c1);
- gradient.addColorStop(1,c2);
-
- ctx.fillStyle=gradient;
- ctx.fillRect(0,0,512,512);
- ctx.save();
-
- if(style==="glass"){
-  ctx.fillStyle="rgba(255,255,255,.12)";
-  ctx.beginPath();
-  ctx.arc(160,110,220,0,Math.PI*2);
-  ctx.fill();
-
-  ctx.strokeStyle="rgba(255,255,255,.5)";
-  ctx.lineWidth=3;
-  ctx.strokeRect(45,45,422,422);
- }
-
- if(style==="neon"){
-  ctx.strokeStyle=c2;
-  ctx.shadowColor=c2;
-  ctx.shadowBlur=30;
-  ctx.lineWidth=9;
-  ctx.beginPath();
-  ctx.arc(256,256,192,0,Math.PI*2);
-  ctx.stroke();
- }
-
- if(style==="geometric"){
-  ctx.fillStyle="rgba(255,255,255,.15)";
-
-  for(let i=0;i<7;i++){
-   ctx.beginPath();
-   ctx.moveTo(i*90-100,0);
-   ctx.lineTo(i*90+180,512);
-   ctx.lineTo(i*90+30,512);
-   ctx.closePath();
-   ctx.fill();
-  }
- }
-
- if(style==="christmas"){
-  ctx.fillStyle="rgba(255,255,255,.8)";
-
-  for(let i=0;i<80;i++){
-   ctx.beginPath();
-   ctx.arc(integer(0,512),integer(0,512),integer(1,5),0,Math.PI*2);
-   ctx.fill();
-  }
-
-  ctx.font="70px Arial";
-  ctx.textAlign="center";
-  ctx.fillText("❄",256,120);
- }
-
- if(style==="minimal"){
-  ctx.strokeStyle="#ffffff55";
-  ctx.lineWidth=2;
-  ctx.strokeRect(65,65,382,382);
- }
-
- ctx.restore();
-
- ctx.textAlign="center";
- ctx.textBaseline="middle";
- ctx.font="900 "+(text.length>2?110:170)+"px Arial";
- ctx.fillStyle="#ffffff";
- ctx.shadowColor="#00000055";
- ctx.shadowBlur=15;
- ctx.fillText(text,256,270,440);
- ctx.shadowBlur=0;
-
+ const g=ctx.createRadialGradient(256,210,20,256,256,360);g.addColorStop(0,c2);g.addColorStop(1,c1);ctx.fillStyle=g;ctx.fillRect(0,0,512,512);
+ for(let i=0;i<20;i++){ctx.fillStyle="#ffffff22";ctx.beginPath();ctx.arc(integer(0,512),integer(0,512),integer(3,25),0,Math.PI*2);ctx.fill();}
+ const fur=pick(["#f0bd83","#e8e5de","#b4b1bf","#e9a15d","#c5a58e"]);
+ const cat=style!=="cursed"||Math.random()<.45;
+ if(cat){poly([[112,220],[105,70],[220,155]],fur);poly([[292,155],[405,70],[400,220]],fur);poly([[125,105],[140,175],[185,155]],"#ef9eae");poly([[387,105],[372,175],[327,155]],"#ef9eae");}
+ else {ellipse(118,165,55,65,fur);ellipse(394,165,55,65,fur);}
+ ellipse(256,278,171,139,fur);
+ const mood=integer(0,3);
+ ellipse(188,238,mood===1?52:39,mood===2?18:43,"#fff",-.12);
+ ellipse(324,238,mood===1?32:44,mood===2?18:46,"#fff",.12);
+ const look=integer(-13,13);
+ ellipse(188+look,242,14,18,ink);ellipse(324+look,242,14,18,ink);
+ ellipse(224,302,43,30,"#fff0dc");ellipse(288,302,43,30,"#fff0dc");
+ poly([[242,275],[270,275],[256,291]],"#d47d90");
+ if(mood===0)ellipse(256,341,25,30,ink);else {ctx.beginPath();ctx.moveTo(220,332);ctx.quadraticCurveTo(256,mood===3?300:366,292,332);ctx.strokeStyle=ink;ctx.lineWidth=7;ctx.stroke();}
+ if(cat){for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(170,300+i*12);ctx.lineTo(92,285+i*19);ctx.moveTo(342,300+i*12);ctx.lineTo(420,285+i*19);ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.stroke();}}
+ if(style==="christmas"){poly([[140,163],[225,36],[350,65],[389,170]],"#d82d43");ellipse(256,166,135,24,"#fff");ellipse(350,65,26,26,"#fff");}
+ else if(Math.random()<.35){ellipse(188,238,53,33,ink);ellipse(324,238,53,33,ink);ctx.fillStyle=ink;ctx.fillRect(238,232,36,9);}
+ const text=$("avatarText").value.trim()||pick(style==="christmas"?["HO HO NO","ГДЕ СНЕГ?","2027 LOADING"]:["МЯУ?","ну да","Я В ШОКЕ","ОК.","ПОН","404 MOOD"]);
+ ctx.font="900 38px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.lineWidth=8;ctx.strokeStyle=ink;ctx.strokeText(text,256,452,410);ctx.fillStyle="#fff";ctx.fillText(text,256,452,410);
  avatarReady=true;
 }
 
@@ -1425,7 +1381,7 @@ $("avatarDownload").onclick=()=>{
   const a=document.createElement("a");
 
   a.href=url;
-  a.download="namelab-avatar.png";
+  a.download="namelab-meme.png";
   a.click();
 
   setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -1468,6 +1424,7 @@ function refresh(){
   $("amount").value="20";
  }
 
+ $("memePanel").hidden=!premium;
  $("avatarGenerate").disabled=!premium;
  $("avatarRandom").disabled=!premium;
  $("avatarDownload").disabled=!premium;
@@ -1500,6 +1457,8 @@ document.querySelectorAll("[data-page]").forEach(b=>{
 });
 
 function resetWorkspace(){
+ tgRun++;
+ $("tgBatchResult").replaceChildren();
  mainResults=[];
  avatarReady=false;
 
