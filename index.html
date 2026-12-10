@@ -281,8 +281,14 @@ html[data-premium=true] .account{border-color:var(--gold);box-shadow:0 0 22px #e
 @media(max-width:999px){.nav{flex-wrap:nowrap;overflow-x:auto}.nav button{white-space:nowrap;flex-shrink:0}#mobileNav{position:fixed;bottom:0;left:0;right:0;z-index:25;display:flex;justify-content:space-around;gap:2px;padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:var(--base);border-top:1px solid var(--border)}#mobileNav button{background:none;border:0;color:var(--muted);font-size:11px;padding:7px 4px;border-radius:12px}#mobileNav button.active{color:var(--gold);background:#ffffff12}body{padding-bottom:80px}.launch{padding:16px;min-height:130px}.launch b{font-size:17px}}
 @media(prefers-reduced-motion:reduce){#introGlass{display:none}}html[data-motion=off] #introGlass{display:none}
 </style>
-</head>
-<body>
+<style>
+#atmos34{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;opacity:var(--decor34,.55);transition:opacity .4s}#atmos34 span{position:absolute;color:var(--gold);text-shadow:0 0 16px currentColor;animation:float34 var(--dur) ease-in-out infinite alternate;animation-delay:var(--delay);user-select:none}#atmos34 .large34{font-size:clamp(35px,8vw,95px);opacity:.6} .wrap{position:relative;z-index:1} .appearance{transition:background .3s} .appearance input[type=range]{width:75px;accent-color:var(--gold)}
+@keyframes float34{to{transform:translate(12px,-24px) rotate(12deg);opacity:.4}}@keyframes shine34{50%{box-shadow:0 0 25px #e9cb8355,inset 0 1px 0 #fff6}}@keyframes ice34{50%{filter:brightness(1.25)}}@keyframes space34{50%{box-shadow:0 0 24px #a5aaff66}}@keyframes emerald34{50%{box-shadow:0 0 22px #55ffb966}}@keyframes obsidian34{50%{box-shadow:0 0 18px #e8d4a955}}
+html[data-theme=christmas] .btn:hover{animation:shine34 1s infinite}html[data-theme=midnight] .btn:hover{animation:space34 1s infinite}html[data-theme=ice] .btn:hover{animation:ice34 1s infinite}html[data-theme=emerald] .btn:hover{animation:emerald34 1s infinite}html[data-theme=obsidian] .btn:hover{animation:obsidian34 1s infinite}
+html[data-theme=obsidian] #atmos34{background:repeating-linear-gradient(125deg,transparent 0 180px,#c9a76b18 181px,transparent 183px 320px)}html[data-theme=ice] #atmos34{background:repeating-linear-gradient(65deg,transparent 0 140px,#b8f5ff14 141px,transparent 143px 250px)}html[data-theme=emerald] #atmos34{background:radial-gradient(ellipse at 90% 80%,#32c88a25,transparent 55%)}html[data-theme=midnight] #atmos34{background:radial-gradient(ellipse at 80% 10%,#aebaff22,transparent 35%)}
+html[data-motion=off] #atmos34 span{animation:none!important}html[data-decor=off] #atmos34,html[data-decor=off] .snow,html[data-decor=off] .lights{display:none!important}html[data-decor=off] body:before{display:none}#premiumCard{border:1px solid #d6b36b;background:linear-gradient(145deg,#c8a05b25,#ffffff05);box-shadow:inset 0 1px 0 #f7df9d66,0 0 28px #d6b36b22}#premiumCard .price,.term34{color:#f4d38b}html[data-premium=true] .account{border-color:#e9cb83;box-shadow:0 0 22px #e9cb8344} @media(prefers-reduced-motion:reduce){#atmos34 span,.btn:hover{animation:none!important}}
+</style></head>
+<body><div id="atmos34" aria-hidden="true"></div>
 <div id="introGlass" aria-hidden="true"><b>✦ NameLab</b></div>
 
 <div class="wrap">
@@ -290,15 +296,15 @@ html[data-premium=true] .account{border-color:var(--gold);box-shadow:0 0 22px #e
 
 <header>
  <div>
-  <div class="logo">Name<span>Lab</span> 3.2</div>
-  <div class="edition">LIQUID GLASS EDITION</div>
+  <div class="logo">Name<span>Lab</span> 3.4</div>
+  <div class="edition">PREMIUM & ATMOSPHERE</div>
  </div>
  <button class="account glass" id="accountButton">
   <span class="avatar" id="headerAvatar">👤</span>
   <span id="headerName">Гость</span>
   <span class="tag" id="headerPlan">FREE</span>
  </button>
-<div class="appearance"><label for="glassTheme">Тема</label><select id="glassTheme"><option value="christmas">🎄 Christmas</option><option value="midnight">🌌 Midnight</option><option value="ice">🧊 Ice Glass</option><option value="emerald">💎 Emerald</option><option value="obsidian">◼ Obsidian</option></select><label><input type="checkbox" id="glassMotion" checked> Анимации</label></div></header>
+<div class="appearance"><label for="glassTheme">Тема</label><select id="glassTheme"><option value="christmas">🎄 Christmas</option><option value="midnight">🌌 Midnight</option><option value="ice">🧊 Ice Glass</option><option value="emerald">💎 Emerald</option><option value="obsidian">◼ Obsidian</option></select><label><input type="checkbox" id="glassMotion" checked> Анимации</label><label for="decor34">Декор</label><input id="decor34" type="range" min="0" max="100" value="55" aria-label="Интенсивность декора"></div></header>
 
 <section class="hero">
  <div class="eyebrow">✦ YOUR DIGITAL IDENTITY ✦</div>
@@ -549,8 +555,8 @@ html[data-premium=true] .account{border-color:var(--gold);box-shadow:0 0 22px #e
   <div class="grid">
    <div class="plan" id="freeCard">
     <h3>NameLab FREE</h3>
-    <div class="price">250</div>
-    <p>Действий в сутки</p>
+    <div class="price">0 ₽</div><p>Бесплатно</p>
+    <p>250 действий в сутки</p><p>✓ 10 уроков Creator Academy</p>
     <p>✓ До 20 ников за раз</p>
     <p>✓ Nick DNA</p>
     <p>✓ Personal Nick</p>
@@ -561,17 +567,17 @@ html[data-premium=true] .account{border-color:var(--gold);box-shadow:0 0 22px #e
    </div>
    <div class="plan" id="premiumCard">
     <h3>NameLab PREMIUM</h3>
-    <div class="price">∞</div>
+    <div class="price">29 ₽</div><p class="term34">На 14 дней · планируемая цена</p>
     <p>Без дневного лимита</p>
     <p>✓ До 50 ников за раз</p>
     <p>✓ Все функции FREE</p>
     <p>✓ Все 100 уроков Creator Academy</p><p>✓ Тесты и практические задания</p><p>✓ Достижения и XP</p><p>✓ Полная академия; Toolkit и библиотека доступны также в FREE</p>
     <p>✓ Расширенная генерация</p>
     <p>✓ Premium-статус</p>
-    <button class="btn gold" id="premiumOn">Выбрать PREMIUM</button>
+    <button class="btn gold" id="premiumOn">Попробовать демо PREMIUM</button>
    </div>
   </div>
-  <div class="notice">Тарифы работают в демонстрационном режиме. Оплата не подключена.</div>
+  <div class="notice">Демо-режим: 29 ₽ за 14 дней — планируемая цена. Активация сейчас бесплатна, деньги не списываются, срок подписки не отсчитывается.</div>
  </div>
 
 </section>
@@ -1335,7 +1341,7 @@ function refresh(){
  $("premiumCard").classList.toggle("selected",premium);
 
  $("premiumOff").textContent=premium?"Выбрать FREE":"Текущий тариф";
- $("premiumOn").textContent=premium?"Текущий тариф":"Выбрать PREMIUM";
+ $("premiumOn").textContent=premium?"Текущий тариф":"Попробовать демо PREMIUM";
 
  $("premiumOff").disabled=!premium;
  $("premiumOn").disabled=premium;
@@ -1641,5 +1647,5 @@ rect(30,550,650,502,45,'#1c1c1e');const fields=[['мобильный',val('tgPho
 ['previewName','previewUser','previewBio','previewPlatform','tgStatus','tgPattern','tgColor','tgBirthday','tgMusic','tgPhone','tgTab'].forEach(id=>$(id).addEventListener('input',draw));$('previewButton').addEventListener('click',draw);$('tgPhoto').onchange=()=>{const f=$('tgPhoto').files[0],v=++version;if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);if(v===version){photo=im;draw()}};im.onerror=()=>URL.revokeObjectURL(u);im.src=u};$('tgRemove').onclick=()=>{version++;photo=null;$('tgPhoto').value='';draw()};$('tgExport').onclick=()=>{draw();c.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='NameLab-Telegram-preview.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)},'image/png')};
 // Existing account switch resets the old preview fields; reset local photo and extra fields too.
 const old=$('previewTitle');new MutationObserver(()=>{if(!val('previewName')&&!val('previewUser')&&!val('previewBio')){version++;photo=null;$('tgPhoto').value='';['tgStatus','tgBirthday','tgMusic','tgPhone'].forEach(id=>$(id).value='');}draw()}).observe(old,{childList:true,subtree:true});draw();})();
-</script></body>
+</script><script>(function(){const root=document.documentElement,layer=document.getElementById('atmos34'),slider=document.getElementById('decor34'),theme=document.getElementById('glassTheme');const sets={christmas:['🎄','🍪','✦','❄','🎁','🌲'],midnight:['✦','·','✧','☾','✷','☄'],ice:['❄','◇','✧','❅','◈','🧊'],emerald:['◆','◇','✧','◈','💎','·'],obsidian:['✦','◇','╱','·','◈','✧']};try{const v=localStorage.getItem('namelab_decor34');if(v!==null)slider.value=v}catch(e){}function intensity(){root.style.setProperty('--decor34',Number(slider.value)/100);root.dataset.decor=Number(slider.value)===0?'off':'on';try{localStorage.setItem('namelab_decor34',slider.value)}catch(e){}}function draw(){const a=sets[theme.value]||sets.christmas;layer.replaceChildren();for(let i=0;i<32;i++){const el=document.createElement('span');el.textContent=a[i%a.length];el.style.left=((i*37+3)%97)+'%';el.style.top=((i*23+4)%95)+'%';el.style.fontSize=(10+i%5*5)+'px';el.style.setProperty('--dur',(6+i%7)+'s');el.style.setProperty('--delay',(-i%8)+'s');if(i<3){el.className='large34';el.style.fontSize='';el.style.left=[1,88,91][i]+'%';el.style.top=[12,25,78][i]+'%';el.textContent=({christmas:['🌲','🎄','🍪'],midnight:['✧','☾','✦'],ice:['❄','◇','❅'],emerald:['◇','💎','◆'],obsidian:['◈','✦','◇']})[theme.value][i]}layer.appendChild(el)}}slider.addEventListener('input',intensity);theme.addEventListener('change',draw);intensity();draw()})();</script></body>
 </html>
