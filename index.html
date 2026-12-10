@@ -4,52 +4,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NameLab — Christmas Edition 2.0</title>
+<title>NameLab Christmas Edition 2.1</title>
 <style>
 :root{
- --bg:#071526;--panel:rgba(15,35,59,.76);
- --border:rgba(160,205,255,.2);--text:#f2f7ff;
- --muted:#a9bdd3;--accent:#80caff;
+ --text:#fff8e9;--muted:#c9d4d0;
+ --panel:rgba(15,35,34,.82);--border:rgba(255,221,158,.25);
+ --gold:#ffd783;--green:#164b3c;
 }
 *{box-sizing:border-box}
 body{
- margin:0;color:var(--text);font-family:Arial,sans-serif;
- background:radial-gradient(ellipse at 10% 5%,#174b70 0%,transparent 38%),
- radial-gradient(ellipse at 90% 90%,#382d69 0%,transparent 40%),
- linear-gradient(140deg,#061321,#0b2039 60%,#11162d);
- background-attachment:fixed;min-height:100vh;overflow-x:hidden
+ margin:0;min-height:100vh;color:var(--text);
+ font-family:Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 50% 0%,#315f4c 0%,transparent 42%),
+ linear-gradient(145deg,#071d19,#103c32 48%,#182c27 100%);
+ background-attachment:fixed;overflow-x:hidden;
 }
 body.classic{
  background:radial-gradient(ellipse at 15% 5%,#173c64,transparent 40%),
  linear-gradient(140deg,#071426,#101b36);
 }
 .snow{
- pointer-events:none;position:fixed;inset:0;z-index:5;opacity:.5;
+ position:fixed;inset:0;pointer-events:none;z-index:10;
+ opacity:.7;
  background-image:
  radial-gradient(3px 3px at 30px 40px,#fff 99%,transparent),
  radial-gradient(2px 2px at 100px 150px,#fff 99%,transparent),
  radial-gradient(3px 3px at 190px 80px,#fff 99%,transparent),
  radial-gradient(2px 2px at 270px 200px,#fff 99%,transparent);
  background-size:300px 250px;
- animation:snowfall 13s linear infinite
+ animation:snowfall 12s linear infinite;
 }
 @keyframes snowfall{to{background-position:0 250px}}
 header,main,footer{position:relative;z-index:2}
 header{
- max-width:1150px;margin:auto;padding:25px 20px;
- display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap
+ max-width:1180px;margin:auto;padding:23px 20px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;flex-wrap:wrap
 }
-.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
-.logo span{color:#86caff}
-.sub{font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:2px}
-main{max-width:1150px;margin:auto;padding:10px 20px 50px}
-.hero{text-align:center;padding:24px 10px 35px}
-.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px}
-.hero p{color:var(--muted);margin:0}
+.logo{font-size:29px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#ffdc91}
+.sub{font-size:11px;color:#d0d8c8;margin-top:5px;letter-spacing:2px}
+main{max-width:1180px;margin:auto;padding:10px 20px 50px}
+.hero{
+ min-height:270px;display:flex;align-items:center;justify-content:center;
+ text-align:center;position:relative;overflow:hidden;
+ border:1px solid #ffdc9140;border-radius:26px;
+ background:
+ linear-gradient(90deg,rgba(5,27,22,.95),rgba(8,35,28,.55),rgba(5,27,22,.85)),
+ url("https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1600&q=85") center 48%/cover;
+ box-shadow:0 15px 50px #0005;
+ margin:15px 0 25px;
+}
+.hero-content{position:relative;z-index:1;padding:30px}
+.hero h1{font-size:clamp(30px,5vw,49px);margin:0 0 12px;text-shadow:0 3px 20px #000}
+.hero p{color:#f4e8d0;margin:0}
+.hero-decor{font-size:30px;letter-spacing:8px;margin-bottom:16px}
+.corner-tree{
+ position:absolute;right:4%;bottom:8px;font-size:105px;
+ filter:drop-shadow(0 0 18px #ffdb8b66);
+}
 .panel{
  background:var(--panel);border:1px solid var(--border);
  border-radius:21px;padding:22px;margin-bottom:17px;
- backdrop-filter:blur(19px);box-shadow:0 12px 40px #0003,inset 0 1px #ffffff10
+ backdrop-filter:blur(19px);
+ box-shadow:0 12px 40px #0004,inset 0 1px #ffffff12;
 }
 h2{font-size:19px;margin:0 0 18px}
 h3{font-size:14px;margin:17px 0 10px}
@@ -59,30 +78,33 @@ label{font-size:13px;color:var(--muted)}
 input,select{
  width:100%;min-height:43px;padding:10px 12px;
  border:1px solid var(--border);border-radius:12px;
- color:var(--text);background:#07192c;outline:none
+ color:var(--text);background:#09231e;outline:none;
 }
-select option{background:#10243c}
-input:focus,select:focus{border-color:#80caff}
+select option{background:#102b24}
+input:focus,select:focus{border-color:var(--gold)}
 input[type=color]{padding:4px;cursor:pointer}
-input[type=checkbox]{width:auto;min-height:auto;accent-color:#80caff}
+input[type=checkbox]{width:auto;min-height:auto;accent-color:#e4bd70}
 .check{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
 button{
  padding:11px 15px;border-radius:13px;
- border:1px solid rgba(160,210,255,.32);
+ border:1px solid rgba(255,222,160,.38);
  color:var(--text);font-weight:700;cursor:pointer;
- background:linear-gradient(135deg,#83caff2c,#b3a0ff20);
- box-shadow:inset 0 1px #ffffff15;transition:.2s
+ background:linear-gradient(135deg,#d9b66d32,#6ca68a28);
+ box-shadow:inset 0 1px #ffffff18;transition:.2s;
 }
-button:hover{transform:translateY(-2px);border-color:#9bd5ff;box-shadow:0 5px 20px #55aaff22}
+button:hover{transform:translateY(-2px);border-color:#ffe3a3;box-shadow:0 5px 20px #d8b15b25}
 button:active{transform:scale(.98)}
-button.primary{background:linear-gradient(135deg,#4c9bd755,#8676d655);border-color:#8acbff88}
+button.primary{
+ background:linear-gradient(135deg,#b88b3b66,#397c5b88);
+ border-color:#ffdc91a0;
+}
 button.small{padding:7px 10px;font-size:12px}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
 .results{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:17px}
 .nick{
  display:flex;align-items:center;justify-content:space-between;gap:8px;
  min-width:0;padding:13px;border:1px solid var(--border);
- border-radius:13px;background:#06162999
+ border-radius:13px;background:#061b1699;
 }
 .nickname{font-weight:800;overflow-wrap:anywhere}
 .tools{display:flex;gap:5px;flex-shrink:0}
@@ -98,7 +120,7 @@ button.small{padding:7px 10px;font-size:12px}
 .avatar{
  width:72px;height:72px;border-radius:50%;display:grid;place-items:center;
  font-size:28px;font-weight:900;background:linear-gradient(135deg,#8bd4ff,#826bda);
- border:3px solid #ffffff66;margin-bottom:12px
+ border:3px solid #ffffff66;margin-bottom:12px;
 }
 .previewNick{font-size:22px;font-weight:900;overflow-wrap:anywhere;padding:7px 12px;border-radius:10px}
 .previewBio{font-size:12px;color:#ffffffa8;margin-top:9px}
@@ -107,11 +129,22 @@ button.small{padding:7px 10px;font-size:12px}
 .frame-twitch{border:2px solid #c18bff;box-shadow:0 0 17px #ba82ff55}
 .swatches{display:flex;gap:9px;flex-wrap:wrap}
 .swatch{width:35px;height:35px;border-radius:50%;padding:0;border:2px solid #ffffff66}
-.score{font-size:38px;font-weight:900;color:#8dccff}
+.score{font-size:38px;font-weight:900;color:#ffdc91}
 .historyLine{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.database{
+ border:1px solid #ffdc9140;border-radius:13px;
+ background:#d5a74a12;padding:13px;margin-top:14px;
+ color:#f8e6bf;font-size:13px;
+}
 footer{text-align:center;padding:10px 15px 25px;color:var(--muted);font-size:12px}
-.decoration{text-align:center;font-size:22px;letter-spacing:8px;margin:5px 0 15px}
-@media(max-width:700px){.grid,.preview-grid{grid-template-columns:1fr}.panel{padding:17px}header{align-items:flex-start}}
+.decoration{text-align:center;font-size:24px;letter-spacing:8px;margin:5px 0 15px}
+@media(max-width:700px){
+ .grid,.preview-grid{grid-template-columns:1fr}
+ .panel{padding:17px}
+ header{align-items:flex-start}
+ .corner-tree{font-size:65px;right:2%;opacity:.65}
+ .hero{min-height:235px}
+}
 </style>
 </head>
 <body>
@@ -119,7 +152,7 @@ footer{text-align:center;padding:10px 15px 25px;color:var(--muted);font-size:12p
 <header>
  <div>
   <div class="logo">❄ Name<span>Lab</span></div>
-  <div class="sub">CHRISTMAS EDITION · VERSION 2.0</div>
+  <div class="sub">CHRISTMAS EDITION · VERSION 2.1</div>
  </div>
  <div class="actions" style="margin:0">
   <button class="small" id="soundBtn">🔊 Звук: вкл.</button>
@@ -129,9 +162,12 @@ footer{text-align:center;padding:10px 15px 25px;color:var(--muted);font-size:12p
 
 <main>
  <section class="hero">
-  <div class="decoration">🎄 🍪 🎁 🍬 ❄</div>
-  <h1>Создай свой идеальный ник</h1>
-  <p>Праздничное обновление NameLab уже здесь.</p>
+  <div class="hero-content">
+   <div class="hero-decor">🎁 🍪 🍬 ❄ 🎄</div>
+   <h1>Christmas NameLab</h1>
+   <p>Создай свой идеальный ник в атмосфере праздника.</p>
+  </div>
+  <div class="corner-tree">🎄</div>
  </section>
 
  <section class="panel">
@@ -159,7 +195,7 @@ footer{text-align:center;padding:10px 15px 25px;color:var(--muted);font-size:12p
     </select>
    </div>
    <div class="field">
-    <label for="amount">Сколько ников?</label>
+    <label for="amount">Количество ников</label>
     <select id="amount">
      <option value="1">1 ник</option>
      <option value="3">3 ника</option>
@@ -186,6 +222,7 @@ footer{text-align:center;padding:10px 15px 25px;color:var(--muted);font-size:12p
     <label class="check"><input type="checkbox" id="underscores"> Подчёркивания</label>
    </div>
   </div>
+  <div class="database" id="databaseCount">В базе стиля: — комбинаций</div>
   <div class="actions">
    <button class="primary" id="generate">❄ Сгенерировать</button>
    <button id="random">🎲 Случайные фильтры</button>
@@ -200,12 +237,12 @@ footer{text-align:center;padding:10px 15px 25px;color:var(--muted);font-size:12p
   <div class="grid">
    <div class="field">
     <label for="nickColor">Цвет ника</label>
-    <input type="color" id="nickColor" value="#8dccff">
+    <input type="color" id="nickColor" value="#ffdc91">
    </div>
    <div class="field">
     <label for="background">Фон сайта</label>
     <select id="background">
-     <option value="christmas">Christmas Night</option>
+     <option value="christmas">Christmas Forest</option>
      <option value="classic">Glass Dark</option>
     </select>
    </div>
@@ -254,10 +291,8 @@ footer{text-align:center;padding:10px 15px 25px;color:var(--muted);font-size:12p
      <label for="previewInput">Ник для предпросмотра</label>
      <input id="previewInput" placeholder="Введи ник">
     </div>
-    <div class="actions">
-     <button id="useLatest">Взять последний ник</button>
-    </div>
-    <p class="muted">Это визуальный макет профиля, а не подключение к реальному аккаунту.</p>
+    <div class="actions"><button id="useLatest">Взять последний ник</button></div>
+    <p class="muted">Это визуальный макет, а не подключение к реальному аккаунту.</p>
    </div>
   </div>
  </section>
@@ -283,45 +318,42 @@ footer{text-align:center;padding:10px 15px 25px;color:var(--muted);font-size:12p
   <div class="actions"><button id="clearHistory">Очистить историю</button></div>
  </section>
 </main>
-
-<footer>🎄 NAME LAB CHRISTMAS EDITION 2.0 · CREATE YOUR IDENTITY ❄</footer>
+<footer>🎄 NAME LAB CHRISTMAS EDITION 2.1 · CREATE YOUR IDENTITY ❄</footer>
 
 <script>
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-let generated=[];
-let sound=true;
-let audio=null;
+let generated=[],sound=true,audio=null;
 
 const dictionaries={
  minimal:{
-  a:["nox","vex","luma","navi","aero","mira","zen","kairo","nora","elio","sora","vanta","luno","riven","kira","zuno","mavi","reno","niva","kova","sena","arvo","taro","viro","lexa","melo","zori","nexo","aura","vilo","nemi","runo"],
-  b:["x","io","ly","on","ix","a","en","ex","is","o","ar","el","in","or","um","yx","va","ro","eo","yn","ix","us","ra","el"]
+ a:["nox","vex","luma","navi","aero","mira","zen","kairo","nora","elio","sora","vanta","luno","riven","kira","zuno","mavi","reno","niva","kova","sena","arvo","taro","viro","lexa","melo","zori","nexo","aura","vilo","nemi","runo"],
+ b:["x","io","ly","on","ix","a","en","ex","is","o","ar","el","in","or","um","yx","va","ro","eo","yn","ix","us","ra","el"]
  },
  luxury:{
-  a:["royal","velour","monarch","prestige","ivory","diamond","majesty","silk","noble","regal","imperial","golden","velvet","crown","sapphire","crystal","platinum","elegance","fortune","legacy","glory","grand","elite","opulent","sovereign","royce","celeste","luxe","aurum","noble"],
-  b:["club","gold","prime","elite","lux","one","roy","house","style","line","world","collection","society","empire","studio","select","label","edition","design","royale"]
+ a:["royal","velour","monarch","prestige","ivory","diamond","majesty","silk","noble","regal","imperial","golden","velvet","crown","sapphire","crystal","platinum","elegance","fortune","legacy","glory","grand","elite","opulent","sovereign","royce","celeste","luxe","aurum","noble"],
+ b:["club","gold","prime","elite","lux","one","roy","house","style","line","world","collection","society","empire","studio","select","label","edition","design","royale"]
  },
  gaming:{
-  a:["shadow","blaze","phantom","reaper","strike","hunter","venom","raven","fury","storm","sniper","dragon","viper","legend","warrior","savage","frost","thunder","ghost","crimson","wolf","knight","inferno","falcon","titan","rogue","havoc","scorpion","predator","demon","ninja","ranger","valor","bullet","chaos","slayer","inferno","glacier","saber","comet"],
-  b:["X","FPS","GG","YT","OP","EXE","Killer","Pro","Zero","V2","Rush","God","Play","Max","Elite","One","Core","Force","King","Lord","Prime","Win","Ace","Zone"]
+ a:["shadow","blaze","phantom","reaper","strike","hunter","venom","raven","fury","storm","sniper","dragon","viper","legend","warrior","savage","frost","thunder","ghost","crimson","wolf","knight","inferno","falcon","titan","rogue","havoc","scorpion","predator","demon","ninja","ranger","valor","bullet","chaos","slayer","glacier","saber","comet"],
+ b:["X","FPS","GG","YT","OP","EXE","Killer","Pro","Zero","V2","Rush","God","Play","Max","Elite","One","Core","Force","King","Lord","Prime","Win","Ace","Zone"]
  },
  aesthetic:{
-  a:["moon","cloud","dream","velvet","bloom","aurora","mist","lilac","star","serenity","lavender","sunset","daisy","petal","honey","angel","melody","winter","sugar","vanilla","pearl","fairy","cosmic","willow","silence","rose","snow","lunar","soft","glimmer"],
-  b:["wave","sky","dream","glow","moon","bloom","diary","light","kiss","cloud","dust","fall","core","aura","love","star","room","blue","land","shine"]
+ a:["moon","cloud","dream","velvet","bloom","aurora","mist","lilac","star","serenity","lavender","sunset","daisy","petal","honey","angel","melody","winter","sugar","vanilla","pearl","fairy","cosmic","willow","silence","rose","snow","lunar","soft","glimmer"],
+ b:["wave","sky","dream","glow","moon","bloom","diary","light","kiss","cloud","dust","fall","core","aura","love","star","room","blue","land","shine"]
  },
  cyber:{
-  a:["cyber","neon","glitch","zero","pixel","matrix","byte","syntax","quantum","void","digital","system","hacker","vector","signal","protocol","crypto","virtual","binary","nexus","circuit","chrome","kernel","static","echo","terminal","cipher","data","hyper","nova"],
-  b:[".exe","404","X","byte","core","net","_","OS","AI","sys","tech","lab","bot","code","unit","node","link","zone","flux","protocol"]
+ a:["cyber","neon","glitch","zero","pixel","matrix","byte","syntax","quantum","void","digital","system","hacker","vector","signal","protocol","crypto","virtual","binary","nexus","circuit","chrome","kernel","static","echo","terminal","cipher","data","hyper","nova"],
+ b:[".exe","404","X","byte","core","net","_","OS","AI","sys","tech","lab","bot","code","unit","node","link","zone","flux","protocol"]
  },
  dark:{
-  a:["abyss","noctis","raven","obsidian","shade","night","crypt","onyx","grim","eclipse","phantom","sinister","void","midnight","specter","shadow","darkness","venom","dread","haunt","omen","black","reaper","gloom","fallen","sin","curse","wraith","hollow","grave"],
-  b:["void","zero","fall","born","soul","shade","night","lord","dark","ness","one","core","X","shadow","mist","blood","moon","curse","end","less"]
+ a:["abyss","noctis","raven","obsidian","shade","night","crypt","onyx","grim","eclipse","phantom","sinister","void","midnight","specter","shadow","darkness","venom","dread","haunt","omen","black","reaper","gloom","fallen","sin","curse","wraith","hollow","grave"],
+ b:["void","zero","fall","born","soul","shade","night","lord","dark","ness","one","core","X","shadow","mist","blood","moon","curse","end","less"]
  },
  tech:{
-  a:["nexus","vertex","logic","core","quantum","system","data","neural","protocol","vector","algorithm","binary","digital","robotic","cyber","fusion","engine","kernel","cloud","network","signal","matrix","pixel","module","tensor","syntax","atomic","neuron","circuit","server"],
-  b:["lab","tech","AI","dev","OS","code","systems","works","logic","node","cloud","base","link","unit","core","net","flow","ware","stack","engine"]
+ a:["nexus","vertex","logic","core","quantum","system","data","neural","protocol","vector","algorithm","binary","digital","robotic","cyber","fusion","engine","kernel","cloud","network","signal","matrix","pixel","module","tensor","syntax","atomic","neuron","circuit","server"],
+ b:["lab","tech","AI","dev","OS","code","systems","logic","node","cloud","base","link","unit","core","net","flow","ware","stack","engine"]
  }
 };
 const allianceA=["Frost","Nova","Shadow","Storm","Eclipse","Vortex","Titan","Phantom","Blaze","Arctic","Raven","Nexus","Orbit","Echo","Aurora","Night","Solar","Crimson","Iron","Silver","Royal","Winter","Ghost","Thunder","Crystal","Neon","Alpha","Omega","Dark","Cyber","Polar","Wild"];
@@ -329,6 +361,15 @@ const allianceB=["Alliance","Squad","Order","Legion","Union","Wolves","Empire","
 const random=a=>a[Math.floor(Math.random()*a.length)];
 const clean=s=>s.replace(/[^a-zA-Z0-9]/g,"").slice(0,24);
 
+function combinations(style){
+ const d=dictionaries[style];
+ return d.a.length*d.b.length;
+}
+function updateDatabase(){
+ const cat=$("category").value,style=$("style").value;
+ let count=cat==="alliance"?allianceA.length*allianceB.length:combinations(style);
+ $("databaseCount").textContent="В базе выбранного стиля: "+count.toLocaleString("ru-RU")+" базовых комбинаций. Цифры и подчёркивания создают дополнительные варианты.";
+}
 function clickSound(){
  if(!sound)return;
  try{
@@ -345,15 +386,11 @@ function clickSound(){
  }catch(e){}
 }
 function makeNick(){
- const category=$("category").value,style=$("style").value;
- const custom=clean($("custom").value.trim());
+ const cat=$("category").value,style=$("style").value,custom=clean($("custom").value.trim());
  let nick;
- if(category==="alliance"){
-  nick=random(allianceA)+random(allianceB);
- }else{
-  const d=dictionaries[style];
-  const base=custom||random(d.a);
-  const end=random(d.b);
+ if(cat==="alliance")nick=random(allianceA)+random(allianceB);
+ else{
+  const d=dictionaries[style],base=custom||random(d.a),end=random(d.b);
   nick=Math.random()<.5?base+end:end+base;
  }
  if($("underscores").checked&&Math.random()<.45){
@@ -364,26 +401,17 @@ function makeNick(){
  return nick;
 }
 function lengthOK(n){
- const len=n.replace(/[^a-zA-Z0-9]/g,"").length;
- const f=$("length").value;
+ const len=n.replace(/[^a-zA-Z0-9]/g,"").length,f=$("length").value;
  return f==="any"||(f==="short"&&len>=3&&len<=7)||(f==="medium"&&len>=8&&len<=12)||(f==="long"&&len>=13);
 }
 function generate(){
- clickSound();
- const amount=Number($("amount").value);
- const pool=new Set();let tries=0;
+ clickSound();const amount=Number($("amount").value),pool=new Set();let tries=0;
  while(pool.size<amount&&tries<amount*100){
-  const n=makeNick();
-  if(lengthOK(n))pool.add(n);
-  tries++;
+  const n=makeNick();if(lengthOK(n))pool.add(n);tries++;
  }
- generated=[...pool];
- renderResults();
- saveHistory();
- $("countInfo").textContent=`Сгенерировано: ${generated.length} из ${amount}.`;
- if(generated.length){
-  $("previewInput").value=generated[0];updatePreview();
- }
+ generated=[...pool];renderResults();saveHistory();
+ $("countInfo").textContent="Сгенерировано: "+generated.length+" из "+amount+".";
+ if(generated.length){$("previewInput").value=generated[0];updatePreview();}
 }
 function renderResults(){
  const box=$("results");box.replaceChildren();
@@ -392,20 +420,16 @@ function renderResults(){
   const card=document.createElement("div");card.className="nick";
   const name=document.createElement("span");name.className="nickname";name.textContent=n;
   const tools=document.createElement("div");tools.className="tools";
-  const copy=document.createElement("button");copy.className="small";copy.textContent="📋";copy.title="Копировать";
-  copy.onclick=()=>copyText(n);
-  const fav=document.createElement("button");fav.className="small";fav.textContent="⭐";fav.title="В избранное";
-  fav.onclick=()=>addFavorite(n);
-  const view=document.createElement("button");view.className="small";view.textContent="👁";view.title="Превью";
+  const copy=document.createElement("button");copy.className="small";copy.textContent="📋";copy.onclick=()=>copyText(n);
+  const fav=document.createElement("button");fav.className="small";fav.textContent="⭐";fav.onclick=()=>addFavorite(n);
+  const view=document.createElement("button");view.className="small";view.textContent="👁";
   view.onclick=()=>{$("previewInput").value=n;updatePreview();$("profile").scrollIntoView({behavior:"smooth"});};
   tools.append(copy,fav,view);card.append(name,tools);box.append(card);
  });
 }
 async function copyText(value){
  try{await navigator.clipboard.writeText(value);}
- catch(e){
-  const t=document.createElement("textarea");t.value=value;document.body.append(t);t.select();document.execCommand("copy");t.remove();
- }
+ catch(e){const t=document.createElement("textarea");t.value=value;document.body.append(t);t.select();document.execCommand("copy");t.remove();}
 }
 function randomFilters(){
  clickSound();
@@ -413,10 +437,8 @@ function randomFilters(){
  $("style").value=random(Object.keys(dictionaries));
  $("amount").value=random(["1","3","5","10"]);
  $("length").value=random(["any","short","medium","long"]);
- $("numbers").checked=Math.random()>.5;
- $("underscores").checked=Math.random()>.5;
- $("custom").value="";
- generate();
+ $("numbers").checked=Math.random()>.5;$("underscores").checked=Math.random()>.5;
+ $("custom").value="";updateDatabase();generate();
 }
 function updatePreview(){
  const platform=$("platform").value,frame=$("frame").value;
@@ -438,10 +460,10 @@ function renderFav(){
  f.forEach(n=>{
   const row=document.createElement("div");row.className="historyLine";
   const name=document.createElement("span");name.textContent=n;
-  const btn=document.createElement("button");btn.className="small";btn.textContent="📋";btn.onclick=()=>copyText(n);
+  const copy=document.createElement("button");copy.className="small";copy.textContent="📋";copy.onclick=()=>copyText(n);
   const del=document.createElement("button");del.className="small";del.textContent="✕";
   del.onclick=()=>{localStorage.setItem("namelab_winter_favs",JSON.stringify(getFav().filter(x=>x!==n)));renderFav();};
-  const tools=document.createElement("span");tools.append(btn,del);row.append(name,tools);box.append(row);
+  const tools=document.createElement("span");tools.append(copy,del);row.append(name,tools);box.append(row);
  });
 }
 function saveHistory(){
@@ -467,15 +489,19 @@ $("copyAll").onclick=()=>generated.length&&copyText(generated.join("\n"));
 $("soundBtn").onclick=()=>{sound=!sound;$("soundBtn").textContent=sound?"🔊 Звук: вкл.":"🔇 Звук: выкл.";clickSound();};
 $("themeBtn").onclick=()=>{
  document.body.classList.toggle("classic");
- $("snow").style.display=document.body.classList.contains("classic")?"none":"block";
- $("themeBtn").textContent=document.body.classList.contains("classic")?"🌙 Glass Dark":"🎄 Christmas";
- $("background").value=document.body.classList.contains("classic")?"classic":"christmas";
+ const classic=document.body.classList.contains("classic");
+ $("snow").style.display=classic?"none":"block";
+ $("themeBtn").textContent=classic?"🌙 Glass Dark":"🎄 Christmas";
+ $("background").value=classic?"classic":"christmas";
 };
 $("background").onchange=()=>{
- document.body.classList.toggle("classic",$("background").value==="classic");
- $("snow").style.display=$("background").value==="classic"?"none":"block";
- $("themeBtn").textContent=$("background").value==="classic"?"🌙 Glass Dark":"🎄 Christmas";
+ const classic=$("background").value==="classic";
+ document.body.classList.toggle("classic",classic);
+ $("snow").style.display=classic?"none":"block";
+ $("themeBtn").textContent=classic?"🌙 Glass Dark":"🎄 Christmas";
 };
+$("category").onchange=updateDatabase;
+$("style").onchange=updateDatabase;
 document.querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>{$("nickColor").value=b.dataset.color;updatePreview();});
 $("nickColor").oninput=updatePreview;
 $("platform").onchange=updatePreview;
@@ -485,27 +511,19 @@ $("useLatest").onclick=()=>{if(generated.length){$("previewInput").value=generat
 $("analyze").onclick=()=>{
  const n=$("analyzeInput").value.trim(),box=$("analysis");
  if(!n){box.textContent="Сначала введи ник.";return;}
- const s=n.replace(/[^a-zA-Z0-9]/g,"");
- const vowels=(s.match(/[aeiouy]/gi)||[]).length;
- const unique=new Set(s.toLowerCase()).size;
+ const s=n.replace(/[^a-zA-Z0-9]/g,""),v=(s.match(/[aeiouy]/gi)||[]).length,u=new Set(s.toLowerCase()).size;
  let score=50;
- if(s.length>=5&&s.length<=12)score+=15;
- else if(s.length<4||s.length>16)score-=10;
- if(unique>=5)score+=12;
- if(vowels>0)score+=8;
- if(/\d/.test(n))score-=3;
- if(/[^a-zA-Z0-9_]/.test(n))score-=8;
- if(/__|  /.test(n))score-=10;
- score=Math.max(10,Math.min(98,score));
- box.replaceChildren();
+ if(s.length>=5&&s.length<=12)score+=15;else if(s.length<4||s.length>16)score-=10;
+ if(u>=5)score+=12;if(v>0)score+=8;if(/\d/.test(n))score-=3;
+ if(/[^a-zA-Z0-9_]/.test(n))score-=8;if(/__|  /.test(n))score-=10;
+ score=Math.max(10,Math.min(98,score));box.replaceChildren();
  const number=document.createElement("div");number.className="score";number.textContent=score+"/100";
- const details=document.createElement("p");
- details.textContent=`Длина: ${s.length} символов. Читаемость: ${s.length<=12&&vowels>0?"хорошая":"средняя"}. Разнообразие: ${unique>=6?"высокое":"обычное"}.`;
+ const details=document.createElement("p");details.textContent=`Длина: ${s.length} символов. Читаемость: ${s.length<=12&&v>0?"хорошая":"средняя"}. Разнообразие: ${u>=6?"высокое":"обычное"}.`;
  const note=document.createElement("p");note.className="muted";note.textContent="Оценка рассчитывается локальным алгоритмом, а не настоящим ИИ. Доступность ника не проверяется.";
  box.append(number,details,note);
 };
 $("clearHistory").onclick=()=>{localStorage.removeItem("namelab_winter_history");renderHistory();};
-renderResults();renderFav();renderHistory();updatePreview();
+updateDatabase();renderResults();renderFav();renderHistory();updatePreview();
 })();
 </script>
 </body>
