@@ -4,7 +4,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NameLab 2.0 — Christmas Edition</title>
+
+<title>NameLab — бесплатный генератор никнеймов онлайн</title>
+<meta name="description" content="NameLab — бесплатный генератор необычных никнеймов для Telegram, Steam, Twitch и игр. Nick DNA, анализатор никнеймов, генератор названий и аватарок.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#061710">
+<link rel="canonical" href="https://melmenp.github.io/nameLab/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="NameLab — создай свой уникальный ник">
+<meta property="og:description" content="Миллиарды возможных сочетаний букв, генератор никнеймов и инструменты для создания цифрового стиля.">
+<meta property="og:url" content="https://melmenp.github.io/nameLab/">
+<meta property="og:site_name" content="NameLab">
+<meta property="og:locale" content="ru_RU">
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"NameLab",
+ "url":"https://melmenp.github.io/nameLab/",
+ "description":"Бесплатный онлайн-генератор никнеймов и названий",
+ "applicationCategory":"UtilitiesApplication",
+ "operatingSystem":"Any",
+ "inLanguage":"ru",
+ "offers":{
+  "@type":"Offer",
+  "price":"0",
+  "priceCurrency":"RUB"
+ }
+}
+</script>
+
 <style>
 :root{
  --bg:#061710;
@@ -29,8 +60,7 @@ body{
  background-attachment:fixed;
 }
 button,input,select{font:inherit}
-button{cursor:pointer}
-button,input,select{transition:.2s}
+button{cursor:pointer;transition:.2s}
 button:hover{filter:brightness(1.15)}
 button:disabled{opacity:.45;cursor:not-allowed}
 a{color:var(--gold)}
@@ -58,11 +88,9 @@ header{
  color:#ffe4a3;border-color:#e9cb8388;font-weight:800;
 }
 .btn.danger{color:var(--red)}
-.btn.small{padding:8px 11px;font-size:12px}
 .account{
  display:flex;align-items:center;gap:10px;
- border-radius:18px;padding:8px 14px;
- color:var(--text);cursor:pointer
+ border-radius:18px;padding:8px 14px;color:var(--text)
 }
 .avatar{
  width:38px;height:38px;border-radius:50%;
@@ -72,13 +100,13 @@ header{
 }
 .hero{text-align:center;padding:35px 0}
 .hero h1{
- font-size:clamp(35px,6vw,65px);
+ font-size:clamp(32px,5vw,58px);
  margin:12px 0;letter-spacing:-2px;
  background:linear-gradient(90deg,#fff,#e9cb83,#c9ffe3);
  -webkit-background-clip:text;
  background-clip:text;color:transparent;
 }
-.hero p{color:var(--muted)}
+.hero p{color:var(--muted);line-height:1.6}
 .eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold)}
 .lights{display:flex;justify-content:space-around;overflow:hidden;padding:7px}
 .light{
@@ -92,8 +120,7 @@ header{
  color:var(--muted);padding:11px 15px;border-radius:13px;
 }
 .nav button.active{
- color:var(--gold);border-color:#e9cb8377;
- background:#e9cb8319;
+ color:var(--gold);border-color:#e9cb8377;background:#e9cb8319;
 }
 .panel{padding:23px;border-radius:25px;margin-bottom:18px}
 .panel h2{margin:0 0 8px;font-size:22px}
@@ -154,7 +181,7 @@ input[type=checkbox]{width:auto}
 }
 .meter div{
  height:100%;background:linear-gradient(90deg,#65d6a0,#e9cb83);
- border-radius:20px
+ border-radius:20px;transition:width .3s
 }
 .modal{
  display:none;position:fixed;inset:0;z-index:20;
@@ -200,6 +227,22 @@ canvas{
 footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
 .good{color:var(--green)}
 .bad{color:var(--red)}
+.plan{
+ padding:20px;border:1px solid var(--border);
+ border-radius:20px;background:#ffffff06
+}
+.plan.selected{border-color:var(--gold);background:#e9cb8310}
+.plan h3{margin:0 0 12px}
+.plan p{font-size:14px;color:var(--muted)}
+.plan .price{font-size:32px;font-weight:900;color:var(--gold)}
+.limit-label{
+ display:flex;justify-content:space-between;
+ color:var(--muted);font-size:12px
+}
+.seo-text{line-height:1.8;color:var(--muted);font-size:14px}
+.seo-text h2,.seo-text h3{color:var(--text)}
+details{padding:12px 0;border-bottom:1px solid var(--border)}
+summary{cursor:pointer;color:var(--text)}
 @media(max-width:650px){
  .grid,.results{grid-template-columns:1fr}
  .panel{padding:17px}
@@ -217,12 +260,11 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
 <body>
 
 <div class="wrap">
-
 <div class="lights" id="lights"></div>
 
 <header>
  <div>
-  <div class="logo">Name<span>Lab</span> 2.0</div>
+  <div class="logo">Name<span>Lab</span> 2.1</div>
   <div class="edition">CHRISTMAS EDITION</div>
  </div>
  <button class="account glass" id="accountButton">
@@ -234,14 +276,25 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
 
 <section class="hero">
  <div class="eyebrow">✦ YOUR DIGITAL IDENTITY ✦</div>
- <h1>Твой ник. Твои правила.</h1>
- <p>Создавай, экспериментируй и находи свой стиль.</p>
+ <h1>Генератор никнеймов онлайн</h1>
+ <p>Создавай необычные ники для Telegram, Steam, Twitch и игр.<br>
+ Твой ник. Твои правила.</p>
 </section>
 
 <div class="stats">
  <div class="stat"><b id="totalGenerated">0</b><span>Создано ников</span></div>
  <div class="stat"><b id="totalFavorites">0</b><span>В избранном</span></div>
- <div class="stat"><b id="remaining">100</b><span>Действий сегодня</span></div>
+ <div class="stat"><b id="remaining">250</b><span>Осталось действий</span></div>
+</div>
+
+<div class="panel" style="padding:15px">
+ <div class="limit-label">
+  <span id="limitText">FREE · 0 / 250</span>
+  <span id="resetTime">Обновление в полночь</span>
+ </div>
+ <div class="meter" style="margin-bottom:0">
+  <div id="limitBar" style="width:0%"></div>
+ </div>
 </div>
 
 <nav class="nav" id="navigation">
@@ -252,19 +305,21 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
  <button data-page="brand">▣ Brand Maker</button>
  <button data-page="telegram">Telegram</button>
  <button data-page="preview">▤ Превью</button>
- <button data-page="premium">💎 Premium</button>
+ <button data-page="premium">💎 Тарифы</button>
  <button data-page="favorites">♡ Избранное</button>
  <button data-page="history">◷ История</button>
  <button data-page="profile">👤 Профиль</button>
 </nav>
 
+<main>
+
 <section class="page active" id="page-generator">
  <div class="panel">
-  <h2>✦ Nickname Generator 2.0</h2>
-  <p class="sub">Сочетания букв, слогов и тематических слов.</p>
+  <h2>✦ Nickname Generator 2.1</h2>
+  <p class="sub">Миллиарды потенциальных сочетаний букв, слогов и тематических слов.</p>
   <div class="grid">
    <div class="field">
-    <label>Категория</label>
+    <label for="category">Категория</label>
     <select id="category">
      <option value="random">Случайная</option>
      <option value="letters">Random Letters</option>
@@ -279,7 +334,7 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
     </select>
    </div>
    <div class="field">
-    <label>Стиль</label>
+    <label for="style">Стиль</label>
     <select id="style">
      <option value="mixed">Смешанный</option>
      <option value="letters">Случайные буквы</option>
@@ -290,32 +345,28 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
     </select>
    </div>
    <div class="field">
-    <label>Количество</label>
+    <label for="amount">Количество</label>
     <select id="amount">
-     <option>1</option>
-     <option>3</option>
-     <option>5</option>
-     <option selected>10</option>
-     <option>20</option>
-     <option>50</option>
+     <option>1</option><option>3</option><option>5</option>
+     <option selected>10</option><option>20</option>
+     <option value="50" id="premiumAmount">50 — Premium</option>
     </select>
    </div>
    <div class="field">
-    <label>Длина ника</label>
+    <label for="length">Длина ника</label>
     <select id="length">
      <option value="0">Случайная</option>
-     <option>5</option><option>6</option>
-     <option>7</option><option>8</option>
-     <option>9</option><option>10</option>
+     <option>5</option><option>6</option><option>7</option>
+     <option>8</option><option>9</option><option>10</option>
      <option>12</option><option>15</option>
     </select>
    </div>
    <div class="field">
-    <label>Твоё слово или приставка</label>
+    <label for="customWord">Твоя приставка</label>
     <input id="customWord" maxlength="10" placeholder="Например: mel">
    </div>
    <div class="field">
-    <label>Цвет никнейма</label>
+    <label for="nickColor">Цвет никнейма</label>
     <input type="color" id="nickColor" value="#f4fff8">
    </div>
   </div>
@@ -327,14 +378,38 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
    <button class="btn" id="copyAll">Копировать все</button>
   </div>
   <div id="mainResults" class="results"></div>
-  <div id="mainStatus"></div>
+  <p id="mainStatus" aria-live="polite"></p>
  </div>
+
+ <article class="panel seo-text">
+  <h2>Бесплатный генератор никнеймов NameLab</h2>
+  <p>NameLab помогает создавать оригинальные никнеймы для социальных сетей, игр, Telegram, Steam и Twitch. Выбирай категорию, длину и стиль имени, чтобы получить собственную подборку.</p>
+  <h3>Как придумать необычный никнейм?</h3>
+  <p>Используй Random Letters для случайных сочетаний букв, Nick DNA для вымышленных имён или Personal Nick Generator для создания вариантов по примеру своего ника.</p>
+  <h3>Частые вопросы</h3>
+  <details>
+   <summary>Можно ли пользоваться NameLab бесплатно?</summary>
+   <p>Да. Бесплатный тариф предоставляет 250 действий в сутки.</p>
+  </details>
+  <details>
+   <summary>Сколько никнеймов можно создать?</summary>
+   <p>В полностью случайном режиме только из семи латинских букв существует 8 031 810 176 возможных сочетаний.</p>
+  </details>
+  <details>
+   <summary>Можно ли проверить занятость ника в Telegram?</summary>
+   <p>NameLab проверяет формат username и позволяет открыть его в Telegram. Фактическую доступность необходимо проверять в самом Telegram.</p>
+  </details>
+  <details>
+   <summary>Где сохраняются мои никнеймы?</summary>
+   <p>История, избранное и демонстрационные профили сохраняются локально в браузере.</p>
+  </details>
+ </article>
 </section>
 
 <section class="page" id="page-personal">
  <div class="panel">
   <h2>⌁ Personal Nick Generator</h2>
-  <p class="sub">Создаёт новые ники с похожей структурой букв.</p>
+  <p class="sub">Создаёт ники с похожей структурой букв.</p>
   <div class="grid">
    <div class="field">
     <label>Ник-пример</label>
@@ -352,8 +427,8 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
 
 <section class="page" id="page-dna">
  <div class="panel">
-  <h2>🧬 Nick DNA 2.0</h2>
-  <p class="sub">Новые комбинации букв без готового списка никнеймов.</p>
+  <h2>🧬 Nick DNA 2.1</h2>
+  <p class="sub">Генерация новых сочетаний букв без готового списка имён.</p>
   <div class="grid">
    <div class="field">
     <label>Длина</label>
@@ -376,8 +451,8 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
 
 <section class="page" id="page-analyzer">
  <div class="panel">
-  <h2>⌕ Nick Analyzer 2.0</h2>
-  <p class="sub">Алгоритмический анализ структуры, а не случайная оценка.</p>
+  <h2>⌕ Nick Analyzer</h2>
+  <p class="sub">Алгоритмический анализ структуры никнейма.</p>
   <div class="field">
    <label>Никнейм</label>
    <input id="analyzeInput" maxlength="32" placeholder="melmenp">
@@ -415,7 +490,7 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
   </div>
   <div class="actions"><button class="btn gold" id="tgButton">Проверить формат</button></div>
   <div id="tgResult"></div>
-  <div class="notice">NameLab проверяет формат обычного username. Занятость имени необходимо проверять в самом Telegram.</div>
+  <div class="notice">Проверка формата не гарантирует, что никнейм свободен.</div>
  </div>
 </section>
 
@@ -445,24 +520,40 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
 
 <section class="page" id="page-premium">
  <div class="panel">
-  <span class="tag">DEMO PREMIUM</span>
-  <h2 style="margin-top:14px">💎 NameLab Premium</h2>
-  <p class="sub">Расширенные инструменты для создания цифрового стиля.</p>
-  <div class="stats">
-   <div class="stat"><b>50</b><span>Ников за генерацию</span></div>
-   <div class="stat"><b>∞</b><span>Дневной лимит</span></div>
-   <div class="stat"><b>HD</b><span>Аватарки PNG</span></div>
+  <h2>💎 Выбери свой тариф</h2>
+  <p class="sub">Текущий тариф: <strong id="currentPlan">FREE</strong></p>
+  <div class="grid">
+   <div class="plan" id="freeCard">
+    <h3>NameLab FREE</h3>
+    <div class="price">250</div>
+    <p>Действий в сутки</p>
+    <p>✓ До 20 ников за раз</p>
+    <p>✓ Nick DNA</p>
+    <p>✓ Personal Nick</p>
+    <p>✓ Анализатор</p>
+    <p>✓ Brand Maker</p>
+    <p>✓ История и избранное</p>
+    <button class="btn" id="premiumOff">Выбрать FREE</button>
+   </div>
+   <div class="plan" id="premiumCard">
+    <h3>NameLab PREMIUM</h3>
+    <div class="price">∞</div>
+    <p>Без дневного лимита</p>
+    <p>✓ До 50 ников за раз</p>
+    <p>✓ Все функции FREE</p>
+    <p>✓ Avatar Studio</p>
+    <p>✓ Сохранение PNG</p>
+    <p>✓ Расширенная генерация</p>
+    <p>✓ Premium-статус</p>
+    <button class="btn gold" id="premiumOn">Выбрать PREMIUM</button>
+   </div>
   </div>
-  <div class="actions">
-   <button class="btn gold" id="premiumOn">Активировать демо Premium</button>
-   <button class="btn" id="premiumOff">Вернуться на FREE</button>
-  </div>
-  <div class="notice">Оплата пока не подключена. Демо Premium активируется бесплатно.</div>
+  <div class="notice">Тарифы работают в демонстрационном режиме. Оплата не подключена.</div>
  </div>
 
  <div class="panel">
   <h2>🎨 Avatar Studio</h2>
-  <p class="sub">Создавай аватарки размером 512 × 512 пикселей.</p>
+  <p class="sub">Premium · Аватарки размером 512 × 512 пикселей.</p>
   <div class="grid">
    <div class="field"><label>Текст</label><input id="avatarText" value="NL" maxlength="4"></div>
    <div class="field">
@@ -533,11 +624,16 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
    <button class="btn danger" id="logout">Выйти</button>
    <button class="btn danger" id="deleteAccount">Удалить аккаунт</button>
   </div>
-  <div class="notice">Данные сохраняются только в этом браузере. Настоящая авторизация, пароли и облачная синхронизация не подключены.</div>
+  <div class="notice">Демо-профили сохраняются только в браузере и не защищены паролем.</div>
  </div>
 </section>
 
-<footer>NameLab 2.0 © 2026 · Christmas Edition ❄</footer>
+</main>
+
+<footer>
+ NameLab 2.1 © 2026 · Christmas Edition ❄
+ <p>Бесплатный онлайн-генератор никнеймов</p>
+</footer>
 </div>
 
 <div class="modal" id="accountModal">
@@ -562,11 +658,11 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
    <button class="btn" id="guestButton">Продолжить как гость</button>
    <button class="btn" id="closeAccount">Закрыть</button>
   </div>
-  <div class="notice">Демо-аккаунты не защищены паролем. Не вводи личные или конфиденциальные данные.</div>
+  <div class="notice">Не вводи конфиденциальные данные. Это локальная демонстрационная система аккаунтов.</div>
  </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 (function(){
@@ -576,7 +672,8 @@ const $=id=>document.getElementById(id);
 const STORE="namelab_demo_accounts_v1";
 const ACTIVE="namelab_demo_active_v1";
 const GUEST="namelab_guest_v2";
-const LIMIT=100;
+const LIMIT=250;
+
 const V="aeiou";
 const C="bcdfghjklmnprstvwxz";
 const ABC="abcdefghijklmnopqrstuvwxyz";
@@ -612,11 +709,14 @@ function normalizeData(d){
   favorites:Array.isArray(d.favorites)?d.favorites:[],
   history:Array.isArray(d.history)?d.history:[],
   used:Array.isArray(d.used)?d.used.map(x=>String(x).toLowerCase()):[],
-  premium:!!d.premium,
+  premium:d.premium===true,
   avatar:d.avatar||"👤",
-  total:Number(d.total)||0,
-  actions:Number(d.actions)||0,
-  daily:d.daily||{date:today(),count:0}
+  total:Math.max(0,Number(d.total)||0),
+  actions:Math.max(0,Number(d.actions)||0),
+  daily:{
+   date:d.daily&&d.daily.date?d.daily.date:today(),
+   count:Math.max(0,Math.floor(Number(d.daily&&d.daily.count)||0))
+  }
  };
 }
 
@@ -669,17 +769,70 @@ function daily(){
  return d.daily;
 }
 
+function updateLimit(){
+ const d=current().data;
+ const used=daily().count;
+ const premium=d.premium===true;
+
+ $("remaining").textContent=premium?"∞":Math.max(0,LIMIT-used);
+ $("limitText").textContent=premium?
+  "PREMIUM · Без ограничений":
+  "FREE · "+used+" / "+LIMIT;
+
+ $("limitBar").style.width=premium?
+  "100%":
+  Math.min(100,used/LIMIT*100)+"%";
+
+ const now=new Date();
+ const midnight=new Date(now);
+ midnight.setHours(24,0,0,0);
+
+ const seconds=Math.max(0,Math.floor((midnight-now)/1000));
+ const hours=Math.floor(seconds/3600);
+ const minutes=Math.floor(seconds%3600/60);
+
+ $("resetTime").textContent=premium?
+  "Без дневного лимита":
+  "Сброс через "+hours+" ч "+minutes+" мин";
+}
+
+function setPlan(premium){
+ const d=current().data;
+
+ daily();
+
+ d.premium=premium===true;
+
+ if(!d.premium){
+  avatarReady=false;
+  if(Number($("amount").value)>20){
+   $("amount").value="20";
+  }
+ }
+
+ persist();
+ refresh();
+
+ toast(d.premium?
+  "Демо PREMIUM активирован":
+  "FREE активирован · Осталось "+Math.max(0,LIMIT-daily().count));
+}
+
 function useAction(premiumOnly=false){
  const d=current().data;
+
  if(premiumOnly&&!d.premium){
   toast("Функция доступна в демо Premium");
   return false;
  }
+
  if(!d.premium&&daily().count>=LIMIT){
   toast("Дневной лимит FREE исчерпан");
   return false;
  }
+
  if(!d.premium)daily().count++;
+
  d.actions++;
  persist();
  refresh();
@@ -687,23 +840,23 @@ function useAction(premiumOnly=false){
 }
 
 const roots={
- gaming:("vortex raven blaze frost venom drift reaper nova phantom rogue pulse storm nexus zero havoc titan flare wolf striker spark surge orbit echo ghost comet flare aero knight valor rift sniper phoenix flame hunter thunder chaos").split(" "),
- telegram:("mel vel ner lum nex mon sor mir lun aer ven rin nor sel len zen ell ver sen min nal rel vin mer tel kel dor sol ren lev mil nol van lon elin avin noel").split(" "),
- aesthetic:("lumi velora aurelia moon silva elora misty bloom astra opal ivory cloud pearl lilac flora dawn aura iris petal mist halo rose willow velvet ivory olive luna glow serenity").split(" "),
- luxury:("aurum royale monarch prestige elite opal crown velour majesty noble gold prime grand pearl luxe royal ivory platinum diamond sovereign regent prestige empire velvet silver").split(" "),
- tech:("pixel quantum neural byte vector syntax kernel logic circuit signal matrix node code data binary optic orbit flux laser digital core system tensor nano proton fusion relay cloud").split(" "),
- team:("united legion alliance dynasty empire wolves titans vanguard squad rebels force order guild nexus union elite crew storm guard falcons dragons nova collective legion victory").split(" "),
- brand:("studio mint nova vision craft forma motion pixel lab concept aura frame wave design spark origin bloom atlas orbit forge canvas prism mode focus vertex lucid pulse").split(" "),
- christmas:("frost snow winter noel crystal north blizzard icy evergreen aurora ginger candy pine star ice mistletoe holly bell cocoa flake polar cookie sparkle magic december sleigh").split(" ")
+ gaming:("vortex raven blaze frost venom drift reaper nova phantom rogue pulse storm nexus zero havoc titan flare wolf striker spark surge orbit echo ghost comet aero knight valor rift sniper phoenix flame hunter thunder chaos apex dash fury venomous falcon cobra viper rocket impact shift turbo shadowbolt striker ember inferno bullet cyclone").split(" "),
+ telegram:("mel vel ner lum nex mon sor mir lun aer ven rin nor sel len zen ell ver sen min nal rel vin mer tel kel dor sol ren lev mil nol van lon elin avin noel sil merin velin norin zelin arven maven solin riven norel selin avel nelor").split(" "),
+ aesthetic:("lumi velora aurelia moon silva elora misty bloom astra opal ivory cloud pearl flora dawn aura iris petal mist halo rose willow velvet olive luna glow serenity celeste azure meadow blossom ocean dusk breeze dream honey amber lotus lilac stella melody ripple").split(" "),
+ luxury:("aurum royale monarch prestige elite opal crown velour majesty noble gold prime grand pearl luxe royal ivory platinum diamond sovereign regent empire velvet silver onyx marble silk crystal legacy prestige golden imperial regal jewel aristocrat fortune emblem prestige").split(" "),
+ tech:("pixel quantum neural byte vector syntax kernel logic circuit signal matrix node code data binary optic orbit flux laser digital core system tensor nano proton fusion relay cloud prism socket grid module vertex scalar delta sigma alpha omega cache memory cobalt ion").split(" "),
+ team:("united legion alliance dynasty empire wolves titans vanguard squad rebels force order guild nexus union elite crew storm guard falcons dragons nova collective victory apex lions ravens phoenix knights galaxy comet thunder sentinel horizon summit unity realm clan").split(" "),
+ brand:("studio mint nova vision craft forma motion pixel lab concept aura frame wave design spark origin bloom atlas orbit forge canvas prism mode focus vertex lucid pulse idea brand vivid clear echo terra aqua modern element field shape arc loft point space horizon urban").split(" "),
+ christmas:("frost snow winter noel crystal north blizzard icy evergreen aurora ginger candy pine star ice mistletoe holly bell cocoa flake polar cookie sparkle magic december sleigh reindeer merry comet snowfall snowman glimmer peppermint cinnamon vanilla cozy festive lantern garland fir spruce").split(" ")
 };
 
-const prefixes=("al ar av ae bel cal cel dar del el er fal fel gal hel il kal kel kor la le lor lu ma mel mer na ne nel ner no nor ol or ra re rel ren ri sa sel ser sil sol tal tel ul val vel ven ver vin vor za zel zen zir").split(" ");
+const prefixes=("al ar av ae bel cal cel dar del el er fal fel gal hel il kal kel kor la le lor lu ma mel mer na ne nel ner no nor ol or ra re rel ren ri sa sel ser sil sol tal tel ul val vel ven ver vin vor za zel zen zir bri dra gla kra pra tra vra xel xen zyn lyn myr syr").split(" ");
 
-const middles=("a e i o u ae ai ea ei ia io oa ou ra re ri ro ru la le li lo lu ma me mi mo mu na ne ni no nu sa se si so su va ve vi vo vu").split(" ");
+const middles=("a e i o u ae ai ea ei ia io oa ou ra re ri ro ru la le li lo lu ma me mi mo mu na ne ni no nu sa se si so su va ve vi vo vu bra bre bri dro dra dre gla gle gli kra kre kri tre tri tro").split(" ");
 
-const suffixes=("n p m r s x z v l k t en an on in un er ar or ir el al il ol yl is es os us ix ex ax ox ia io eo ae ly ry ny vy zen ven ren len men nel mel vel ris ron rix lox vex nix nex nox ion ian iel ael").split(" ");
+const suffixes=("n p m r s x z v l k t en an on in un er ar or ir el al il ol yl is es os us ix ex ax ox ia io eo ae ly ry ny vy zen ven ren len men nel mel vel ris ron rix lox vex nix nex nox ion ian iel ael tor ter ton mir mor min mon lis los vin vor vorin lenor merin").split(" ");
 
-const endings=("lab core studio flow hub works base craft wave space mint design media team guild club group house forge zone line project collective point vision mode").split(" ");
+const endings=("lab core studio flow hub works base craft wave space mint design media team guild club group house forge zone line project collective point vision mode nexus origin spark cloud pixel world network digital concept").split(" ");
 
 function randomChars(pool,n){
  let s="";
@@ -741,10 +894,13 @@ function invented(n){
 }
 
 function makeNick(category,style,length,custom){
- if(category==="random")category=rand(Object.keys(roots).concat("letters"));
+ if(category==="random"){
+  category=rand(Object.keys(roots).concat("letters"));
+ }
 
  let n=length||integer(5,11);
  let name="";
+ const pool=roots[category]||roots.telegram;
 
  if(style==="letters"||category==="letters"){
   name=dna(n,Math.random()<.3?"random":"natural");
@@ -755,24 +911,24 @@ function makeNick(category,style,length,custom){
  }else if(style==="minimal"){
   name=dna(length||integer(5,7),"natural");
  }else if(style==="words"){
-  name=rand(roots[category]||roots.telegram)+
-   rand(roots[category]||roots.telegram);
+  name=rand(pool)+rand(pool);
  }else{
-  const mode=integer(1,5);
-  if(mode===1){
-   name=rand(roots[category]||roots.telegram)+rand(suffixes);
-  }else if(mode===2){
-   name=rand(prefixes)+rand(roots[category]||roots.telegram);
-  }else if(mode===3){
-   name=invented(n);
-  }else if(mode===4){
-   name=dna(n);
-  }else{
-   name=rand(roots[category]||roots.telegram)+rand(endings);
-  }
+  const mode=integer(1,6);
+
+  if(mode===1)name=rand(pool)+rand(suffixes);
+  else if(mode===2)name=rand(prefixes)+rand(pool);
+  else if(mode===3)name=invented(n);
+  else if(mode===4)name=dna(n);
+  else if(mode===5)name=rand(pool)+rand(endings);
+  else name=rand(prefixes)+rand(middles)+rand(suffixes)+rand(V);
  }
 
- if(custom)name=custom+name;
+ if(custom){
+  if(length){
+   custom=custom.slice(0,Math.max(1,length-2));
+  }
+  name=custom+name;
+ }
 
  if(length){
   while(name.length<length)name+=rand(ABC);
@@ -791,6 +947,7 @@ function collect(amount,factory,prevent=true){
 
  for(let i=0;i<amount*200&&out.length<amount;i++){
   const n=String(factory()).toLowerCase();
+
   if(n&&!used.has(n)){
    used.add(n);
    out.push(n);
@@ -830,7 +987,10 @@ async function copyText(text){
   t.value=text;
   document.body.appendChild(t);
   t.select();
-  const ok=document.execCommand("copy");
+
+  let ok=false;
+  try{ok=document.execCommand("copy")}catch(e){}
+
   t.remove();
   toast(ok?"Скопировано!":"Не удалось скопировать");
  }
@@ -882,12 +1042,14 @@ function renderList(id,names){
   const copy=document.createElement("button");
   copy.textContent="⧉";
   copy.title="Копировать";
+  copy.setAttribute("aria-label","Копировать "+name);
   copy.onclick=()=>copyText(name);
 
   const fav=document.createElement("button");
   fav.dataset.favorite=name;
   fav.textContent=current().data.favorites.includes(name)?"♥":"♡";
   fav.title="Избранное";
+  fav.setAttribute("aria-label","Избранное: "+name);
   fav.onclick=()=>toggleFavorite(name);
 
   actions.append(copy,fav);
@@ -898,19 +1060,25 @@ function renderList(id,names){
 
 function playSound(){
  if(!$("sound").checked)return;
+
  try{
   const Audio=window.AudioContext||window.webkitAudioContext;
   if(!Audio)return;
+
   const ctx=new Audio();
   const osc=ctx.createOscillator();
   const gain=ctx.createGain();
+
   osc.type="sine";
   osc.frequency.setValueAtTime(660,ctx.currentTime);
   osc.frequency.exponentialRampToValueAtTime(990,ctx.currentTime+.09);
+
   gain.gain.setValueAtTime(.035,ctx.currentTime);
   gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.13);
+
   osc.connect(gain);
   gain.connect(ctx.destination);
+
   osc.start();
   osc.stop(ctx.currentTime+.14);
   osc.onended=()=>ctx.close();
@@ -921,8 +1089,7 @@ $("generateButton").onclick=()=>{
  const amount=Number($("amount").value);
 
  if(amount>20&&!current().data.premium){
-  toast("50 ников доступны в Premium");
-  return;
+  return toast("50 ников доступны в Premium");
  }
 
  if(!useAction())return;
@@ -932,7 +1099,11 @@ $("generateButton").onclick=()=>{
  const length=Number($("length").value);
  const custom=$("customWord").value.replace(/[^a-z0-9]/gi,"").toLowerCase();
 
- mainResults=collect(amount,()=>makeNick(category,style,length,custom),$("avoidRepeats").checked);
+ mainResults=collect(
+  amount,
+  ()=>makeNick(category,style,length,custom),
+  $("avoidRepeats").checked
+ );
 
  remember(mainResults);
  renderList("mainResults",mainResults);
@@ -945,6 +1116,7 @@ $("randomButton").onclick=()=>{
   const el=$(id);
   el.selectedIndex=integer(0,el.options.length-1);
  });
+
  $("amount").value=String(rand([1,3,5,10,20]));
  toast("Настройки перемешаны");
 };
@@ -979,9 +1151,11 @@ $("personalButton").onclick=()=>{
 
 $("dnaButton").onclick=()=>{
  if(!useAction())return;
+
  const n=Number($("dnaLength").value);
  const mode=$("dnaMode").value;
  const out=collect(10,()=>dna(n,mode));
+
  remember(out);
  renderList("dnaResults",out);
  playSound();
@@ -989,6 +1163,7 @@ $("dnaButton").onclick=()=>{
 
 $("brandButton").onclick=()=>{
  if(!useAction())return;
+
  const category=$("brandType").value;
 
  const out=collect(10,()=>{
@@ -1014,10 +1189,24 @@ $("analyzeButton").onclick=()=>{
  const ratio=vowels/Math.max(letters.length,1);
 
  const lengthScore=clamp(100-Math.abs(7-len)*7,15,100);
- const readScore=clamp(100-Math.abs(.4-ratio)*150-(/[bcdfghjklmnpqrstvwxyz]{4,}/.test(s)?20:0),10,100);
+
+ const readScore=clamp(
+  100-Math.abs(.4-ratio)*150-
+  (/[bcdfghjklmnpqrstvwxyz]{4,}/.test(s)?20:0),
+  10,100
+ );
+
  const varietyScore=Math.round(unique/len*100);
- const cleanScore=clamp(100-(s.match(/[^a-z0-9]/g)||[]).length*12-(s.match(/\d/g)||[]).length*5,10,100);
- const total=Math.round((lengthScore+readScore+varietyScore+cleanScore)/4);
+
+ const cleanScore=clamp(
+  100-(s.match(/[^a-z0-9]/g)||[]).length*12-
+  (s.match(/\d/g)||[]).length*5,
+  10,100
+ );
+
+ const total=Math.round(
+  (lengthScore+readScore+varietyScore+cleanScore)/4
+ );
 
  const box=$("analysisResult");
  box.replaceChildren();
@@ -1041,6 +1230,7 @@ $("analyzeButton").onclick=()=>{
 
   const fill=document.createElement("div");
   fill.style.width=value+"%";
+
   meter.appendChild(fill);
   box.append(p,meter);
  });
@@ -1050,16 +1240,16 @@ $("analyzeButton").onclick=()=>{
  if(!letters.length){
   advice.textContent="Анализатор ориентирован на латинские никнеймы.";
  }else if(len>12){
-  advice.textContent="Совет: более короткий вариант может быть удобнее для запоминания.";
+  advice.textContent="Более короткий вариант может быть удобнее для запоминания.";
  }else if(readScore<65){
-  advice.textContent="Совет: попробуй изменить сочетание гласных и согласных.";
+  advice.textContent="Попробуй изменить сочетание гласных и согласных.";
  }else{
   advice.textContent="Ник имеет достаточно сбалансированную структуру.";
  }
 
  const note=document.createElement("div");
  note.className="notice";
- note.textContent="Это условная оценка по правилам, а не нейросеть. Она не определяет реальную уникальность или популярность ника.";
+ note.textContent="Это условная оценка по алгоритму, а не нейросеть. Она не определяет реальную уникальность или популярность ника.";
 
  box.append(advice,note);
 };
@@ -1076,7 +1266,10 @@ $("tgButton").onclick=()=>{
 
  const p=document.createElement("p");
  p.className=valid?"good":"bad";
- p.textContent=valid?"✓ Формат обычного username подходит":"✕ Проверь длину и допустимые символы";
+ p.textContent=valid?
+  "✓ Формат обычного username подходит":
+  "✕ Проверь длину и допустимые символы";
+
  box.appendChild(p);
 
  if(valid){
@@ -1106,6 +1299,9 @@ $("previewButton").onclick=()=>{
   platform==="Twitch"?"#302047":"#172d38";
 };
 
+$("premiumOn").onclick=()=>setPlan(true);
+$("premiumOff").onclick=()=>setPlan(false);
+
 function premiumRequired(){
  if(!current().data.premium){
   toast("Активируй демо Premium");
@@ -1113,22 +1309,6 @@ function premiumRequired(){
  }
  return true;
 }
-
-$("premiumOn").onclick=()=>{
- if(current()===guest)return openAccount();
- current().data.premium=true;
- persist();
- refresh();
- toast("Демо Premium активирован");
-};
-
-$("premiumOff").onclick=()=>{
- current().data.premium=false;
- avatarReady=false;
- persist();
- refresh();
- toast("Тариф FREE активирован");
-};
 
 function drawAvatar(){
  const canvas=$("avatarCanvas");
@@ -1143,9 +1323,9 @@ function drawAvatar(){
  const gradient=ctx.createLinearGradient(0,0,512,512);
  gradient.addColorStop(0,c1);
  gradient.addColorStop(1,c2);
+
  ctx.fillStyle=gradient;
  ctx.fillRect(0,0,512,512);
-
  ctx.save();
 
  if(style==="glass"){
@@ -1171,6 +1351,7 @@ function drawAvatar(){
 
  if(style==="geometric"){
   ctx.fillStyle="rgba(255,255,255,.15)";
+
   for(let i=0;i<7;i++){
    ctx.beginPath();
    ctx.moveTo(i*90-100,0);
@@ -1183,6 +1364,7 @@ function drawAvatar(){
 
  if(style==="christmas"){
   ctx.fillStyle="rgba(255,255,255,.8)";
+
   for(let i=0;i<80;i++){
    ctx.beginPath();
    ctx.arc(integer(0,512),integer(0,512),integer(1,5),0,Math.PI*2);
@@ -1222,10 +1404,13 @@ $("avatarGenerate").onclick=()=>{
 
 $("avatarRandom").onclick=()=>{
  if(!premiumRequired())return;
+
  const color=()=>"#"+integer(0,16777215).toString(16).padStart(6,"0");
+
  $("avatarColor1").value=color();
  $("avatarColor2").value=color();
  avatarReady=false;
+
  toast("Цвета выбраны. Нажми «Создать аватарку»");
 };
 
@@ -1238,9 +1423,11 @@ $("avatarDownload").onclick=()=>{
 
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
+
   a.href=url;
   a.download="namelab-avatar.png";
   a.click();
+
   setTimeout(()=>URL.revokeObjectURL(url),1000);
  },"image/png");
 };
@@ -1248,17 +1435,44 @@ $("avatarDownload").onclick=()=>{
 function refresh(){
  const a=current();
  const d=a.data;
+ const premium=d.premium===true;
+ const plan=premium?"PREMIUM":"FREE";
 
  $("headerName").textContent=a.displayName;
  $("headerAvatar").textContent=d.avatar;
- $("headerPlan").textContent=d.premium?"PREMIUM":"FREE";
+ $("headerPlan").textContent=plan;
+
  $("totalGenerated").textContent=d.total;
  $("totalFavorites").textContent=d.favorites.length;
- $("remaining").textContent=d.premium?"∞":Math.max(0,LIMIT-daily().count);
+
  $("profileTotal").textContent=d.total;
  $("profileActions").textContent=d.actions;
- $("profilePlan").textContent=d.premium?"PREMIUM":"FREE";
- $("profileUsername").textContent=a===guest?"Гостевой профиль":"@"+a.username;
+ $("profilePlan").textContent=plan;
+ $("currentPlan").textContent=plan;
+
+ $("profileUsername").textContent=
+  a===guest?"Гостевой профиль":"@"+a.username;
+
+ $("freeCard").classList.toggle("selected",!premium);
+ $("premiumCard").classList.toggle("selected",premium);
+
+ $("premiumOff").textContent=premium?"Выбрать FREE":"Текущий тариф";
+ $("premiumOn").textContent=premium?"Текущий тариф":"Выбрать PREMIUM";
+
+ $("premiumOff").disabled=!premium;
+ $("premiumOn").disabled=premium;
+
+ $("premiumAmount").disabled=!premium;
+
+ if(!premium&&Number($("amount").value)>20){
+  $("amount").value="20";
+ }
+
+ $("avatarGenerate").disabled=!premium;
+ $("avatarRandom").disabled=!premium;
+ $("avatarDownload").disabled=!premium;
+
+ updateLimit();
 
  renderList("favoritesList",d.favorites);
  renderList("historyList",d.history.map(h=>typeof h==="string"?h:h.name));
@@ -1266,7 +1480,10 @@ function refresh(){
 
 function showPage(name){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+
+ document.querySelectorAll("[data-page]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===name);
+ });
 
  $("page-"+name).classList.add("active");
 
@@ -1300,6 +1517,9 @@ function resetWorkspace(){
  $("previewHandle").textContent="@username";
  $("previewDescription").textContent="Your bio";
  $("previewAvatar").textContent="N";
+ $("previewPlatform").value="Telegram";
+ $("previewPlatformView").textContent="Telegram";
+ $("previewCard").style.background="#172d38";
 
  const ctx=$("avatarCanvas").getContext("2d");
  ctx.clearRect(0,0,512,512);
@@ -1312,6 +1532,7 @@ function resetWorkspace(){
 function accountTabs(login){
  $("registerForm").hidden=login;
  $("loginForm").hidden=!login;
+
  $("registerTab").classList.toggle("gold",!login);
  $("loginTab").classList.toggle("gold",login);
 
@@ -1369,11 +1590,14 @@ $("registerButton").onclick=()=>{
  });
 
  activeId=id;
+
  persist();
  closeAccount();
  resetWorkspace();
+
  $("newUsername").value="";
  $("newName").value="";
+
  toast("Аккаунт создан!");
 };
 
@@ -1388,6 +1612,7 @@ $("loginButton").onclick=()=>{
  persist();
  closeAccount();
  resetWorkspace();
+
  toast("Вход выполнен!");
 };
 
@@ -1420,18 +1645,24 @@ $("saveProfile").onclick=()=>{
 };
 
 $("deleteAccount").onclick=()=>{
- if(current()===guest)return toast("Гостевой профиль нельзя удалить здесь");
+ if(current()===guest){
+  return toast("Гостевой профиль нельзя удалить здесь");
+ }
+
  if(!confirm("Удалить локальный аккаунт и все его данные?"))return;
 
  accounts=accounts.filter(a=>a.id!==activeId);
  activeId="";
+
  persist();
  resetWorkspace();
+
  toast("Локальный аккаунт удалён");
 };
 
 $("clearFavorites").onclick=()=>{
  if(!confirm("Очистить избранное?"))return;
+
  current().data.favorites=[];
  persist();
  refresh();
@@ -1439,6 +1670,7 @@ $("clearFavorites").onclick=()=>{
 
 $("clearHistory").onclick=()=>{
  if(!confirm("Очистить историю? Память повторов останется."))return;
+
  current().data.history=[];
  persist();
  refresh();
@@ -1446,9 +1678,11 @@ $("clearHistory").onclick=()=>{
 
 $("clearUsed").onclick=()=>{
  if(!confirm("Очистить память повторов? Старые ники могут появиться снова."))return;
+
  current().data.used=[];
  persist();
  refresh();
+
  toast("Память повторов очищена");
 };
 
@@ -1475,14 +1709,42 @@ function decorations(){
  }
 }
 
+let lastDate=today();
+
+function checkDay(){
+ const date=today();
+
+ if(date!==lastDate){
+  lastDate=date;
+
+  accounts.forEach(a=>{
+   if(a.data.daily.date!==date){
+    a.data.daily={date,count:0};
+   }
+  });
+
+  if(guest.data.daily.date!==date){
+   guest.data.daily={date,count:0};
+  }
+
+  persist();
+ }
+
+ updateLimit();
+}
+
+setInterval(checkDay,1000);
+
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden)checkDay();
+});
+
+window.addEventListener("focus",checkDay);
+
 decorations();
 resetWorkspace();
 persist();
 refresh();
-
-if(!accounts.some(a=>a.id===activeId)){
- openAccount();
-}
 
 })();
 </script>
