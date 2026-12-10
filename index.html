@@ -265,7 +265,7 @@ summary{cursor:pointer;color:var(--text)}
 
 <header>
  <div>
-  <div class="logo">Name<span>Lab</span> 2.3</div>
+  <div class="logo">Name<span>Lab</span> 2.4</div>
   <div class="edition">CHRISTMAS EDITION</div>
  </div>
  <button class="account glass" id="accountButton">
@@ -316,7 +316,7 @@ summary{cursor:pointer;color:var(--text)}
 
 <section class="page active" id="page-generator">
  <div class="panel">
-  <h2>✦ Nickname Generator 2.3</h2>
+  <h2>✦ Nickname Generator 2.4</h2>
   <p class="sub">Миллиарды потенциальных сочетаний букв, слогов и тематических слов.</p>
   <div class="grid">
    <div class="field">
@@ -489,7 +489,7 @@ summary{cursor:pointer;color:var(--text)}
  <div class="field"><label for="creatorDuration">Длительность</label><select id="creatorDuration"><option value="15">15 секунд</option><option value="30" selected>30 секунд</option><option value="60">60 секунд</option><option value="180">3 минуты</option><option value="300">5 минут</option></select></div>
  <div class="field"><label for="creatorStyle">Стиль</label><select id="creatorStyle"><option>Информационный</option><option>Юмористический</option><option>Интригующий</option><option>Рекламный</option><option>Сторителлинг</option></select></div>
  </div><div class="actions"><button class="btn gold" id="scriptGenerate">Script Studio</button><button class="btn" id="hookGenerate">Hook Generator</button><button class="btn" id="ideasGenerate">Content Ideas</button><button class="btn" id="montageGenerate">Montage Assistant</button></div>
- <pre id="creatorOutput" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.7"></pre><button class="btn" id="creatorCopy">Копировать результат</button>
+ <div class="notice">Smart Anti-Repeat 2.0 · История последних 300 результатов сохраняется в профиле. Генерация по шаблонам.</div><div class="actions"><button class="btn gold" id="autoGenerate">✦ Auto Creator</button><button class="btn" id="creatorHistoryButton">История контента</button><button class="btn" id="creatorDownload">Скачать TXT</button></div><p id="creatorStatus" aria-live="polite"></p><pre id="creatorOutput" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.7"></pre><button class="btn" id="creatorCopy">Копировать результат</button>
  <div class="notice">Шаблонный генератор, не нейросеть. Дополняй сценарии своими фактами и примерами. Для рекламы указывай рекламный характер материала.</div></div></div></section>
 
 <section class="page" id="page-preview">
@@ -604,7 +604,7 @@ summary{cursor:pointer;color:var(--text)}
 </main>
 
 <footer>
- NameLab 2.3 © 2026 · Christmas Edition ❄
+ NameLab 2.4 © 2026 · Christmas Edition ❄
  <p>Бесплатный онлайн-генератор никнеймов</p>
 </footer>
 </div>
@@ -679,6 +679,7 @@ function today(){
 function normalizeData(d){
  d=d||{};
  return {
+  creatorHistory:Array.isArray(d.creatorHistory)?d.creatorHistory.slice(-300):[],
   favorites:Array.isArray(d.favorites)?d.favorites:[],
   history:Array.isArray(d.history)?d.history:[],
   used:Array.isArray(d.used)?d.used.map(x=>String(x).toLowerCase()):[],
@@ -777,7 +778,7 @@ function setPlan(premium){
  d.premium=premium===true;
 
  if(!d.premium){
-  $("creatorOutput").textContent="";
+  $("creatorOutput").textContent="";$("creatorStatus").textContent="";
   if(Number($("amount").value)>20){
    $("amount").value="20";
   }
@@ -1255,23 +1256,57 @@ function premiumRequired(){
  return true;
 }
 
+const formats=[
+ ["Мини-урок","Покажи последовательность из трёх шагов: [шаги].","Что зритель сможет сделать самостоятельно?"],
+ ["Миф и факт","Назови распространённое утверждение [миф], затем проверь его по источнику [факт].","Как изменилось твоё мнение?"],
+ ["Сравнение","Покажи два варианта [А] и [Б], объясни различия по двум критериям.","Какой вариант подходит тебе?"],
+ ["История","Опиши исходную ситуацию [ситуация], поворот [событие] и результат [итог].","Было ли у тебя что-то похожее?"],
+ ["Вопросы и ответы","Выбери три реальных вопроса аудитории и дай проверенные ответы.","Какой вопрос остался открытым?"],
+ ["Разбор примера","Покажи один реальный пример, выдели детали и объясни их значение.","Какую деталь разобрать подробнее?"],
+ ["Чек-лист","Составь список из трёх критериев и продемонстрируй каждый на примере.","Сохрани список для следующего раза."],
+ ["Эксперимент","Сформулируй вопрос, покажи безопасную проверку и её фактический результат.","Что ещё стоит проверить?"],
+ ["Обзор","Представь объект, покажи его особенности и объясни ограничения.","Что тебе понравилось больше всего?"],
+ ["Ошибки новичков","Назови две реальные ошибки, объясни причины и предложи исправления.","Какая ошибка встречается чаще?"],
+ ["До и после","Покажи исходный пример и итог, объясни реальные изменения.","Какой этап оказался важнее?"],
+ ["Словарь","Выбери три термина и объясни каждый простым языком с примером.","Какой термин объяснить следующим?"],
+ ["Интервью","Подготовь вопросы для собеседника и вставь его реальные ответы.","Что бы ты спросил?"],
+ ["Детальный разбор","Выдели одну необычную деталь, объясни контекст и покажи подтверждение.","Замечал эту деталь раньше?"],
+ ["Плюсы и ограничения","Назови два подтверждённых преимущества и одно ограничение.","Что для тебя важнее?"],
+ ["Ответ на комментарий","Возьми реальный комментарий, уточни вопрос и ответь на него с примером.","Оставь следующий вопрос."]
+];
+const openings=["Разберём тему «{t}» на примере.","Что стоит знать про {t}?","С чего начать изучение темы «{t}»?","Посмотрим на {t} с другой стороны.","Один вопрос про {t}, который стоит обсудить.","Попробуем объяснить {t} простыми словами.","Как разобраться в теме «{t}»?","Вот повод поговорить про {t}.","Представь ситуацию, связанную с темой «{t}».","Давай сравним подходы к теме «{t}».","Что можно узнать о теме «{t}» за минуту?","Разложим {t} по полочкам.","Какие детали важны в теме «{t}»?","Начнём с примера: {t}.","Проверим, что мы знаем про {t}.","Что тебя удивляет в теме «{t}»?"];
+const shots=["крупный план объекта","запись экрана с выделением деталей","общий план и короткий заголовок","сравнение двух кадров","плавное приближение к примеру","карточка с вопросом","демонстрация предмета сверху","схема с подписями","чередование общего и крупного планов","кадр с результатом","анимация ключевого слова","последовательность карточек"];
+function normCreator(x){return x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();}
+function similarity(a,b){const grams=x=>{const w=normCreator(x).split(" ");return new Set(w.map((v,i)=>w.slice(i,i+3).join(" ")));};const A=grams(a),B=grams(b);let n=0;for(const x of A)if(B.has(x))n++;return n/Math.max(1,A.size+B.size-n);}
 function creatorGenerate(kind){
  if(!premiumRequired())return;
- const t=$("creatorTopic").value.trim(); if(!t)return toast("Введи тему ролика");
- if(!useAction(true))return;
- const p=$("creatorPlatform").value,d=Number($("creatorDuration").value),s=$("creatorStyle").value;
- const hooks={"Информационный":[`Что важно знать про ${t}?`,`Разбираемся: ${t} простыми словами.`],"Юмористический":[`Когда решил разобраться в теме «${t}»…`,`Ожидание и реальность: ${t}.`],"Интригующий":[`Что скрывается за темой «${t}»?`,`А что, если взглянуть на ${t} иначе?`],"Рекламный":[`Ищешь решение в теме «${t}»?`,`Кому может пригодиться ${t}?`],"Сторителлинг":[`Вот с чего началась моя история про ${t}.`,`Однажды я решил разобраться: ${t}.`]};
- const h=hooks[s], a=Math.round(d*.15), b=Math.round(d*.8);
- const ideas=[`Разбор: ${t} для новичков`,`Ожидание и реальность — ${t}`,`Три частых вопроса: ${t}`,`Личный опыт: ${t}`,`Сравнение двух подходов к теме «${t}»`,`Мифы и факты: ${t}`,`Мини-урок: ${t}`,`Ответ на комментарий о теме «${t}»`];
- const montage=[`0–${a} сек: крупный план, заголовок и хук.`,`${a}–${b} сек: покажи реальные примеры по теме «${t}», меняй планы по смыслу, добавь субтитры.`,`${b}–${d} сек: итог и призыв к действию.`,p==="YouTube"?"Для обычного длинного видео подойдёт 16:9.":"Для коротких вертикальных роликов подойдёт 9:16.","Проверь громкость речи и права на музыку."];
- const end=rand(["Как думаешь? Напиши в комментариях.","Сохрани, если пригодится.","Какую тему разобрать следующей?"]);
- let out="";
- if(kind==="hooks")out="HOOK GENERATOR\n\n"+h.concat([`Начнём с простого вопроса: ${t}.`,`Что бы ты хотел узнать про ${t}?`,`Проверим на примере: ${t}.`]).map((x,i)=>`${i+1}. ${x}`).join("\n");
- if(kind==="ideas"){const pool=ideas.slice(), chosen=[];while(chosen.length<6)chosen.push(pool.splice(integer(0,pool.length-1),1)[0]);out="CONTENT IDEAS\n\n"+chosen.map((x,i)=>`${i+1}. ${x}`).join("\n");}
- if(kind==="montage")out="MONTAGE ASSISTANT\n"+p+" · "+d+" сек\n\n"+montage.join("\n\n");
- if(kind==="script")out=`SCRIPT STUDIO\n${p} · ${d} сек · ${s}\n\nНазвание: ${rand(ideas)}\n\n0–${a} сек — начало\n${rand(h)}\n\n${a}–${b} сек — основная часть\nСегодня разберём тему «${t}». Начнём с самого важного: [вставь проверенный факт]. А теперь покажу пример: [добавь собственный пример]. ${d>=60?"Сравним два подхода: [объясни различия и покажи результат].":""} ${d>=180?"Далее разберём причины, типичные вопросы и практические примеры: [добавь материал для каждого раздела].":""}\n\n${b}–${d} сек — финал\nПодведём итог: [главная мысль]. ${end}\n\nОписание: Разбираем ${t}.\nХештеги: #${t.replace(/[^\p{L}\p{N}]/gu,"")} #контент #видео\n\nМонтаж:\n${montage.join("\n")}`;
- $("creatorOutput").textContent=out;
+ const t=$("creatorTopic").value.trim();if(!t)return toast("Введи тему ролика");
+ const p=$("creatorPlatform").value,d=Number($("creatorDuration").value),style=$("creatorStyle").value;
+ const data=current().data, history=data.creatorHistory, key=normCreator(t), recent=history.filter(x=>x.topic===key&&x.kind===kind);
+ const used=new Set(recent.flatMap(x=>x.parts||[]));
+ const pool=kind==="hooks"?openings:kind==="montage"?shots:formats;
+ const available=pool.map((_,i)=>i).filter(i=>!used.has(i));
+ const count=kind==="hooks"||kind==="ideas"?3:1;
+ if(available.length<count){$("creatorStatus").textContent="Новые форматы для этой темы закончились. Попробуй другую тему.";return;}
+ for(let attempt=0;attempt<80;attempt++){
+  const choices=available.slice(),ids=[];while(ids.length<count)ids.push(choices.splice(integer(0,choices.length-1),1)[0]);
+  const f=formats[ids[0]%formats.length], a=Math.round(d*.15), b=Math.round(d*.8), hook=rand(openings).replaceAll("{t}",t);
+  const montage=`0–${a} сек: ${kind==="montage"?shots[ids[0]]:rand(shots)}.\n${a}–${b} сек: ${rand(shots)}; добавь проверенные примеры и читаемые субтитры.\n${b}–${d} сек: ${rand(shots)}; итог.\nПроверь звук и права на материалы.`;
+  let out="";
+  if(kind==="hooks")out=ids.map(i=>openings[i].replaceAll("{t}",t)).join("\n\n");
+  else if(kind==="ideas")out=ids.map(i=>formats[i][0]+": "+t+" — "+formats[i][1]).join("\n\n");
+  else if(kind==="montage")out=montage;
+  else out=`${f[0]}: ${t}\n${p} · ${d} сек · ${style}\n\n0–${a} сек — ${hook}\n\n${a}–${b} сек — ${f[1]} ${d>=60?"Добавь подробности и подтверждения.":""}\n\n${b}–${d} сек — [главный вывод]. ${f[2]}\n\nОписание: ${f[0]} — ${t}.\nХештеги: #${t.replace(/[^\p{L}\p{N}]/gu,"")} #видео\n\nМонтаж:\n${montage}`;
+  if(history.some(x=>normCreator(x.text)===normCreator(out))||recent.some(x=>similarity(x.text,out)>.78))continue;
+  if(!useAction(true))return;
+  history.push({topic:key,kind,parts:ids,text:out});data.creatorHistory=history.slice(-300);persist();
+  $("creatorOutput").textContent=out;$("creatorStatus").textContent="Новый вариант · Smart Anti-Repeat";return;
+ }
+ $("creatorStatus").textContent="Не удалось найти достаточно отличающийся вариант. Измени тему.";
 }
+$("autoGenerate").onclick=()=>creatorGenerate("auto");
+$("creatorHistoryButton").onclick=()=>{if(premiumRequired()){$("creatorOutput").textContent=current().data.creatorHistory.slice().reverse().map(x=>x.text).join("\n\n────────\n\n")||"История пока пуста";}};
+$("creatorDownload").onclick=()=>{if(!premiumRequired()||!$("creatorOutput").textContent)return;const u=URL.createObjectURL(new Blob([$("creatorOutput").textContent],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="namelab-content.txt";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
 $("creatorUpgrade").onclick=()=>showPage("premium");
 [["scriptGenerate","script"],["hookGenerate","hooks"],["ideasGenerate","ideas"],["montageGenerate","montage"]].forEach(([id,kind])=>$(id).onclick=()=>creatorGenerate(kind));
 $("creatorCopy").onclick=()=>{if(premiumRequired()&&$("creatorOutput").textContent)copyText($("creatorOutput").textContent);};
@@ -1345,7 +1380,7 @@ document.querySelectorAll("[data-page]").forEach(b=>{
 function resetWorkspace(){
 
  mainResults=[];
- $("creatorOutput").textContent="";
+ $("creatorOutput").textContent="";$("creatorStatus").textContent="";
 
  [
   "mainResults","personalResults","dnaResults","brandResults",
