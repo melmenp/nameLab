@@ -4,12 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NameLab — Christmas Edition</title>
+<title>NameLab Christmas Edition</title>
 <style>
 :root{
- --gold:#ffda91;--green:#164b3c;--text:#fff8ec;
- --muted:#c5d2ce;--glass:rgba(12,35,29,.78);
- --border:rgba(255,221,158,.24);--accent:#ffda91;
+ --gold:#ffda91;--text:#fff8ec;--muted:#c5d2ce;
+ --glass:rgba(12,35,29,.8);--border:rgba(255,221,158,.25);
 }
 *{box-sizing:border-box}
 body{
@@ -46,10 +45,7 @@ main{max-width:1150px;margin:auto;padding:10px 20px 50px}
  animation:snowfall 12s linear infinite;
 }
 @keyframes snowfall{to{background-position:0 250px}}
-.garland{
- text-align:center;letter-spacing:13px;font-size:21px;
- padding:8px 0;color:#ffdc91;filter:drop-shadow(0 0 8px #f7ce75);
-}
+.garland{text-align:center;letter-spacing:13px;font-size:21px;padding:8px 0;color:#ffdc91;filter:drop-shadow(0 0 8px #f7ce75)}
 .hero{
  min-height:235px;border-radius:26px;overflow:hidden;
  position:relative;display:grid;place-items:center;text-align:center;
@@ -116,8 +112,11 @@ button.small{padding:7px 10px;font-size:12px}
 .swatch{width:35px;height:35px;border-radius:50%;padding:0;border:2px solid #ffffff66}
 .score{font-size:38px;font-weight:900;color:var(--gold)}
 .historyLine{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
-
-/* Telegram profile preview */
+.resultBox{
+ margin-top:14px;padding:14px;border:1px solid var(--border);
+ border-radius:13px;background:#061b1699;line-height:1.6;
+}
+.resultBox a{color:var(--gold);overflow-wrap:anywhere}
 .tgPreview{
  max-width:390px;margin:0 auto;border-radius:25px;overflow:hidden;
  background:#080808;border:1px solid #ffffff20;
@@ -125,51 +124,32 @@ button.small{padding:7px 10px;font-size:12px}
 }
 .tgTop{
  min-height:270px;padding:23px 17px 18px;text-align:center;
- background:
- radial-gradient(ellipse at 50% 35%,#8798a8,#465969 65%,#354552);
+ background:radial-gradient(ellipse at 50% 35%,#8798a8,#465969 65%,#354552);
  position:relative;
 }
 .tgCoverDecor{font-size:12px;opacity:.18;position:absolute;inset:12px;line-height:2.7;overflow:hidden;word-spacing:15px}
 .tgAvatar{
  position:relative;margin:12px auto 15px;width:96px;height:96px;
- border-radius:50%;display:grid;place-items:center;
- font-size:38px;font-weight:900;color:#fff;
- background:linear-gradient(135deg,#b9d8e6,#466c86);
+ border-radius:50%;display:grid;place-items:center;font-size:38px;
+ font-weight:900;color:#fff;background:linear-gradient(135deg,#b9d8e6,#466c86);
  border:3px solid #ffffff88;
 }
 .tgName{font-size:27px;font-weight:700;position:relative;overflow-wrap:anywhere}
 .tgStatus{font-size:15px;color:#d4e4ef;margin-top:8px;position:relative}
-.tgMusic{
- background:#42515d;padding:11px;text-align:center;
- font-size:13px;color:#f5f7fa;border-top:1px solid #ffffff20;
-}
+.tgMusic{background:#42515d;padding:11px;text-align:center;font-size:13px;color:#f5f7fa;border-top:1px solid #ffffff20}
 .tgInfo{margin:16px;background:#1d1d1f;border-radius:22px;padding:18px}
 .tgInfoRow{padding:11px 0;border-bottom:1px solid #343436}
 .tgInfoRow:last-child{border:0}
 .tgLabel{font-size:12px;color:#aaa;margin-bottom:5px}
 .tgValue{font-size:16px;overflow-wrap:anywhere}
 .tgPurple{color:#a48bd9}
-.tgTabs{
- margin:16px auto;width:82%;padding:5px;
- border-radius:30px;background:#272729;
- display:flex;gap:4px;
-}
-.tgTab{
- flex:1;text-align:center;padding:10px 4px;border-radius:24px;
- font-size:13px;background:transparent;border:0;color:white;
-}
+.tgTabs{margin:16px auto;width:82%;padding:5px;border-radius:30px;background:#272729;display:flex;gap:4px}
+.tgTab{flex:1;text-align:center;padding:10px 4px;border-radius:24px;font-size:13px;background:transparent;border:0;color:white}
 .tgTab.active{background:#101012}
 .tgStories{display:flex;justify-content:center;gap:24px;padding:12px 10px 23px;text-align:center;font-size:12px;color:#ddd}
-.tgStoryIcon{
- width:58px;height:58px;border-radius:50%;border:2px solid #b6a0e9;
- display:grid;place-items:center;font-size:24px;margin:0 auto 7px;
- background:#292631;
-}
+.tgStoryIcon{width:58px;height:58px;border-radius:50%;border:2px solid #b6a0e9;display:grid;place-items:center;font-size:24px;margin:0 auto 7px;background:#292631}
 .tgEmpty{text-align:center;padding:15px 10px 25px;color:#aaa;font-size:14px}
-.tgPreview input{background:#28282b;border-color:#444}
 .previewControls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:15px}
-.previewName{margin-top:15px}
-footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 @media(max-width:650px){
  .grid,.previewControls{grid-template-columns:1fr}
  .panel{padding:16px}
@@ -177,6 +157,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
  .heroGift{font-size:32px;left:2%}
  header{padding:17px}
 }
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
@@ -220,8 +201,6 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
      <option value="luxury">Luxury</option>
      <option value="gaming">Gaming</option>
      <option value="aesthetic">Aesthetic</option>
-     <option value="cyber">Cyber</option>
-     <option value="dark">Dark</option>
      <option value="tech">Tech</option>
      <option value="christmas">🎄 Christmas</option>
     </select>
@@ -265,6 +244,19 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
  </section>
 
  <section class="panel">
+  <h2>🔎 Проверка username Telegram</h2>
+  <p class="muted">Проверим правильность формата и откроем страницу username в Telegram. Это не автоматическое подтверждение свободного имени.</p>
+  <div class="field">
+   <label for="usernameCheck">Username для проверки</label>
+   <input id="usernameCheck" placeholder="Например: my_new_name">
+  </div>
+  <div class="actions">
+   <button class="primary" id="checkUsername">Проверить формат</button>
+  </div>
+  <div class="resultBox" id="usernameResult">Введи username, чтобы проверить его формат.</div>
+ </section>
+
+ <section class="panel">
   <h2>🎨 Цвет и оформление</h2>
   <div class="grid">
    <div class="field">
@@ -293,46 +285,17 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 
  <section class="panel">
   <h2>📱 Превью профиля Telegram</h2>
-  <p class="muted">Макет обычного профиля Telegram. Заполни поля своими демонстрационными данными — твой настоящий профиль не используется.</p>
+  <p class="muted">Демонстрационный профиль без твоих личных данных.</p>
   <div class="previewControls">
-   <div class="field">
-    <label for="profileName">Имя профиля</label>
-    <input id="profileName" value="Your Name">
-   </div>
-   <div class="field">
-    <label for="profileEmoji">Эмодзи рядом с именем</label>
-    <input id="profileEmoji" value="❄️">
-   </div>
-   <div class="field">
-    <label for="profileUsername">Username</label>
-    <input id="profileUsername" value="@username">
-   </div>
-   <div class="field">
-    <label for="profileStatus">Статус</label>
-    <select id="profileStatus">
-     <option>в сети</option>
-     <option>был(а) недавно</option>
-     <option>не в сети</option>
-    </select>
-   </div>
-   <div class="field">
-    <label for="profileAbout">О себе</label>
-    <input id="profileAbout" value="Создаю свою историю ✨">
-   </div>
-   <div class="field">
-    <label for="profileMusic">Музыка профиля</label>
-    <input id="profileMusic" value="♫ Christmas vibes">
-   </div>
-   <div class="field">
-    <label for="profileAvatar">Буква аватара</label>
-    <input id="profileAvatar" value="N" maxlength="2">
-   </div>
-   <div class="field">
-    <label for="profileColor">Цвет аватара</label>
-    <input type="color" id="profileColor" value="#668ba5">
-   </div>
+   <div class="field"><label for="profileName">Имя профиля</label><input id="profileName" value="Your Name"></div>
+   <div class="field"><label for="profileEmoji">Эмодзи рядом с именем</label><input id="profileEmoji" value="❄️"></div>
+   <div class="field"><label for="profileUsername">Username</label><input id="profileUsername" value="@username"></div>
+   <div class="field"><label for="profileStatus">Статус</label><select id="profileStatus"><option>в сети</option><option>был(а) недавно</option><option>не в сети</option></select></div>
+   <div class="field"><label for="profileAbout">О себе</label><input id="profileAbout" value="Создаю свою историю ✨"></div>
+   <div class="field"><label for="profileMusic">Музыка профиля</label><input id="profileMusic" value="♫ Christmas vibes"></div>
+   <div class="field"><label for="profileAvatar">Буква аватара</label><input id="profileAvatar" value="N" maxlength="2"></div>
+   <div class="field"><label for="profileColor">Цвет аватара</label><input type="color" id="profileColor" value="#668ba5"></div>
   </div>
-
   <div class="tgPreview">
    <div class="tgTop">
     <div class="tgCoverDecor">❄ ❄ ✨ ❄ ✨ ❄ ❄ ✨ ❄ ❄ ✨ ❄ ❄ ❄</div>
@@ -368,7 +331,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
  </section>
 
  <section class="panel">
-  <h2>🧠 AI Nick Analyzer</h2>
+  <h2>🧠 Nick Analyzer</h2>
   <div class="field">
    <label for="analyzeInput">Введи ник</label>
    <input id="analyzeInput" placeholder="Например: FrostNova">
@@ -393,42 +356,52 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-let generated=[],sound=true,audio=null;
+let generated=[];
 
 const dictionaries={
- minimal:{a:["nox","vex","luma","navi","aero","mira","zen","kairo","nora","elio","sora","vanta","luno","riven","kira","zuno","mavi","reno","niva","kova","sena","arvo","taro","viro","lexa","melo","zori","nexo","aura","vilo","nemi","runo"],b:["x","io","ly","on","ix","a","en","ex","is","o","ar","el","in","or","um","yx","va","ro","eo","yn","ix","us","ra","el"]},
- luxury:{a:["royal","velour","monarch","prestige","ivory","diamond","majesty","silk","noble","regal","imperial","golden","velvet","crown","sapphire","crystal","platinum","elegance","fortune","legacy","glory","grand","elite","opulent","sovereign","royce","celeste","luxe","aurum","noble"],b:["club","gold","prime","elite","lux","one","roy","house","style","line","world","collection","society","empire","studio","select","label","edition","design","royale"]},
- gaming:{a:["shadow","blaze","phantom","reaper","strike","hunter","venom","raven","fury","storm","sniper","dragon","viper","legend","warrior","savage","frost","thunder","ghost","crimson","wolf","knight","inferno","falcon","titan","rogue","havoc","scorpion","predator","demon","ninja","ranger","valor","bullet","chaos","slayer","glacier","saber","comet"],b:["X","FPS","GG","YT","OP","EXE","Killer","Pro","Zero","V2","Rush","God","Play","Max","Elite","One","Core","Force","King","Lord","Prime","Win","Ace","Zone"]},
- aesthetic:{a:["moon","cloud","dream","velvet","bloom","aurora","mist","lilac","star","serenity","lavender","sunset","daisy","petal","honey","angel","melody","winter","sugar","vanilla","pearl","fairy","cosmic","willow","silence","rose","snow","lunar","soft","glimmer"],b:["wave","sky","dream","glow","moon","bloom","diary","light","kiss","cloud","dust","fall","core","aura","love","star","room","blue","land","shine"]},
- cyber:{a:["cyber","neon","glitch","zero","pixel","matrix","byte","syntax","quantum","void","digital","system","hacker","vector","signal","protocol","crypto","virtual","binary","nexus","circuit","chrome","kernel","static","echo","terminal","cipher","data","hyper","nova"],b:["exe","404","X","byte","core","net","OS","AI","sys","tech","lab","bot","code","unit","node","link","zone","flux","protocol"]},
- dark:{a:["abyss","noctis","raven","obsidian","shade","night","crypt","onyx","grim","eclipse","phantom","sinister","void","midnight","specter","shadow","darkness","venom","dread","haunt","omen","black","reaper","gloom","fallen","sin","curse","wraith","hollow","grave"],b:["void","zero","fall","born","soul","shade","night","lord","dark","ness","one","core","X","shadow","mist","moon","curse","end","less"]},
- tech:{a:["nexus","vertex","logic","core","quantum","system","data","neural","protocol","vector","algorithm","binary","digital","robotic","cyber","fusion","engine","kernel","cloud","network","signal","matrix","pixel","module","tensor","syntax","atomic","neuron","circuit","server"],b:["lab","tech","AI","dev","OS","code","systems","logic","node","cloud","base","link","unit","core","net","flow","ware","stack","engine"]},
- christmas:{a:["frost","snow","noel","winter","holly","mistle","santa","north","polar","ice","crystal","jingle","star","sleigh","candy","ginger","elf","snowy","aurora","ever","glacier","flake","silent","merry","twinkle","rudolph","bells","cozy","blizzard","sparkle","cocoa","misty"],b:["snow","flake","glow","bell","star","night","wish","winter","magic","gift","dream","frost","light","spark","joy","kiss","nova","moon","time","land","wonder","shine","spirit","season","cookie","tree","ice","chill","mist"," Noel"]}
+minimal:{
+a:["nox","vex","luma","navi","aero","mira","zen","kairo","nora","elio","sora","vanta","luno","riven","kira","zuno","mavi","reno","niva","kova","sena","arvo","taro","viro","lexa","melo","zori","nexo","aura","vilo","nemi","runo","lira","zena","kori","nilo","vexa","moro","savi","raya","lumi","naro","zavi","kelo","mirae","tavi","reno","nexa","suno","vani","kirae","lovo","zelo","mira","navi","rilo","sorae","kavi","lena","zuno","timo","viro","nela","ravi","kano","luno","mira","zora","nori","seno"],
+b:["x","io","ly","on","ix","a","en","ex","is","o","ar","el","in","or","um","yx","va","ro","eo","yn","us","ra","el","ix","en","or","on","is","eo","ly","ax","ir","un","os","ai","er","um","ox","an","ez"]
+},
+luxury:{
+a:["royal","velour","monarch","prestige","ivory","diamond","majesty","silk","noble","regal","imperial","golden","velvet","crown","sapphire","crystal","platinum","elegance","fortune","legacy","glory","grand","elite","opulent","sovereign","royce","celeste","luxe","aurum","noble","regent","prince","empress","royale","cashmere","marble","gilded","heritage","fortune","estate","magnate","aristo","silken","divine","luminous","pearl","monarch","regalia","palace","duchess","nobility","treasure","vintage","majestic","luxora","golden","opulence","crown","diamond","imperial","velvet","satin","scepter","royalty","grandeur","dynasty","select","premier","riches","glamour"],
+b:["club","gold","prime","elite","lux","one","roy","house","style","line","world","collection","society","empire","studio","select","label","edition","design","royale","gallery","lounge","brand","class","estate","legacy","prestige","mode","atelier","group","capital","reserve","exclusive","signature","paris","luxe","royal","premium","collection","avenue"]
+},
+gaming:{
+a:["shadow","blaze","phantom","reaper","strike","hunter","venom","raven","fury","storm","sniper","dragon","viper","legend","warrior","savage","frost","thunder","ghost","crimson","wolf","knight","inferno","falcon","titan","rogue","havoc","scorpion","predator","demon","ninja","ranger","valor","bullet","chaos","slayer","glacier","saber","comet","crusher","warlock","berserk","ripper","flame","cobra","eagle","snare","crusher","rapid","vortex","savage","rival","strike","revolt","killer","ranger","blizzard","recon","tornado","rusher","outlaw","vengeance","hunter","wolf","tactical","surge","impact","havoc","arsenal","striker","falcon","rebel","raider"],
+b:["X","FPS","GG","YT","OP","EXE","Killer","Pro","Zero","V2","Rush","God","Play","Max","Elite","One","Core","Force","King","Lord","Prime","Win","Ace","Zone","Mode","Squad","Aim","Shot","Clutch","MVP","Boss","Strike","Power","Rage","Skill","Legend","Team","Fire","Storm","Live"]
+},
+aesthetic:{
+a:["moon","cloud","dream","velvet","bloom","aurora","mist","lilac","star","serenity","lavender","sunset","daisy","petal","honey","angel","melody","winter","sugar","vanilla","pearl","fairy","cosmic","willow","silence","rose","snow","lunar","soft","glimmer","violet","marble","ocean","summer","rain","starlight","flora","blush","amber","mellow","sakura","iris","cloudy","sunny","celestial","dawn","dusk","eden","velvet","ribbon","swan","cherry","cotton","breeze","meadow","golden","serene","opal","lily","muse","harmony","whisper","dove","petals","soul","dreamy","glow","misty","fairytale","peony"],
+b:["wave","sky","dream","glow","moon","bloom","diary","light","cloud","dust","fall","core","aura","star","room","blue","land","shine","garden","heart","days","world","rose","dawn","dusk","mood","magic","kiss","angel","soul","rain","mist","haze","poem","story","vibe","field","soft","wonder","light"]
+},
+tech:{
+a:["nexus","vertex","logic","core","quantum","system","data","neural","protocol","vector","algorithm","binary","digital","robotic","cyber","fusion","engine","kernel","cloud","network","signal","matrix","pixel","module","tensor","syntax","atomic","neuron","circuit","server","quantix","bitwise","compile","runtime","source","decode","encode","virtual","mainframe","micro","nano","ultra","techno","compute","ether","node","stream","cache","stack","memory","module","interface","processor","machine","robot","digital","logic","quantum","array","script","syntax","kernel","daemon","console","terminal","socket","bridge","neural","vector","system","binary"],
+b:["lab","tech","AI","dev","OS","code","systems","logic","node","cloud","base","link","unit","core","net","flow","ware","stack","engine","works","hub","data","byte","bit","matrix","source","script","logic","server","module","tech","group","studio","network","world","space","systems","factory","design","logic"]
+},
+christmas:{
+a:["frost","snow","noel","winter","holly","mistle","santa","north","polar","ice","crystal","jingle","star","sleigh","candy","ginger","elf","snowy","aurora","ever","glacier","flake","silent","merry","twinkle","rudolph","bells","cozy","blizzard","sparkle","cocoa","misty","snowfall","evergreen","pine","tinsel","ornament","reindeer","frosty","yuletide","cheer","wonder","festive","sugar","cookie","candle","midnight","comet","icicle","snowflake","winterly","holly","mistletoe","sleigh","sugarplum","starry","noelle","glimmer","northstar","solstice","fireplace","carol","gingerbread","cranberry","cinnamon","sweater","marshmallow","snowglobe","everfrost","iceberg","polar","starlit"],
+b:["snow","flake","glow","bell","star","night","wish","winter","magic","gift","dream","frost","light","spark","joy","kiss","nova","moon","time","land","wonder","shine","spirit","season","cookie","tree","ice","chill","mist","wonder","sleigh","candy","bloom","glitter","sparkle","holiday","wonder","angel","dream","wish"]
+}
 };
-const allianceA=["Frost","Nova","Shadow","Storm","Eclipse","Vortex","Titan","Phantom","Blaze","Arctic","Raven","Nexus","Orbit","Echo","Aurora","Night","Solar","Crimson","Iron","Silver","Royal","Winter","Ghost","Thunder","Crystal","Neon","Alpha","Omega","Dark","Cyber","Polar","Wild"];
-const allianceB=["Alliance","Squad","Order","Legion","Union","Wolves","Empire","Guard","Team","Core","Force","Clan","Division","Brotherhood","Collective","Rebels","Dominion","Knights","Elite","Syndicate","Nation","Storm","Protocol","Crew"];
+
+const allianceA=["Frost","Nova","Shadow","Storm","Eclipse","Vortex","Titan","Phantom","Blaze","Arctic","Raven","Nexus","Orbit","Echo","Aurora","Night","Solar","Crimson","Iron","Silver","Royal","Winter","Ghost","Thunder","Crystal","Neon","Alpha","Omega","Dark","Cyber","Polar","Wild","Glacier","Frostbite","Tempest","Comet","Inferno","Mystic","Legend","Stellar","Venom","Cosmic","Blizzard","Onyx","Phoenix","Sapphire","Golden","Lunar","Astral","Evergreen"];
+const allianceB=["Alliance","Squad","Order","Legion","Union","Wolves","Empire","Guard","Team","Core","Force","Clan","Division","Brotherhood","Collective","Rebels","Dominion","Knights","Elite","Syndicate","Nation","Storm","Protocol","Crew","Guild","Circle","Frontier","Battalion","Society","Council","Rangers","Warriors","Fellowship","Network","Command","Republic","Legends","Regiment","Academy","Unit"];
+
 const random=a=>a[Math.floor(Math.random()*a.length)];
 const clean=s=>s.replace(/[^a-zA-Z0-9]/g,"").slice(0,24);
 
 function updateDatabase(){
  const d=$("category").value==="alliance"?{a:allianceA,b:allianceB}:dictionaries[$("style").value];
- $("databaseCount").textContent="Слов в словаре: "+d.a.length+" · Комбинаций: "+(d.a.length*d.b.length).toLocaleString("ru-RU");
-}
-function clickSound(){
- if(!sound)return;
- try{
-  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-  audio=audio||new AC();if(audio.state==="suspended")audio.resume();
-  const o=audio.createOscillator(),g=audio.createGain();
-  o.frequency.value=650;g.gain.value=.045;
-  o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.09);
- }catch(e){}
+ $("databaseCount").textContent="Основных слов: "+d.a.length+" · Окончаний: "+d.b.length+" · Комбинаций: "+(d.a.length*d.b.length).toLocaleString("ru-RU");
 }
 function makeNick(){
  let nick;
  if($("category").value==="alliance")nick=random(allianceA)+random(allianceB);
  else{
-  const d=dictionaries[$("style").value],base=clean($("custom").value.trim())||random(d.a),end=random(d.b);
+  const d=dictionaries[$("style").value];
+  const base=clean($("custom").value.trim())||random(d.a);
+  const end=random(d.b);
   nick=Math.random()<.5?base+end:end+base;
  }
  if($("underscores").checked&&Math.random()<.4)nick=nick.slice(0,-2)+"_"+nick.slice(-2);
@@ -440,11 +413,12 @@ function lengthOK(n){
  return f==="any"||(f==="short"&&len>=3&&len<=7)||(f==="medium"&&len>=8&&len<=12)||(f==="long"&&len>=13);
 }
 function generate(){
- clickSound();const amount=Number($("amount").value),pool=new Set();let tries=0;
- while(pool.size<amount&&tries<amount*150){const n=makeNick();if(lengthOK(n))pool.add(n);tries++;}
+ const amount=Number($("amount").value),pool=new Set();let tries=0;
+ while(pool.size<amount&&tries<amount*200){
+  const n=makeNick();if(lengthOK(n))pool.add(n);tries++;
+ }
  generated=[...pool];renderResults();saveHistory();
  $("countInfo").textContent="Сгенерировано: "+generated.length+" из "+amount+".";
- if(generated.length){$("previewInput")?.value;}
 }
 function renderResults(){
  const box=$("results");box.replaceChildren();
@@ -455,7 +429,7 @@ function renderResults(){
   const tools=document.createElement("div");tools.className="tools";
   const copy=document.createElement("button");copy.className="small";copy.textContent="📋";copy.onclick=()=>copyText(n);
   const fav=document.createElement("button");fav.className="small";fav.textContent="⭐";fav.onclick=()=>addFavorite(n);
-  const preview=document.createElement("button");preview.className="small";preview.textContent="👁";preview.onclick=()=>{ $("profileName").value=n;updatePreview();$("tgPreview").scrollIntoView({behavior:"smooth"});};
+  const preview=document.createElement("button");preview.className="small";preview.textContent="👁";preview.onclick=()=>{$("profileName").value=n;updatePreview();$("tgName").scrollIntoView({behavior:"smooth"});};
   tools.append(copy,fav,preview);card.append(name,tools);box.append(card);
  });
 }
@@ -513,6 +487,26 @@ function renderHistory(){
   row.append(label,copy);box.append(row);
  });
 }
+function checkUsername(){
+ const raw=$("usernameCheck").value.trim();
+ const username=raw.replace(/^@/,"");
+ const box=$("usernameResult");
+ if(!/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(username)){
+  box.textContent="❌ Неверный формат. Username должен содержать 5–32 символа, начинаться с буквы и состоять из латинских букв, цифр или подчёркивания.";
+  return;
+ }
+ box.replaceChildren();
+ const message=document.createElement("p");
+ message.textContent="✅ Формат username корректный. Но это ещё не означает, что имя свободно.";
+ const link=document.createElement("a");
+ link.href="https://t.me/"+encodeURIComponent(username);
+ link.target="_blank";link.rel="noopener noreferrer";
+ link.textContent="Открыть t.me/"+username+" в Telegram";
+ const note=document.createElement("p");
+ note.className="muted";
+ note.textContent="Если Telegram показывает существующий публичный профиль, имя уже используется. Если страница не открывается, это само по себе не доказывает, что имя свободно.";
+ box.append(message,link,note);
+}
 $("generate").onclick=generate;
 $("random").onclick=randomFilters;
 $("copyAll").onclick=()=>generated.length&&copyText(generated.join("\n"));
@@ -532,7 +526,6 @@ $("background").onchange=()=>{
  $("themeBtn").textContent=dark?"🌙 Glass Dark":"🎄 Christmas";
 };
 document.querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>{$("nickColor").value=b.dataset.color;});
-$("soundBtn")?.addEventListener("click",()=>sound=!sound);
 $("analyze").onclick=()=>{
  const n=$("analyzeInput").value.trim(),box=$("analysis");
  if(!n){box.textContent="Сначала введи ник.";return;}
@@ -548,6 +541,8 @@ $("analyze").onclick=()=>{
  const note=document.createElement("p");note.className="muted";note.textContent="Оценка рассчитана локальным алгоритмом, а не настоящим ИИ. Доступность ника не проверяется.";
  box.append(number,details,note);
 };
+$("checkUsername").onclick=checkUsername;
+$("usernameCheck").addEventListener("keydown",e=>{if(e.key==="Enter")checkUsername();});
 $("clearHistory").onclick=()=>{localStorage.removeItem("namelab_history");renderHistory();};
 ["profileName","profileEmoji","profileUsername","profileStatus","profileAbout","profileMusic","profileAvatar","profileColor"].forEach(id=>$(id).addEventListener("input",updatePreview));
 $("previewLatest").onclick=()=>{if(generated.length){$("profileName").value=generated[0];updatePreview();}};
