@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NameLab — Nickname Generator</title>
+<title>NameLab — Ultimate Nick Generator</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -52,6 +52,9 @@ footer{text-align:center;color:#a9b9b1;font-size:12px;margin:28px 0}
 .checkline{display:flex;align-items:center;gap:9px;color:#c6d4cc;font-size:13px;margin-top:14px}
 .checkline input{width:auto}
 .rangevalue{color:#eacb83;font-weight:bold}
+.limitbar{height:8px;background:#ffffff19;border-radius:20px;overflow:hidden;margin-top:12px}
+.limitfill{height:100%;width:0;background:linear-gradient(90deg,#77d6ae,#eacb83);transition:.3s}
+.feature-tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#eacb831b;color:#eacb83;font-size:11px;margin-bottom:12px}
 @media(max-width:600px){.controls,.result-list{grid-template-columns:1fr}.logo{font-size:31px}.panel{padding:16px}}
 </style>
 </head>
@@ -63,6 +66,7 @@ footer{text-align:center;color:#a9b9b1;font-size:12px;margin:28px 0}
 </header>
 
 <div class="container">
+
  <div class="tabs">
   <button class="active" id="freeTab" onclick="switchMode('free')">FREE</button>
   <button id="premiumTab" onclick="switchMode('premium')">✦ PREMIUM</button>
@@ -70,12 +74,15 @@ footer{text-align:center;color:#a9b9b1;font-size:12px;margin:28px 0}
 
  <div class="glass panel">
   <div class="stat"><span>Текущий режим</span><b id="modeName">FREE</b></div>
-  <div class="stat"><span>Использовано сегодня</span><b id="dailyCount">0 / 20</b></div>
-  <div class="stat"><span>Генератор</span><b>Random DNA Engine</b></div>
+  <div class="stat"><span>Использовано функций сегодня</span><b id="dailyCount">0 / 100</b></div>
+  <div class="stat"><span>Осталось использований</span><b id="remainingCount">100</b></div>
+  <div class="limitbar"><div class="limitfill" id="limitFill"></div></div>
+  <div class="small" style="margin-top:10px">Общий лимит действует на все инструменты FREE.</div>
  </div>
 
  <div class="subtabs" id="freeTabs">
   <button class="active" onclick="showPage('generator','freeTabs',this)">Генератор</button>
+  <button onclick="showPage('personal','freeTabs',this)">Personal Nick</button>
   <button onclick="showPage('dna','freeTabs',this)">Nick DNA</button>
   <button onclick="showPage('analyzer','freeTabs',this)">Анализатор</button>
   <button onclick="showPage('favorites','freeTabs',this)">Избранное</button>
@@ -84,6 +91,7 @@ footer{text-align:center;color:#a9b9b1;font-size:12px;margin:28px 0}
 
  <div class="subtabs hidden" id="premiumTabs">
   <button class="active" onclick="showPage('generator','premiumTabs',this)">PRO Generator</button>
+  <button onclick="showPage('personal','premiumTabs',this)">Personal Nick</button>
   <button onclick="showPage('dna','premiumTabs',this)">Nick DNA</button>
   <button onclick="showPage('analyzer','premiumTabs',this)">Analyzer PRO</button>
   <button onclick="showPage('brand','premiumTabs',this)">Brand Maker</button>
@@ -114,7 +122,7 @@ footer{text-align:center;color:#a9b9b1;font-size:12px;margin:28px 0}
     <select id="amount">
      <option value="5">5 ников</option>
      <option value="10" selected>10 ников</option>
-     <option value="20">20 ников</option>
+     <option value="20">20 ников (Premium)</option>
      <option value="50">50 ников (Premium)</option>
     </select>
    </div>
@@ -125,30 +133,26 @@ footer{text-align:center;color:#a9b9b1;font-size:12px;margin:28px 0}
 
   <label>Стиль генерации</label>
   <select id="style">
-   <option value="mixed">Смешанный — разные стили</option>
+   <option value="mixed">Смешанный</option>
    <option value="letters">Random Letters — как melmenp</option>
    <option value="soft">Мягкое звучание</option>
    <option value="sharp">Резкое звучание</option>
    <option value="word">Слова и сочетания</option>
   </select>
 
-  <label>Длина ника: <span class="rangevalue" id="lengthValue">7–9 символов</span></label>
-  <div class="controls">
-   <div>
-    <select id="length">
-     <option value="short">Короткие: 5–7</option>
-     <option value="medium" selected>Средние: 7–9</option>
-     <option value="long">Длинные: 10–13</option>
-     <option value="any">Любая длина: 5–13</option>
-    </select>
-   </div>
-   <div>
-    <select id="letterCase">
-     <option value="lower">Только маленькие буквы</option>
-     <option value="mixed">Первая буква заглавная</option>
-    </select>
-   </div>
-  </div>
+  <label>Длина ника</label>
+  <select id="length">
+   <option value="short">Короткие: 5–7</option>
+   <option value="medium" selected>Средние: 7–9</option>
+   <option value="long">Длинные: 10–13</option>
+   <option value="any">Любая: 5–13</option>
+  </select>
+
+  <label>Регистр</label>
+  <select id="letterCase">
+   <option value="lower">Только маленькие буквы</option>
+   <option value="mixed">Первая буква заглавная</option>
+  </select>
 
   <label class="checkline">
    <input type="checkbox" id="avoidRepeats" checked>
@@ -157,39 +161,70 @@ footer{text-align:center;color:#a9b9b1;font-size:12px;margin:28px 0}
 
   <button class="primary action" onclick="generate()">✦ Сгенерировать ники</button>
   <div id="results" class="result-list"><div class="empty">Твои новые никнеймы появятся здесь.</div></div>
-  <div class="notice" id="limitNotice">FREE: до 20 ников в день, максимум 10 за раз.</div>
-  <button onclick="resetDaily()" style="margin-top:12px">Сбросить лимит (тест)</button>
+  <div class="notice">FREE: до 10 ников за одно использование. PREMIUM DEMO: до 50.</div>
+ </section>
+
+ <section id="personal" class="glass panel hidden">
+  <span class="feature-tag">NEW FEATURE</span>
+  <h2>🧬 Personal Nick Generator</h2>
+  <p class="small">Введи свой ник, например melmenp. NameLab изучит его структуру и создаст новые сочетания в похожем стиле.</p>
+  <label>Твой пример ника</label>
+  <input id="personalSample" maxlength="16" placeholder="melmenp">
+  <div class="controls">
+   <div>
+    <label>Количество</label>
+    <select id="personalAmount">
+     <option value="5">5 ников</option>
+     <option value="10" selected>10 ников</option>
+     <option value="20">20 ников (Premium)</option>
+     <option value="50">50 ников (Premium)</option>
+    </select>
+   </div>
+   <div>
+    <label>Длина</label>
+    <select id="personalLength">
+     <option value="same">Как у моего ника</option>
+     <option value="short">5–7 символов</option>
+     <option value="medium">7–9 символов</option>
+     <option value="long">10–12 символов</option>
+    </select>
+   </div>
+  </div>
+  <label>Насколько похожими должны быть ники?</label>
+  <select id="similarity">
+   <option value="high">Очень похожий стиль</option>
+   <option value="medium" selected>Похожее звучание</option>
+   <option value="low">Свободная фантазия</option>
+  </select>
+  <button class="primary action" onclick="generatePersonal()">🧬 Создать похожие ники</button>
+  <div id="personalResults" class="result-list"></div>
+  <div class="notice">Генератор анализирует длину и чередование гласных и согласных. Он не копирует ник, а создаёт новые варианты.</div>
  </section>
 
  <section id="dna" class="glass panel hidden">
-  <h2>🧬 Nick DNA — генератор уникальных буквенных ников</h2>
-  <p class="small">Создавай ники без настоящих слов. Например: melmenp, velmora, zelmep, ravnex.</p>
-  <label>Сколько вариантов создать?</label>
+  <h2>🔬 Nick DNA</h2>
+  <p class="small">Создание случайных буквенных ников без настоящих слов.</p>
+  <label>Количество</label>
   <select id="dnaAmount">
-   <option value="10">10</option>
-   <option value="20">20</option>
-   <option value="50">50</option>
+   <option value="5">5</option><option value="10" selected>10</option>
+   <option value="20">20 (Premium)</option><option value="50">50 (Premium)</option>
   </select>
-  <label>Длина ника</label>
+  <label>Длина</label>
   <select id="dnaLength">
-   <option value="6">6 букв</option>
-   <option value="7" selected>7 букв</option>
-   <option value="8">8 букв</option>
-   <option value="9">9 букв</option>
-   <option value="10">10 букв</option>
-   <option value="11">11 букв</option>
+   <option value="6">6 букв</option><option value="7" selected>7 букв</option>
+   <option value="8">8 букв</option><option value="9">9 букв</option>
+   <option value="10">10 букв</option><option value="11">11 букв</option>
    <option value="12">12 букв</option>
   </select>
   <label>Звучание</label>
   <select id="dnaSound">
-   <option value="balanced">Как melmenp — сбалансированное</option>
+   <option value="balanced">Сбалансированное</option>
    <option value="soft">Мягкое</option>
    <option value="strong">Резкое</option>
    <option value="random">Полностью случайное</option>
   </select>
-  <button class="primary action" onclick="generateDNA()">🧬 Создать Nick DNA</button>
+  <button class="primary action" onclick="generateDNA()">Создать Nick DNA</button>
   <div id="dnaResults" class="result-list"></div>
-  <div class="notice">Nick DNA придумывает новые буквенные сочетания на лету, а не выбирает только из готового списка.</div>
  </section>
 
  <section id="analyzer" class="glass panel hidden">
@@ -253,14 +288,22 @@ footer{text-align:center;color:#a9b9b1;font-size:12px;margin:28px 0}
 <script>
 (function(){
 "use strict";
+
 const $=id=>document.getElementById(id);
-const read=(k,d)=>{try{return JSON.parse(localStorage.getItem("nl2_"+k))??d}catch{return d}};
-const save=(k,v)=>{try{localStorage.setItem("nl2_"+k,JSON.stringify(v))}catch{}};
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem("nl3_"+k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem("nl3_"+k,JSON.stringify(v))}catch{}};
+
+const FREE_LIMIT=100;
+let mode="free";
+let history=read("history",[]);
+let favorites=read("favorites",[]);
+let used=read("used",{});
+let results=[];
 
 const dictionaries={
- gaming:["shadow","ghost","frost","storm","iron","venom","night","nova","blaze","viper","phantom","raven","wolf","dragon","hunter","blade"],
- telegram:["neo","pixel","cloud","dream","moon","star","wave","vibe","spark","echo","space","magic","orbit","sky","glow","flow"],
- aesthetic:["soft","velvet","silver","dream","cloud","honey","mist","angel","rose","snow","pearl","luna","flora","bloom","daisy","muse"],
+ gaming:["shadow","ghost","frost","storm","iron","venom","night","nova","blaze","viper","phantom","raven","wolf","dragon","hunter","blade","rapid","wild","alpha","neon"],
+ telegram:["neo","pixel","cloud","dream","moon","star","wave","vibe","spark","echo","space","magic","orbit","sky","glow","flow","real","just","only","hello"],
+ aesthetic:["soft","velvet","silver","dream","cloud","honey","mist","angel","rose","snow","pearl","luna","flora","bloom","daisy","muse","serene"],
  luxury:["royal","gold","grand","elite","prime","noble","imperial","regal","diamond","prestige","velvet","monarch","silk","crown","divine"],
  tech:["cyber","quantum","nano","hyper","meta","data","pixel","digital","atomic","neural","crypto","vector","logic","binary","matrix"],
  team:["alpha","omega","prime","elite","shadow","iron","frost","storm","nova","royal","silent","rapid","ultra","legend","crimson"],
@@ -269,18 +312,35 @@ const dictionaries={
 };
 const labels={gaming:"Gaming",telegram:"Telegram",aesthetic:"Aesthetic",luxury:"Luxury",tech:"Tech",team:"Team",brand:"Brand",christmas:"Christmas"};
 
-let mode="free";
-let history=read("history",[]);
-let favorites=read("favorites",[]);
-let used=read("used",{});
-let results=[];
-
-function today(){return new Date().toISOString().slice(0,10)}
-function getDaily(){let d=read("daily",{});if(d.date!==today())d={date:today(),count:0};return d}
+function localDate(){
+ const d=new Date();
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function getDaily(){
+ let d=read("daily",{date:localDate(),count:0});
+ if(d.date!==localDate())d={date:localDate(),count:0};
+ return d;
+}
 function updateStats(){
+ const d=getDaily();
+ const count=Math.min(d.count,FREE_LIMIT);
  $("modeName").textContent=mode.toUpperCase();
- $("dailyCount").textContent=getDaily().count+" / 20";
- $("limitNotice").textContent=mode==="free"?"FREE: до 20 ников в день, максимум 10 за раз.":"PREMIUM DEMO: до 50 за генерацию. Настоящая оплата не подключена.";
+ $("dailyCount").textContent=count+" / "+FREE_LIMIT;
+ $("remainingCount").textContent=Math.max(0,FREE_LIMIT-count);
+ $("limitFill").style.width=(count/FREE_LIMIT*100)+"%";
+}
+function consume(){
+ if(mode==="premium")return true;
+ const d=getDaily();
+ if(d.count>=FREE_LIMIT){
+  alert("Ты использовал все 100 бесплатных функций на сегодня. Лимит обновится завтра.");
+  updateStats();
+  return false;
+ }
+ d.count++;
+ save("daily",d);
+ updateStats();
+ return true;
 }
 function switchMode(next){
  mode=next;
@@ -294,7 +354,7 @@ function switchMode(next){
 window.switchMode=switchMode;
 
 function showPage(page,tabId,button){
- ["generator","dna","analyzer","brand","telegram","preview","favorites","history"].forEach(id=>$(id).classList.toggle("hidden",id!==page));
+ ["generator","personal","dna","analyzer","brand","telegram","preview","favorites","history"].forEach(id=>$(id).classList.toggle("hidden",id!==page));
  document.querySelectorAll("#"+tabId+" button").forEach(b=>b.classList.remove("active"));
  if(button)button.classList.add("active");
  if(page==="favorites")renderFavorites();
@@ -306,18 +366,15 @@ const consonants="bcdfghjklmnprstvwxz";
 const vowels="aeiouy";
 function pick(s){return s[Math.floor(Math.random()*s.length)]}
 function makeSyllable(sound){
- let c=sound==="strong"?"krstvzgdpx":sound==="soft"?"lmnrsvy":"bcdfghjklmnprstvwxz";
- let v=sound==="soft"?"aeiouy":"aeiou";
+ let c=sound==="strong"?"krstvzgdpx":sound==="soft"?"lmnrsvy":consonants;
+ let v=sound==="soft"?"aeiouy":vowels;
  return pick(c)+pick(v)+(Math.random()<.42?pick(c):"");
 }
 function makeDNA(length,sound){
  let out="";
  while(out.length<length){
-  if(sound==="random"){
-   out+=pick(consonants+vowels);
-  }else{
-   out+=makeSyllable(sound==="balanced"?"balanced":sound);
-  }
+  if(sound==="random")out+=pick(consonants+vowels);
+  else out+=makeSyllable(sound);
  }
  out=out.slice(0,length);
  if(!/[aeiouy]/.test(out))out=out.slice(0,-1)+"a";
@@ -328,21 +385,17 @@ function makeNick(category,style,min,max){
  const words=dictionaries[category]||dictionaries.telegram;
  const sound=style==="soft"?"soft":style==="sharp"?"strong":"balanced";
  let nick="";
- if(style==="word"||style==="mixed"&&Math.random()<.28){
-  const first=pick(words);
-  const second=pick(words);
+ if(style==="word"||(style==="mixed"&&Math.random()<.28)){
+  const first=pick(words),second=pick(words);
   nick=first+second.slice(0,Math.floor(Math.random()*3)+2);
- }else if(style==="letters"||style==="mixed"&&Math.random()<.68){
-  const len=min+Math.floor(Math.random()*(max-min+1));
-  nick=makeDNA(len,sound);
+ }else if(style==="letters"||(style==="mixed"&&Math.random()<.68)){
+  nick=makeDNA(min+Math.floor(Math.random()*(max-min+1)),sound);
  }else{
   const first=pick(words);
-  const second=makeDNA(Math.max(2,min-first.length),sound);
-  nick=first+second;
+  nick=first+makeDNA(Math.max(2,min-first.length),sound);
  }
  if(nick.length<min)nick+=makeDNA(min-nick.length,sound);
- if(nick.length>max)nick=nick.slice(0,max);
- return nick.toLowerCase();
+ return nick.slice(0,max).toLowerCase();
 }
 function getLengths(){
  const v=$("length").value;
@@ -352,94 +405,149 @@ function getLengths(){
  return[7,9];
 }
 function uniqueNick(cat,style,min,max,seen){
- for(let i=0;i<100;i++){
+ for(let i=0;i<200;i++){
   const n=makeNick(cat,style,min,max);
   if(!seen.has(n)){seen.add(n);return n}
  }
  return null;
 }
 function record(n,cat){
- history.unshift({name:n,category:labels[cat]||"Nick DNA",date:new Date().toLocaleString("ru-RU")});
- history=history.slice(0,700);save("history",history);
+ history.unshift({name:n,category:labels[cat]||cat,date:new Date().toLocaleString("ru-RU")});
+ history=history.slice(0,1000);
+ save("history",history);
+}
+function formatName(n){
+ return $("letterCase").value==="mixed"?n.charAt(0).toUpperCase()+n.slice(1):n;
 }
 function generate(){
+ if(!consume())return;
  let amount=Number($("amount").value);
- if(mode==="free"){
-  if(amount>10)amount=10;
-  const d=getDaily();
-  if(d.count>=20){alert("Лимит FREE на сегодня закончился.");return}
-  amount=Math.min(amount,20-d.count);
-  d.count+=amount;save("daily",d);
- }
- const cat=$("category").value;
- const style=$("style").value;
+ if(mode==="free")amount=Math.min(amount,10);
+ const cat=$("category").value,style=$("style").value;
  const [min,max]=getLengths();
- const seen=new Set($("avoidRepeats").checked?(used[cat]||[]):[]);
+ const prevent=$("avoidRepeats").checked;
+ const seen=new Set(prevent?(used.all||[]):[]);
  const custom=$("customWord").value.toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,10);
  results=[];
  for(let i=0;i<amount;i++){
   let n=uniqueNick(cat,style,min,max,seen);
   if(!n)break;
-  if(custom){
-   n=(Math.random()<.5?custom+n:n+custom).slice(0,32);
-   if(seen.has(n))continue;
-   seen.add(n);
-  }
-  if($("letterCase").value==="mixed")n=n.charAt(0).toUpperCase()+n.slice(1);
+  if(custom)n=(Math.random()<.5?custom+n:n+custom).slice(0,32);
+  if(prevent&&seen.has(n)&&results.includes(n))continue;
+  seen.add(n);
+  n=formatName(n);
   results.push(n);
   record(n,cat);
  }
- if($("avoidRepeats").checked){used[cat]=Array.from(seen).slice(-10000);save("used",used)}
- renderResults();
- updateStats();
+ if(prevent){used.all=Array.from(seen).slice(-50000);save("used",used)}
+ renderList("results",results);
 }
 window.generate=generate;
 
 function generateDNA(){
+ if(!consume())return;
  let amount=Number($("dnaAmount").value);
- if(mode==="free"){
-  amount=Math.min(amount,10);
-  const d=getDaily();
-  if(d.count>=20){alert("Лимит FREE на сегодня закончился.");return}
-  amount=Math.min(amount,20-d.count);d.count+=amount;save("daily",d);
- }
- const len=Number($("dnaLength").value);
- const sound=$("dnaSound").value;
- const seen=new Set(used.dna||[]);
- const out=[];
+ if(mode==="free")amount=Math.min(amount,10);
+ const len=Number($("dnaLength").value),sound=$("dnaSound").value;
+ const seen=new Set(used.all||[]),out=[];
  for(let i=0;i<amount;i++){
-  let n="";
-  for(let tries=0;tries<100;tries++){
-   n=makeDNA(len,sound);
-   if(!seen.has(n))break;
+  let n=null;
+  for(let tries=0;tries<200;tries++){
+   const candidate=makeDNA(len,sound);
+   if(!seen.has(candidate)){n=candidate;break}
   }
-  if(seen.has(n))continue;
-  seen.add(n);out.push(n);record(n,"dna");
+  if(!n)continue;
+  seen.add(n);out.push(n);record(n,"Nick DNA");
  }
- used.dna=Array.from(seen).slice(-20000);save("used",used);
+ used.all=Array.from(seen).slice(-50000);save("used",used);
  renderList("dnaResults",out);
- updateStats();
 }
 window.generateDNA=generateDNA;
 
-function renderResults(){renderList("results",results)}
+/* Personal Nick: preserves the vowel/consonant pattern of the example. */
+function patternOf(sample){
+ return sample.split("").map(ch=>/[aeiouy]/i.test(ch)?"v":"c");
+}
+function makePersonalOne(sample,similarity){
+ const pattern=patternOf(sample);
+ const cSets={
+  c:"bcdfghjklmnprstvwxz",
+  v:"aeiouy"
+ };
+ let out="";
+ let previous="";
+ for(let i=0;i<pattern.length;i++){
+  let kind=pattern[i];
+  let choices=cSets[kind];
+  if(similarity==="low"&&Math.random()<.2)kind=kind==="v"?"c":"v";
+  choices=cSets[kind];
+  let ch=pick(choices);
+  if(similarity==="high"&&i===0&&Math.random()<.45)ch=sample[0].toLowerCase();
+  if(similarity==="high"&&i===pattern.length-1&&Math.random()<.35)ch=sample[sample.length-1].toLowerCase();
+  if(ch===previous){
+   const other=choices.replace(ch,"");
+   if(other)ch=pick(other);
+  }
+  out+=ch;previous=ch;
+ }
+ if(similarity==="low"&&Math.random()<.4){
+  out=out.slice(0,-1)+pick(vowels);
+ }
+ return out;
+}
+function generatePersonal(){
+ if(!consume())return;
+ const sample=$("personalSample").value.trim().toLowerCase().replace(/[^a-z]/g,"");
+ if(sample.length<4||sample.length>16){
+  alert("Введи пример ника длиной от 4 до 16 латинских букв.");
+  return;
+ }
+ let amount=Number($("personalAmount").value);
+ if(mode==="free")amount=Math.min(amount,10);
+ const lengthMode=$("personalLength").value;
+ const similarity=$("similarity").value;
+ let min=sample.length,max=sample.length;
+ if(lengthMode==="short"){min=5;max=7}
+ if(lengthMode==="medium"){min=7;max=9}
+ if(lengthMode==="long"){min=10;max=12}
+ const seen=new Set(used.all||[]);
+ const out=[];
+ for(let i=0;i<amount;i++){
+  let nick=null;
+  for(let tries=0;tries<250;tries++){
+   let base=makePersonalOne(sample,similarity);
+   if(base.length<min)base+=makeDNA(min-base.length,"balanced");
+   if(base.length>max)base=base.slice(0,max);
+   if(!seen.has(base)){nick=base;break}
+  }
+  if(!nick)continue;
+  seen.add(nick);out.push(nick);record(nick,"Personal Nick");
+ }
+ used.all=Array.from(seen).slice(-50000);save("used",used);
+ renderList("personalResults",out);
+}
+window.generatePersonal=generatePersonal;
+
 function renderList(id,list){
  const box=$(id);box.innerHTML="";
- if(!list.length){box.innerHTML='<div class="empty">Попробуй ещё раз — создай новые варианты.</div>';return}
+ if(!list.length){box.innerHTML='<div class="empty">Не получилось создать новые варианты. Попробуй другую длину или очисти память повторов.</div>';return}
  list.forEach(n=>{
   const row=document.createElement("div");row.className="nick";
   const name=document.createElement("span");name.textContent=n;
+  const right=document.createElement("div");
   const copy=document.createElement("button");copy.textContent="Копировать";
   copy.onclick=()=>copyText(n,copy);
   const fav=document.createElement("button");fav.textContent="☆";
   fav.title="В избранное";fav.onclick=()=>addFavorite(n);
-  const right=document.createElement("div");right.append(copy,fav);
-  row.append(name,right);box.append(row);
+  right.append(copy,fav);row.append(name,right);box.append(row);
  });
 }
 function copyText(n,button){
  if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(n).then(()=>{button.textContent="✓";setTimeout(()=>button.textContent="Копировать",1000)}).catch(()=>alert("Ник: "+n));
+  navigator.clipboard.writeText(n).then(()=>{
+   button.textContent="✓";
+   setTimeout(()=>button.textContent="Копировать",1000);
+  }).catch(()=>alert("Ник: "+n));
  }else alert("Ник: "+n);
 }
 function addFavorite(n){
@@ -448,7 +556,9 @@ function addFavorite(n){
 function renderFavorites(){
  const box=$("favoriteList");box.innerHTML="";
  if(!favorites.length){box.innerHTML='<div class="empty">Пока ничего нет.</div>';return}
- favorites.forEach(n=>addRow(box,n,()=>{favorites=favorites.filter(x=>x!==n);save("favorites",favorites);renderFavorites()}));
+ favorites.forEach(n=>addRow(box,n,()=>{
+  favorites=favorites.filter(x=>x!==n);save("favorites",favorites);renderFavorites();
+ }));
 }
 function renderHistory(){
  const box=$("historyList");box.innerHTML="";
@@ -465,26 +575,27 @@ function addRow(box,n,remove,meta){
  if(remove){const del=document.createElement("button");del.textContent="Удалить";del.onclick=remove;row.append(del)}
  box.append(row);
 }
-function clearFavorites(){if(confirm("Очистить избранное?")){favorites=[];save("favorites",favorites);renderFavorites()}}
-function clearHistory(){if(confirm("Очистить историю?")){history=[];save("history",history);renderHistory()}}
+function clearFavorites(){
+ if(confirm("Очистить избранное?")){favorites=[];save("favorites",favorites);renderFavorites()}
+}
+function clearHistory(){
+ if(confirm("Очистить историю? Память повторов останется.")){history=[];save("history",history);renderHistory()}
+}
 function clearUsed(){
- if(confirm("Удалить память использованных ников? После этого ранее созданные ники снова могут появиться.")){
+ if(confirm("Очистить память повторов? Ранее созданные ники снова могут появиться.")){
   used={};save("used",used);alert("Память повторов очищена!");
  }
-}
-function resetDaily(){
- if(confirm("Сбросить тестовый лимит?")){save("daily",{date:today(),count:0});updateStats()}
 }
 window.clearFavorites=clearFavorites;
 window.clearHistory=clearHistory;
 window.clearUsed=clearUsed;
-window.resetDaily=resetDaily;
 
 function analyze(){
+ if(!consume())return;
  const n=$("analyzeInput").value.trim();
  if(!n){alert("Введи никнейм.");return}
  let score=50,notes=[];
- if(n.length>=5&&n.length<=10){score+=20;notes.push("Хорошая длина для игрового или Telegram ника.")}
+ if(n.length>=5&&n.length<=10){score+=20;notes.push("Удобная длина для игрового или Telegram ника.")}
  else if(n.length>15){score-=10;notes.push("Ник довольно длинный.")}
  if(/^[a-zA-Z0-9_]+$/.test(n)){score+=10;notes.push("Простой формат символов.")}
  if(/[0-9]/.test(n))notes.push("Есть цифры.");
@@ -498,6 +609,7 @@ function analyze(){
 window.analyze=analyze;
 
 function makeBrand(){
+ if(!consume())return;
  const type=$("brandType").value.toLowerCase();
  const out=[];
  for(let i=0;i<10;i++)out.push(makeDNA(5+Math.floor(Math.random()*3),"balanced")+type.slice(0,2));
@@ -506,6 +618,7 @@ function makeBrand(){
 window.makeBrand=makeBrand;
 
 function checkTelegram(){
+ if(!consume())return;
  const n=$("telegramName").value.trim().replace(/^@/,"");
  const box=$("telegramResult");box.classList.remove("hidden");
  const valid=/^[a-zA-Z0-9_]{5,32}$/.test(n);
@@ -516,16 +629,22 @@ function checkTelegram(){
 window.checkTelegram=checkTelegram;
 
 function updatePreview(){
+ if(!consume())return;
  $("previewTitle").textContent=$("previewName").value||"Your Nickname";
  $("previewText").textContent=$("previewBio").value||"Your personal bio";
 }
 window.updatePreview=updatePreview;
 
-$("length").addEventListener("change",()=>{
- const v=$("length").value;
- $("lengthValue").textContent=v==="short"?"5–7 символов":v==="long"?"10–13 символов":v==="any"?"5–13 символов":"7–9 символов";
+$("amount").addEventListener("change",()=>{
+ if(mode==="free"&&Number($("amount").value)>10)$("amount").value="10";
 });
-$("amount").addEventListener("change",()=>{if(mode==="free"&&Number($("amount").value)>10)$("amount").value="10"});
+$("personalAmount").addEventListener("change",()=>{
+ if(mode==="free"&&Number($("personalAmount").value)>10)$("personalAmount").value="10";
+});
+$("dnaAmount").addEventListener("change",()=>{
+ if(mode==="free"&&Number($("dnaAmount").value)>10)$("dnaAmount").value="10";
+});
+
 updateStats();
 
 for(let i=0;i<24;i++){
