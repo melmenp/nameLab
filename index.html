@@ -573,17 +573,17 @@ html[data-motion=off] #atmos34 span{animation:none!important}html[data-decor=off
    </div>
    <div class="plan" id="premiumCard">
     <h3>NameLab PREMIUM</h3>
-    <div class="price">29 ₽</div><p class="term34">На 14 дней · планируемая цена</p>
+    <div class="price">29 ⭐</div><p class="term34">14 дней · Telegram Stars · без автопродления</p>
     <p>Без дневного лимита</p>
     <p>✓ До 50 ников за раз</p>
     <p>✓ Все функции FREE</p>
     <p>✓ Все 200 уроков Creator Academy</p><p>✓ Тесты и практические задания</p><p>✓ Достижения и XP</p><p>✓ Полная академия; Toolkit и библиотека доступны также в FREE</p>
     <p>✓ Расширенная генерация</p>
     <p>✓ Premium-статус</p>
-    <button class="btn gold" id="premiumOn">Попробовать демо PREMIUM</button>
+    <p>⭐ Будущий способ оплаты: Telegram Stars</p><button class="btn" disabled>Оплатить через Telegram — скоро</button> <button class="btn gold" id="premiumOn">Тестировать оплату · 29 ⭐</button>
    </div>
   </div>
-  <div class="notice">Демо-режим: 29 ₽ за 14 дней — планируемая цена. Активация сейчас бесплатна, деньги не списываются, срок подписки не отсчитывается.</div>
+  <div class="notice">Тестовый режим: 29 ⭐ за 14 дней — будущая цена. Telegram-бот пока не подключён. Звёзды не списываются; демо-доступ бесплатный, срок не отсчитывается.</div>
  </div>
 
 </section>
@@ -1292,7 +1292,7 @@ $("previewButton").onclick=()=>{
   platform==="Twitch"?"#302047":"#172d38";
 };
 
-$("premiumOn").onclick=()=>setPlan(true);
+$("premiumOn").onclick=()=>{if(confirm("Тестовая покупка: 29 Telegram Stars за 14 дней. Настоящего списания нет. Активировать бесплатный демо-доступ?"))setPlan(true);};
 $("premiumOff").onclick=()=>setPlan(false);
 
 function premiumRequired(){
@@ -1353,7 +1353,7 @@ function refresh(){
  $("premiumCard").classList.toggle("selected",premium);
 
  $("premiumOff").textContent=premium?"Выбрать FREE":"Текущий тариф";
- $("premiumOn").textContent=premium?"Текущий тариф":"Попробовать демо PREMIUM";
+ $("premiumOn").textContent=premium?"Текущий тариф":"Тестировать оплату · 29 ⭐";
 
  $("premiumOff").disabled=!premium;
  $("premiumOn").disabled=premium;
